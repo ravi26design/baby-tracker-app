@@ -589,6 +589,27 @@
   .mm-save{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;border:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;color:#fff;background:linear-gradient(150deg,#a58fd8,#8574b5);border-radius:16px;padding:15px;transition:transform .12s;}
   .mm-save:active{transform:scale(.98);}
   .mm-save svg{width:17px;height:17px;}
+  /* first-time cloud backup permission sheet */
+  .cb-layer{z-index:46;}
+  .cb-sheet{padding:0 0 calc(18px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;}
+  .cb-ic{width:56px;height:56px;border-radius:18px;background:color-mix(in srgb,#8574b5 14%,#fff);color:#7a67b0;display:flex;align-items:center;justify-content:center;margin:4px auto 12px;}
+  .cb-ic svg{width:28px;height:28px;}
+  .cb-title{font-size:19px;font-weight:800;letter-spacing:-.3px;text-align:center;color:var(--ink);padding:0 26px;}
+  .cb-sub{font-size:13px;color:var(--muted);text-align:center;line-height:1.5;margin:8px 26px 18px;}
+  .cb-opts{display:flex;flex-direction:column;gap:10px;padding:0 20px;}
+  .cb-opt{display:flex;align-items:center;gap:13px;width:100%;border:1.5px solid #ece7f1;background:#faf8fc;border-radius:16px;padding:12px 14px;font-family:inherit;cursor:pointer;text-align:left;}
+  .cb-opt:active{background:#f3eff9;}
+  .cb-logo{width:44px;height:44px;border-radius:13px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #efeaf5;}
+  .cb-logo svg{width:25px;height:25px;}
+  .cb-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .cb-n{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
+  .cb-s{font-size:12px;font-weight:600;color:var(--muted);}
+  .cb-go{color:#c3b7dd;display:flex;align-items:center;flex:0 0 auto;}
+  .cb-go svg{width:18px;height:18px;}
+  .cb-skip{display:block;width:calc(100% - 40px);margin:14px 20px 2px;padding:14px;border:none;border-radius:16px;background:#f1ecf8;color:#6f5aa6;font-family:inherit;font-size:14.5px;font-weight:800;cursor:pointer;}
+  .cb-skip:active{background:#e8e1f4;}
+  .cb-note{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.5px;color:#9a8fb3;font-weight:600;margin:12px 26px 2px;text-align:center;line-height:1.4;}
+  .cb-note svg{width:13px;height:13px;flex:0 0 auto;}
   .me-empty.filled .me-scrim,.me-empty.filled .me-body{display:none;}
   /* ===== first-time All Memories page ===== */
   .al-layer{position:absolute;inset:0;border-radius:46px;overflow:hidden;z-index:45;background:#f6f3fa;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .34s cubic-bezier(.22,.9,.3,1);visibility:hidden;}
@@ -1097,6 +1118,31 @@
         </div>
       </div>
 
+      <!-- first-time cloud backup permission -->
+      <div class="mm-layer cb-layer" id="cbLayer">
+        <div class="mm-bd" onclick="cbDismiss()"></div>
+        <div class="mm-sheet cb-sheet">
+          <div class="mm-grab2"></div>
+          <div class="cb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.6-1.5A3.75 3.75 0 0 1 18 18z"/><path d="M12 11v6"/><path d="m9.5 13.3 2.5-2.5 2.5 2.5"/></svg></div>
+          <div class="cb-title">Keep these memories safe</div>
+          <div class="cb-sub">Back up your photos so a lost or broken phone never means lost memories. Choose where to keep them.</div>
+          <div class="cb-opts">
+            <button type="button" class="cb-opt" onclick="cbChoose('gdrive')">
+              <span class="cb-logo"><svg viewBox="0 0 87.3 78"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg></span>
+              <span class="cb-tx"><span class="cb-n">Google Drive</span><span class="cb-s">Back up to your Google account</span></span>
+              <span class="cb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+            <button type="button" class="cb-opt" onclick="cbChoose('icloud')">
+              <span class="cb-logo"><svg viewBox="0 0 48 32"><defs><linearGradient id="cbIcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3eb4f0"/><stop offset="1" stop-color="#2b8fe0"/></linearGradient></defs><path d="M37 30H13.5A11 11 0 0 1 12.2 8.1 13 13 0 0 1 36.8 11 9 9 0 0 1 37 30z" fill="url(#cbIcg)"/></svg></span>
+              <span class="cb-tx"><span class="cb-n">iCloud</span><span class="cb-s">Back up to your Apple iCloud</span></span>
+              <span class="cb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+          </div>
+          <button type="button" class="cb-skip" onclick="cbChoose('device')">Not now — save on this device</button>
+          <div class="cb-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Your memories stay private. You can change this anytime in Settings.</span></div>
+        </div>
+      </div>
+
       <!-- health detail sub-screen (empty states) -->
       <div class="hd-layer" id="hdLayer">
         <div class="statusbar">
@@ -1266,6 +1312,13 @@
   function saveMemFt(){
     var name=(document.getElementById('mmName').value||'').trim();
     if(!name){ document.getElementById('mmName').focus(); memToast('Add a title first'); return; }
+    // First memory upload: ask once where to keep it safe (cloud backup vs on-device)
+    var choice=null; try{ choice=localStorage.getItem('bt_cloud_choice'); }catch(e){}
+    if(!choice){ document.getElementById('cbLayer').classList.add('open'); return; }
+    doSaveMemFt();
+  }
+  function doSaveMemFt(){
+    var name=(document.getElementById('mmName').value||'').trim();
     var phEl=document.getElementById('mmPhoto'), hasImg=phEl.classList.contains('has-img');
     if(mmTargetCard){
       var ov=mmTargetCard.querySelector('.me-empty');
@@ -1275,7 +1328,15 @@
       var dd=mmTargetCard.querySelector('.mem-desc'); if(dd) dd.textContent='Added just now ✓';
     }
     closeMemAdd();
-    memToast('Memory saved 💜');
+    var dest=''; try{ dest=localStorage.getItem('bt_cloud_choice')||''; }catch(e){}
+    var where=dest==='gdrive'?' · backed up to Google Drive' : dest==='icloud'?' · backed up to iCloud' : dest==='device'?' · saved on this device' : '';
+    memToast('Memory saved 💜'+where);
+  }
+  function cbDismiss(){ document.getElementById('cbLayer').classList.remove('open'); }
+  function cbChoose(kind){
+    try{ localStorage.setItem('bt_cloud_choice', kind); }catch(e){}
+    document.getElementById('cbLayer').classList.remove('open');
+    setTimeout(doSaveMemFt, kind==='device'?0:280);
   }
   function memToast(msg){ var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(_tt); _tt=setTimeout(function(){ t.classList.remove('show'); },1700); }
 
