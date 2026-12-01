@@ -190,8 +190,9 @@
   .dlg-t{font-size:16px;font-weight:850;color:var(--ink);letter-spacing:-.3px;}
   .dlg-b{font-size:12.5px;font-weight:500;color:#7d7589;line-height:1.5;margin-top:7px;}
   .dlg-acts{display:flex;gap:9px;margin-top:15px;}
-  .dlg-btn{flex:1;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;padding:12px;border-radius:13px;background:rgba(120,110,145,.1);color:#5a5168;transition:transform .1s,filter .15s;}
+  .dlg-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;padding:12px;border-radius:13px;background:rgba(120,110,145,.1);color:#5a5168;transition:transform .1s,filter .15s;}
   .dlg-btn.primary{background:linear-gradient(145deg,#9b84dc,#7d68b8);color:#fff;}
+  .dlg-btn svg{width:15px;height:15px;}
   .dlg-btn:active{transform:scale(.97);}
   .dlg-stars{display:flex;gap:7px;margin:14px 0 2px;}
   .dlg-star{width:31px;height:31px;border:none;background:none;padding:0;cursor:pointer;color:#dcd4ea;transition:transform .1s,color .12s;}
@@ -344,7 +345,7 @@
             <div class="sec-head">
               <span class="sec-n">4</span>
               <span class="sec-k">Feedback</span>
-              <span class="sec-s">Bottom Sheet</span>
+              <span class="sec-s">Dialog</span>
             </div>
             <div class="stage dark">
               <div class="stage-bar"><span>Home</span><div class="stage-dots"><i></i><i></i><i></i></div></div>
@@ -354,11 +355,12 @@
                 <div class="ln w2" style="margin-top:14px"></div>
                 <div class="ln w3"></div>
               </div>
-              <div class="fbsheet" id="fbsheet">
-                <div class="fbsheet-grab"></div>
-                <div class="fbsheet-t" id="fbTitle">Tell us what you don’t like in our app 💜</div>
-                <textarea class="fbsheet-ta" id="fbTa" placeholder="Write your message…" rows="2"></textarea>
-                <button class="fbsheet-send" onclick="fbSend()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send to us</button>
+              <div class="dlgwrap" id="fbsheet">
+                <div class="dlg" id="fbCard">
+                  <div class="dlg-t">Tell us what you don’t like in our app 💜</div>
+                  <textarea class="dlg-ta" placeholder="Write your message…" rows="2"></textarea>
+                  <div class="dlg-acts"><button class="dlg-btn primary" onclick="fbSend()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send to us</button></div>
+                </div>
               </div>
             </div>
             <button class="replay" onclick="playFb()">
@@ -467,17 +469,17 @@
   }
   function playFb(){
     var s=document.getElementById('fbsheet'); if(!s) return;
-    document.getElementById('fbTitle').textContent='Tell us what you don’t like in our app 💜';
-    var ta=document.getElementById('fbTa'); if(ta){ ta.value=''; ta.disabled=false; ta.style.display=''; }
-    var btn=s.querySelector('.fbsheet-send'); if(btn){ btn.style.display=''; btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send to us'; }
-    playIn('fbsheet');
+    var card=document.getElementById('fbCard');
+    if(card){ card.innerHTML='<div class="dlg-t">Tell us what you don’t like in our app 💜</div>'+
+      '<textarea class="dlg-ta" placeholder="Write your message…" rows="2"></textarea>'+
+      '<div class="dlg-acts"><button class="dlg-btn primary" onclick="fbSend()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>Send to us</button></div>'; }
+    s.classList.remove('in'); void s.offsetWidth; setTimeout(function(){ s.classList.add('in'); }, 60);
   }
   function fbSend(){
     var s=document.getElementById('fbsheet'); if(!s) return;
-    document.getElementById('fbTitle').textContent='Thanks for your feedback 💜';
-    var ta=document.getElementById('fbTa'); if(ta) ta.style.display='none';
-    var btn=s.querySelector('.fbsheet-send'); if(btn) btn.style.display='none';
-    setTimeout(function(){ s.classList.remove('in'); }, 1400);
+    var card=document.getElementById('fbCard');
+    if(card) card.innerHTML='<div class="dlg-t">Thanks for your feedback 💜</div><div class="dlg-b">We read every note — thank you for helping us make CuCu better.</div>';
+    setTimeout(function(){ s.classList.remove('in'); }, 1500);
   }
   // ---- modal dialogs ----
   function playDlg(id){ var w=document.getElementById(id); if(!w) return; if(id==='dlgFb') dlgFbRender('rate'); w.classList.remove('in'); void w.offsetWidth; setTimeout(function(){ w.classList.add('in'); }, 60); }
