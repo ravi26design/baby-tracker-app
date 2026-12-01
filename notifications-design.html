@@ -201,6 +201,25 @@
   .dlg-star:active{transform:scale(.86);}
   .dlg-ta{width:100%;min-height:60px;resize:none;border:none;background:#f4f1f8;border-radius:13px;padding:11px 12px;font-family:inherit;font-size:12.5px;color:var(--ink);margin:12px 0 2px;}
   .dlg-ta::placeholder{color:#a99fbb;}
+  /* cloud-backup permission dialog */
+  .bk-ic{width:50px;height:50px;border-radius:16px;background:color-mix(in srgb,#8574b5 14%,#fff);color:#7a67b0;display:flex;align-items:center;justify-content:center;margin:2px auto 11px;}
+  .bk-ic svg{width:25px;height:25px;}
+  .bk-t{font-size:16px;font-weight:850;color:var(--ink);letter-spacing:-.3px;text-align:center;}
+  .bk-s{font-size:12px;color:#7d7589;text-align:center;line-height:1.5;margin:7px 4px 14px;}
+  .bk-opts{display:flex;flex-direction:column;gap:9px;}
+  .bk-opt{display:flex;align-items:center;gap:11px;width:100%;border:1px solid #efeaf5;background:#faf8fc;border-radius:14px;padding:10px 11px;font-family:inherit;cursor:pointer;text-align:left;transition:filter .12s;}
+  .bk-opt:active{filter:brightness(.97);}
+  .bk-logo{width:38px;height:38px;border-radius:11px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #efeaf5;}
+  .bk-logo svg{width:22px;height:22px;}
+  .bk-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;}
+  .bk-n{font-size:13.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
+  .bk-ss{font-size:11px;font-weight:600;color:#9a93a6;}
+  .bk-go{color:#c3b7dd;display:flex;align-items:center;flex:0 0 auto;}
+  .bk-go svg{width:16px;height:16px;}
+  .bk-skip{display:block;width:100%;margin:11px 0 2px;padding:12px;border:none;border-radius:13px;background:rgba(120,110,145,.1);color:#5a5168;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;}
+  .bk-skip:active{filter:brightness(.97);}
+  .bk-note{display:flex;align-items:center;justify-content:center;gap:5px;font-size:10.5px;color:#9a93a6;font-weight:600;margin:10px 2px 0;text-align:center;line-height:1.4;}
+  .bk-note svg{width:12px;height:12px;flex:0 0 auto;}
   .foot-note{margin:24px 4px 6px;font-size:12px;color:#9a93a6;font-weight:600;line-height:1.6;text-align:center;}
 
   @media (max-width:600px){
@@ -439,6 +458,18 @@
             <div class="sec-s" style="margin:8px 2px 0;font-size:11.5px;line-height:1.5">Tap the stars — <b>3★ or more</b> invites an App Store rating, <b>under 3★</b> opens a private feedback note.</div>
           </div>
 
+          <!-- 9 · CLOUD BACKUP PERMISSION (first memory) -->
+          <div class="sec">
+            <div class="sec-head"><span class="sec-n">9</span><span class="sec-k">Backup permission</span><span class="sec-s">Dialog · first memory</span></div>
+            <div class="stage dark">
+              <div class="stage-bar"><span>Home</span><div class="stage-dots"><i></i><i></i><i></i></div></div>
+              <div class="skel"><div class="ln w1"></div><div class="cardrow"><div></div><div></div></div><div class="ln w2" style="margin-top:14px"></div><div class="ln w3"></div></div>
+              <div class="dlgwrap" id="dlgBackup"><div class="dlg" id="backupCard"></div></div>
+            </div>
+            <button class="replay" onclick="playBackup()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v4h4"/></svg> Replay</button>
+            <div class="sec-s" style="margin:8px 2px 0;font-size:11.5px;line-height:1.5">Shown the first time a parent adds a memory — back up to <b>Google Drive</b> or <b>iCloud</b>, or keep it on device if they decline.</div>
+          </div>
+
           <div class="foot-note">One reminder reaches a parent across every surface — and whenever something feels off, they can tell us in a tap.</div>
         </div>
       </div>
@@ -521,6 +552,35 @@
     }
   }
 
+  // ---- cloud backup permission (first memory) ----
+  var BK_GDRIVE='<svg viewBox="0 0 87.3 78"><path d="m6.6 66.85 3.85 6.65c.8 1.4 1.95 2.5 3.3 3.3l13.75-23.8h-27.5c0 1.55.4 3.1 1.2 4.5z" fill="#0066da"/><path d="m43.65 25-13.75-23.8c-1.35.8-2.5 1.9-3.3 3.3l-25.4 44a9.06 9.06 0 0 0 -1.2 4.5h27.5z" fill="#00ac47"/><path d="m73.55 76.8c1.35-.8 2.5-1.9 3.3-3.3l1.6-2.75 7.65-13.25c.8-1.4 1.2-2.95 1.2-4.5h-27.502l5.852 11.5z" fill="#ea4335"/><path d="m43.65 25 13.75-23.8c-1.35-.8-2.9-1.2-4.5-1.2h-18.5c-1.6 0-3.15.45-4.5 1.2z" fill="#00832d"/><path d="m59.8 53h-32.3l-13.75 23.8c1.35.8 2.9 1.2 4.5 1.2h50.8c1.6 0 3.15-.45 4.5-1.2z" fill="#2684fc"/><path d="m73.4 26.5-12.7-22c-.8-1.4-1.95-2.5-3.3-3.3l-13.75 23.8 16.15 28h27.45c0-1.55-.4-3.1-1.2-4.5z" fill="#ffba00"/></svg>';
+  var BK_ICLOUD='<svg viewBox="0 0 48 32"><defs><linearGradient id="bkIcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3eb4f0"/><stop offset="1" stop-color="#2b8fe0"/></linearGradient></defs><path d="M37 30H13.5A11 11 0 0 1 12.2 8.1 13 13 0 0 1 36.8 11 9 9 0 0 1 37 30z" fill="url(#bkIcg)"/></svg>';
+  var BK_CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+  var BK_CLOUD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.6-1.5A3.75 3.75 0 0 1 18 18z"/><path d="M12 11v6"/><path d="m9.5 13.3 2.5-2.5 2.5 2.5"/></svg>';
+  var BK_LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  var BK_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  function backupRender(state){
+    var c=document.getElementById('backupCard'); if(!c) return;
+    if(state==='ask'){
+      c.innerHTML='<div class="bk-ic">'+BK_CLOUD+'</div>'+
+        '<div class="bk-t">Keep these memories safe</div>'+
+        '<div class="bk-s">Back up your photos so a lost or broken phone never means lost memories. Choose where to keep them.</div>'+
+        '<div class="bk-opts">'+
+          '<button class="bk-opt" onclick="bkChoose(\'gdrive\')"><span class="bk-logo">'+BK_GDRIVE+'</span><span class="bk-tx"><span class="bk-n">Google Drive</span><span class="bk-ss">Back up to your Google account</span></span><span class="bk-go">'+BK_CHEV+'</span></button>'+
+          '<button class="bk-opt" onclick="bkChoose(\'icloud\')"><span class="bk-logo">'+BK_ICLOUD+'</span><span class="bk-tx"><span class="bk-n">iCloud</span><span class="bk-ss">Back up to your Apple iCloud</span></span><span class="bk-go">'+BK_CHEV+'</span></button>'+
+        '</div>'+
+        '<button class="bk-skip" onclick="bkChoose(\'device\')">Not now — save on this device</button>'+
+        '<div class="bk-note">'+BK_LOCK+'<span>Your memories stay private. Change this anytime in Settings.</span></div>';
+    } else {
+      var msg=state==='gdrive'?'Backed up to Google Drive ✓':state==='icloud'?'Backed up to iCloud ✓':'Saved on this device ✓';
+      var sub=state==='device'?'Your memory is stored safely in the app on this phone.':'Your memory is safely backed up and will sync across your devices.';
+      c.innerHTML='<div class="bk-ic">'+BK_CHECK+'</div><div class="bk-t">'+msg+'</div><div class="bk-s" style="margin-bottom:2px">'+sub+'</div>';
+      setTimeout(function(){ dlgClose('dlgBackup'); }, 1700);
+    }
+  }
+  function playBackup(){ backupRender('ask'); var w=document.getElementById('dlgBackup'); if(!w) return; w.classList.remove('in'); void w.offsetWidth; setTimeout(function(){ w.classList.add('in'); }, 60); }
+  function bkChoose(kind){ backupRender(kind); }
+
   // auto-play on load
   window.addEventListener('load', function(){
     setTimeout(playPop, 550); setTimeout(playFb, 1100);
@@ -528,6 +588,7 @@
     setTimeout(function(){ playDlg('dlgUpd1'); }, 1800);
     setTimeout(function(){ playDlg('dlgInfo'); }, 2100);
     setTimeout(function(){ playDlg('dlgFb'); }, 2400);
+    setTimeout(playBackup, 2700);
   });
 </script>
 </body>
