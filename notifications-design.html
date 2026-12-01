@@ -319,19 +319,20 @@
                 <div class="ln w2" style="margin-top:14px"></div>
                 <div class="ln w3"></div>
               </div>
-              <div class="popb" id="popb">
-                <div class="popb-row">
-                  <span class="popb-ic"></span>
-                  <span class="popb-name">CuCu Parent</span>
-                  <span class="popb-time">now</span>
+              <div class="dlgwrap" id="popb">
+                <div class="dlg">
+                  <div class="popb-row">
+                    <span class="popb-ic"></span>
+                    <span class="popb-name">CuCu Parent</span>
+                    <span class="popb-time">now</span>
+                  </div>
+                  <div class="popb-title">Feeding reminder</div>
+                  <div class="popb-body">Time for Mark’s afternoon meal - Veggie purée.</div>
+                  <div class="dlg-acts popb-acts">
+                    <button class="dlg-btn primary" onclick="popbAct(this,'fed')">Mark as fed</button>
+                    <button class="dlg-btn" onclick="popbAct(this,'snooze')">Snooze 15m</button>
+                  </div>
                 </div>
-                <div class="popb-title">Feeding reminder</div>
-                <div class="popb-body">Time for Mark’s afternoon meal - Veggie purée.</div>
-                <div class="popb-acts">
-                  <button class="popb-cta primary" onclick="popbAct(this,'fed')">Mark as fed</button>
-                  <button class="popb-cta" onclick="popbAct(this,'snooze')">Snooze 15m</button>
-                </div>
-                <div class="popb-grab"></div>
               </div>
             </div>
             <button class="replay" onclick="playPop()">
