@@ -2012,7 +2012,7 @@
       /* your-groups list */
       .iv-grow{display:flex;align-items:center;gap:13px;width:100%;background:#fff;border:1px solid #efeaf5;border-radius:16px;padding:11px 6px 11px 13px;margin-bottom:10px;cursor:pointer;transition:transform .1s;}
       .iv-grow:active{transform:scale(.99);}
-      .iv-grow-av{width:44px;height:44px;border-radius:13px;flex:0 0 auto;background:color-mix(in srgb,#8574b5 12%,#fff);display:flex;align-items:center;justify-content:center;font-size:23px;}
+      .iv-grow-av{width:44px;height:44px;border-radius:13px;flex:0 0 auto;background:color-mix(in srgb,#8574b5 12%,#fff);display:flex;align-items:center;justify-content:center;font-size:23px;overflow:hidden;background-size:cover;background-position:center;}
 .iv-grow-av svg{width:26px;height:26px;}
 .iv-dhero-av svg{width:28px;height:28px;}
 .iv-av-ill{display:flex;align-items:center;justify-content:center;}
@@ -2151,7 +2151,10 @@
       .iv-inv-share{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:11px;border:none;border-radius:16px;background:linear-gradient(150deg,#a58fd8,#8f78c4);color:#fff;font-family:inherit;font-size:15px;font-weight:800;padding:14px;cursor:pointer;transition:transform .1s;}
       .iv-inv-share:active{transform:scale(.99);}
       .iv-inv-share svg{width:18px;height:18px;}
-      .iv-dhero-av{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 auto;border-radius:16px;background:linear-gradient(152deg,#f0eafb,#e2d7f5);box-shadow:inset 0 0 0 1px rgba(139,116,181,.18),inset 0 2px 3px rgba(255,255,255,.7),0 10px 18px -11px rgba(120,95,180,.5);font-size:30px;}
+      .iv-dhero-av{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 auto;border-radius:16px;background:linear-gradient(152deg,#f0eafb,#e2d7f5);box-shadow:inset 0 0 0 1px rgba(139,116,181,.18),inset 0 2px 3px rgba(255,255,255,.7),0 10px 18px -11px rgba(120,95,180,.5);font-size:30px;overflow:hidden;background-size:cover;background-position:center;}
+      .iv-dhero-avwrap{position:relative;flex:0 0 auto;border:0;padding:0;background:transparent;cursor:pointer;line-height:0;border-radius:16px;}
+      .iv-dhero-cam{position:absolute;right:-5px;bottom:-5px;width:23px;height:23px;border-radius:50%;background:var(--lav2,#8574b5);display:inline-flex;align-items:center;justify-content:center;border:2.5px solid #fff;}
+      .iv-dhero-cam svg{width:12px;height:12px;color:#fff;}
       .iv-dhero-n{font-size:18px;font-weight:800;letter-spacing:-.3px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
       .iv-dhero-s{font-size:12px;font-weight:600;color:#9a90ab;margin-top:2px;}
     </style>
@@ -2182,7 +2185,7 @@
         <!-- VIEW: group detail -->
         <div id="ivView-detail" style="display:none">
           <div class="iv-combo">
-            <div class="iv-combo-head"><span class="iv-dhero-av" id="ivDAv">👪</span><div class="iv-dhero-info"><div class="iv-dhero-n" id="ivDName"></div><div class="iv-dhero-s" id="ivDSub"></div><div class="iv-dhero-avs" id="ivDAvatars"></div></div></div>
+            <div class="iv-combo-head"><button type="button" class="iv-dhero-avwrap" onclick="ivGroupPhotoPick()" aria-label="Change group photo"><span class="iv-dhero-av" id="ivDAv">👪</span><span class="iv-dhero-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span></button><input type="file" id="ivGPhotoFile" accept="image/*" style="display:none" onchange="ivGroupPhoto(this)"><div class="iv-dhero-info"><div class="iv-dhero-n" id="ivDName"></div><div class="iv-dhero-s" id="ivDSub"></div><div class="iv-dhero-avs" id="ivDAvatars"></div></div></div>
             <div class="iv-combo-div"></div>
             <div class="iv-combo-sec">
               <div class="iv-combo-lbl">Shared access</div>
@@ -2984,8 +2987,10 @@
       teddy:{c:'#e0a44e', svg:'<svg viewBox="0 0 24 24" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.8" cy="7.2" r="2.4"/><circle cx="17.2" cy="7.2" r="2.4"/><circle cx="12" cy="13.3" r="6.2"/><circle cx="9.9" cy="12.4" r=".85" fill="currentColor" fill-opacity="1" stroke="none"/><circle cx="14.1" cy="12.4" r=".85" fill="currentColor" fill-opacity="1" stroke="none"/><circle cx="12" cy="14.6" r="1.1"/><path d="M10.3 16.4a2.3 2.3 0 0 0 3.4 0"/></svg>'},
       memories:{c:'#5a9fc4', svg:'<svg viewBox="0 0 24 24" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.6"/><circle cx="8.5" cy="10" r="1.7"/><path d="m4 16.5 4.5-4.2 3.5 3.3 3-2.8L20 16"/></svg>'}
     };
-    function ivAvInner(g){ var ic=g&&g.icon&&IV_ICONS[g.icon]; return ic?('<span class="iv-av-ill" style="color:'+ic.c+'">'+ic.svg+'</span>'):(g?g.emoji:''); }
-    function ivAvStyle(g){ var ic=g&&g.icon&&IV_ICONS[g.icon]; return ic?('background:color-mix(in srgb,'+ic.c+' 14%,#fff);'):''; }
+    function ivAvInner(g){ if(g&&g.photo) return ''; var ic=g&&g.icon&&IV_ICONS[g.icon]; return ic?('<span class="iv-av-ill" style="color:'+ic.c+'">'+ic.svg+'</span>'):(g?g.emoji:''); }
+    function ivAvStyle(g){ if(g&&g.photo) return 'background-image:url('+g.photo+');background-size:cover;background-position:center;'; var ic=g&&g.icon&&IV_ICONS[g.icon]; return ic?('background:color-mix(in srgb,'+ic.c+' 14%,#fff);'):''; }
+    function ivGroupPhotoPick(){ var f=document.getElementById('ivGPhotoFile'); if(f){ f.value=''; f.click(); } }
+    function ivGroupPhoto(inp){ var g=INVITE_GROUPS[IV_DETAIL_IDX]; var f=inp.files&&inp.files[0]; if(!g||!f) return; var r=new FileReader(); r.onload=function(e){ g.photo=e.target.result; openGroupDetail(IV_DETAIL_IDX); renderInviteGroups(); hToast('Group photo updated ✓'); }; r.readAsDataURL(f); inp.value=''; }
     var INVITE_MEMBERS=[], INVITE_EMOJI='👶';
     var INVITE_EMOJI_OPTS=['👶','🍼','🐥','🌸','🎀','💛','🧁','⭐'];
     var INVITE_COL=['#8574b5','#e0567a','#3f8fd0','#36a06a','#ef8a3a','#1fb0a4','#b05fd6','#c2881f'];
@@ -3181,8 +3186,8 @@
       if(IV_EDIT_IDX>-1 && INVITE_GROUPS[IV_EDIT_IDX]){
         var ex=INVITE_GROUPS[IV_EDIT_IDX];
         INVITE_GROUPS[IV_EDIT_IDX]=ex.parent
-          ? {name:name, emoji:INVITE_EMOJI, parent:true, features:IV_ALL_FEATURES.slice(), perm:'add', members:INVITE_MEMBERS.slice(), code:ex.code||ivGenCode()}
-          : {name:name, emoji:INVITE_EMOJI, features:INVITE_FEATURES.slice(), perm:IV_PERM, members:INVITE_MEMBERS.slice(), code:ex.code||ivGenCode()};
+          ? {name:name, emoji:INVITE_EMOJI, icon:ex.icon, photo:ex.photo, parent:true, features:IV_ALL_FEATURES.slice(), perm:'add', members:INVITE_MEMBERS.slice(), code:ex.code||ivGenCode()}
+          : {name:name, emoji:INVITE_EMOJI, icon:ex.icon, photo:ex.photo, features:INVITE_FEATURES.slice(), perm:IV_PERM, members:INVITE_MEMBERS.slice(), code:ex.code||ivGenCode()};
         IV_EDIT_IDX=-1; renderInviteGroups(); ivCreateClose(); if(IV_VIEW==='detail') openGroupDetail(IV_DETAIL_IDX);
         hToast(INVITE_EMOJI+' '+name+' updated ✓');
       } else {
