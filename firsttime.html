@@ -1393,7 +1393,7 @@
   }
   function alEmptyItem(m){
     return '<div class="al-eitem">'+
-      '<div class="al-emeta"><div class="al-eage">'+m.age+'</div><div class="al-edate">'+m.date+'</div></div>'+
+      '<div class="al-emeta"><div class="al-eage">'+m.age+'</div><div class="al-edate">'+(m.date||'').replace(/(\d{1,2}),\s*\d{2}(\d{2})\b/, '$1, $2')+'</div></div>'+
       '<div class="al-erail"><span class="al-enode'+(m.done?'':' future')+'">'+HEART_SVG+'</span></div>'+
       '<div class="mem-card">'+
         '<div class="mem-img me-empty">'+

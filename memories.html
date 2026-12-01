@@ -663,6 +663,22 @@
   .cm-opt .cm-ic{width:40px;height:40px;border-radius:12px;background:#f2eef8;color:#8574b5;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
   .cm-opt .cm-ic svg{width:20px;height:20px;}
   .cm-opt.danger{color:#e0567a;} .cm-opt.danger .cm-ic{background:#fdecec;color:#e0567a;}
+  .md-layer{position:absolute;inset:11px;border-radius:46px;overflow:hidden;z-index:60;visibility:hidden;pointer-events:none;}
+  .md-layer.open{visibility:visible;pointer-events:auto;}
+  .md-bd{position:absolute;inset:0;background:rgba(35,22,12,.4);opacity:0;transition:opacity .28s;}
+  .md-layer.open .md-bd{opacity:1;}
+  .md-card{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 46px 46px;padding:22px 20px 30px;transform:translateY(110%);transition:transform .32s cubic-bezier(.22,.9,.3,1);}
+  .md-layer.open .md-card{transform:translateY(0);}
+  .md-ic{width:52px;height:52px;border-radius:16px;background:#fdecec;color:#e0567a;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+  .md-ic svg{width:26px;height:26px;}
+  .md-t{font-size:17px;font-weight:800;color:var(--ink);text-align:center;}
+  .md-s{font-size:13.5px;color:var(--muted);text-align:center;margin:6px 0 18px;line-height:1.45;}
+  .md-act{display:flex;gap:10px;}
+  .md-keep,.md-del{flex:1;padding:14px;border-radius:14px;border:none;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;}
+  .md-keep{background:#f1ecf8;color:#6f5aa6;}
+  .md-keep:active{background:#e8e1f4;}
+  .md-del{background:#e0567a;color:#fff;}
+  .md-del:active{filter:brightness(.95);}
 
   .am-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 20px 14px;flex-shrink:0;border-bottom:1px solid #f1eded;}
   .am-t{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
@@ -909,6 +925,19 @@
           <button class="cm-opt danger" onclick="deleteMemory()"><span class="cm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></span>Delete Memory</button>
         </div>
       </div>
+      <!-- delete memory confirm -->
+      <div class="md-layer" id="memDelLayer" onclick="if(event.target===this)memDelClose()">
+        <div class="md-bd" onclick="memDelClose()"></div>
+        <div class="md-card">
+          <div class="md-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></div>
+          <div class="md-t" id="memDelT">Delete this memory?</div>
+          <div class="md-s">This memory will be removed from the timeline. This can’t be undone.</div>
+          <div class="md-act">
+            <button class="md-keep" onclick="memDelClose()">Keep</button>
+            <button class="md-del" onclick="memDelConfirm()">Delete</button>
+          </div>
+        </div>
+      </div>
       <div class="msheet-layer" id="msheet">
       <div class="msheet-backdrop" onclick="closeMemSheet()"></div>
       <div class="msheet" id="msheetPanel">
@@ -1015,7 +1044,13 @@
       document.getElementById('addSheet').classList.add('open');
     }
     function deleteMemory(){
-      var c=CARD_TARGET; if(!c){ closeCardMenu(); return; }
+      if(!CARD_TARGET){ closeCardMenu(); return; }
+      closeCardMenu();
+      var L=document.getElementById('memDelLayer'); if(L) L.classList.add('open');
+    }
+    function memDelClose(){ var L=document.getElementById('memDelLayer'); if(L) L.classList.remove('open'); }
+    function memDelConfirm(){
+      var c=CARD_TARGET; memDelClose(); if(!c) return;
       var titleEl=c.querySelector('.mc-title'); var title=titleEl?titleEl.textContent.trim():'';
       var item=c.closest('.titem'); if(item) item.remove();
       if(title){   // if it's a posted memory, drop it from the shared store + mark removed so home doesn't show its empty prompt
@@ -1024,7 +1059,7 @@
             var rem=JSON.parse(localStorage.getItem('bt_mem_removed')||'{}'); rem[title]=true; localStorage.setItem('bt_mem_removed', JSON.stringify(rem)); }
         }catch(e){}
       }
-      closeCardMenu();
+      CARD_TARGET=null;
       if(typeof switchChild==='function') switchChild(CUR_CHILD);
     }
 
@@ -1434,6 +1469,7 @@
       'First Year':[['Birth','Jul 15, 2025'],['2 months','Sep 18, 2025'],['4 months','Nov 20, 2025'],['6 months','Jan 15, 2026'],['9 months','Apr 12, 2026'],['11 months','Jun 20, 2026']],
       'Today':[['Just now','Today'],['Just now','Today'],['Just now','Today'],['Just now','Today'],['Just now','Today'],['Just now','Today']]
     };
+    function tlShortYr(s){ return (s||'').replace(/(\d{1,2}),\s*\d{2}(\d{2})\b/, '$1, $2'); }
     function tlAssign(it){
       if(it.querySelector(':scope > .al-meta')) return;
       var grp=it.getAttribute('data-group')||'';
@@ -1442,7 +1478,7 @@
       var list=TL_AGES[grp]||TL_AGES['First Year'];
       var pair=list[sib%list.length];
       var meta=document.createElement('div'); meta.className='al-meta';
-      meta.innerHTML='<div class="al-age">'+pair[0]+'</div><div class="al-date">'+pair[1]+'</div>';
+      meta.innerHTML='<div class="al-age">'+pair[0]+'</div><div class="al-date">'+tlShortYr(pair[1])+'</div>';
       it.insertBefore(meta, it.firstChild);
       var node=it.querySelector('.tnode');
       if(node){ node.innerHTML=TL_HEART; node.style.background='#6f9e86'; node.setAttribute('data-styled','1'); }
