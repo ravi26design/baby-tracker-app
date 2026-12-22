@@ -105,7 +105,7 @@
   .al-meta{width:52px;flex:0 0 52px;text-align:right;padding:4px 10px 0 0;}
   .al-age{font-size:14px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.18;}
   .al-date{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.2;}
-  .titem .tnode{width:34px;height:34px;flex:0 0 34px;background:color-mix(in srgb,#8574b5 15%,#fff);color:#8574b5;font-size:0;margin-top:1px;border:2px solid color-mix(in srgb,#8574b5 34%,#fff);box-shadow:none;}
+  .titem .tnode{width:34px;height:34px;flex:0 0 34px;background:color-mix(in srgb,var(--nc,#8574b5) 15%,#fff);color:var(--nc,#8574b5);font-size:0;margin-top:1px;border:2px solid color-mix(in srgb,var(--nc,#8574b5) 34%,#fff);box-shadow:none;}
   .titem .tnode svg{width:16px;height:16px;fill:currentColor;}
   .titem::before{left:68px;top:4px;bottom:-24px;background:#cbb0a6;}
   .titem:last-child::before{display:block;bottom:auto;height:30px;}
@@ -528,11 +528,14 @@
   (function(){
     var HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg>';
     var AGE_DATE={'first giggle':['3 months','Oct 18, 2025'],'sitting up':['7 months','Feb 15, 2026'],'bath time':['5 months','Dec 20, 2025'],'first tastes':['6 months','Jan 15, 2026'],'rolled over':['4 months','Nov 20, 2025'],'first smile':['2 months','Sep 18, 2025'],'coming home':['Birth','Jul 15, 2025']};
+    /* per-memory node accent, pale-tint style like the main flow (--nc drives bg/border/icon) */
+    var ACCENT={'first giggle':'#e8992f','sitting up':'#5a96d4','bath time':'#3fa8c6','first tastes':'#4fa877','rolled over':'#8574b5','first smile':'#e0567a','coming home':'#e07b54'};
     document.querySelectorAll('.titem').forEach(function(it){
-      var node=it.querySelector('.tnode'); if(node){ node.innerHTML=HEART; node.style.background='#6f9e86'; }
-      var card=it.querySelector('.mcard'); if(!card) return;
+      var node=it.querySelector('.tnode');
+      var card=it.querySelector('.mcard'); if(!card){ if(node){ node.innerHTML=HEART; node.style.background=''; node.style.setProperty('--nc','#e0567a'); } return; }
       var title=card.querySelector('.mc-title'); var tt=title?title.textContent.toLowerCase():'';
-      var ad=null; for(var k in AGE_DATE){ if(tt.indexOf(k)>-1){ ad=AGE_DATE[k]; break; } }
+      var ad=null, nc='#e0567a'; for(var k in AGE_DATE){ if(tt.indexOf(k)>-1){ ad=AGE_DATE[k]; if(ACCENT[k]) nc=ACCENT[k]; break; } }
+      if(node){ node.innerHTML=HEART; node.style.background=''; node.style.setProperty('--nc', nc); }
       var when=card.querySelector('.mc-when'); var whenTxt=when?when.textContent.trim():'';
       if(when) when.parentNode.removeChild(when);
       if(!it.querySelector(':scope > .al-meta')){
