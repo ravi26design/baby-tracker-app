@@ -64,7 +64,7 @@
   .mc-imgwrap{position:relative;border-radius:16px;overflow:hidden;}
   .mc-img{aspect-ratio:1/1;background-size:cover;background-position:center;background-color:#e7dff4;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);}
   .mc-img.r34{aspect-ratio:3/4;}
-  .mc-fover{position:absolute;left:11px;right:11px;bottom:11px;display:flex;gap:9px;align-items:center;}
+  .mc-fover{position:absolute;left:11px;right:11px;bottom:11px;display:flex;justify-content:space-between;align-items:center;}
   .mc-fover .fo{display:inline-flex;align-items:center;gap:6px;background:rgba(20,16,26,.42);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);color:#fff;font-size:12px;font-weight:700;padding:6px 11px 6px 10px;border-radius:20px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:transform .12s;}
   .mc-fover .fo:active{transform:scale(.94);}
   .mc-fover .fo svg{width:14px;height:14px;}
@@ -245,158 +245,8 @@
             </div>
           </div>
 
-          <div class="sec-head"><h2>Mark's Memories</h2><span class="sh-sub">7 shared</span></div>
-
-          <div class="tgroup-label g-today" onclick="toggleGroup(this)">
-            <span class="tg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3.4"/><path d="M3.5 9.5h17M8 3.3v3.4M16 3.3v3.4"/></svg></span>
-            <div class="tg-tx"><span class="tgl-name">This Week</span><span class="tg-sub">3 memories</span></div>
-            <span class="tg-thumbs"><span class="tg-th" style="background-image:url('https://images.pexels.com/photos/14941957/pexels-photo-14941957.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop')"></span><span class="tg-th" style="background-image:url('https://images.pexels.com/photos/33653834/pexels-photo-33653834.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop')"></span><span class="tg-th" style="background-image:url('https://images.pexels.com/photos/20509003/pexels-photo-20509003.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop')"></span></span>
-            <span class="tg-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-          </div>
-          <div class="tgroup">
-          <div class="titem">
-            <span class="tnode" style="background:linear-gradient(150deg,#ffe3c0,#ffcf9c)">😊</span>
-            <div class="tcontent">
-              <div class="mcard">
-                <button class="mc-menu" onclick="toast('Options')" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-                <div class="mc-user"><div class="mc-av" style="--ac:#e0638f">A</div><div class="mc-id"><div class="mc-name">Agnes <span class="mc-rel">· Mum</span></div><div class="mc-when">2 hours ago</div></div></div>
-                <div class="mc-imgwrap">
-                  <div class="mc-img" style="background-image:url('https://images.pexels.com/photos/14941957/pexels-photo-14941957.jpeg?auto=compress&cs=tinysrgb&w=720&h=560&fit=crop')"></div>
-                  <div class="mc-fover">
-                    <span class="fo like" onclick="like(this)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg><span class="n">12</span></span>
-                    <span class="fo" onclick="toast('Comments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>3</span>
-                  </div>
-                </div>
-                <div class="mc-title">First giggle 😊</div>
-                <div class="mc-desc">Mark’s first proper giggle today — it completely melted our hearts.</div>
-              </div>
-            </div>
-          </div>
-          <div class="titem">
-            <span class="tnode" style="background:linear-gradient(150deg,#d5e6ff,#c3daff)">🧸</span>
-            <div class="tcontent">
-              <div class="mcard">
-                <button class="mc-menu" onclick="toast('Options')" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-                <div class="mc-user"><div class="mc-av" style="--ac:#5a96d4">D</div><div class="mc-id"><div class="mc-name">David <span class="mc-rel">· Dad</span></div><div class="mc-when">Yesterday</div></div></div>
-                <div class="mc-imgwrap">
-                  <div class="mc-img" style="background-image:url('https://images.pexels.com/photos/33653834/pexels-photo-33653834.jpeg?auto=compress&cs=tinysrgb&w=720&h=560&fit=crop')"></div>
-                  <div class="mc-fover">
-                    <span class="fo like" onclick="like(this)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg><span class="n">24</span></span>
-                    <span class="fo" onclick="toast('Comments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>6</span>
-                  </div>
-                </div>
-                <div class="mc-title">Sitting up! 💪</div>
-                <div class="mc-desc">Sitting up all by himself for the first time. So proud of our little guy.</div>
-              </div>
-            </div>
-          </div>
-          <div class="titem">
-            <span class="tnode" style="background:linear-gradient(150deg,#cfeefb,#b7e2f5)">🛁</span>
-            <div class="tcontent">
-              <div class="mcard">
-                <button class="mc-menu" onclick="toast('Options')" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-                <div class="mc-user"><div class="mc-av" style="--ac:#e0638f">A</div><div class="mc-id"><div class="mc-name">Agnes <span class="mc-rel">· Mum</span></div><div class="mc-when">3 days ago</div></div></div>
-                <div class="mc-imgwrap">
-                  <div class="mc-img" style="background-image:url('https://images.pexels.com/photos/20509003/pexels-photo-20509003.jpeg?auto=compress&cs=tinysrgb&w=720&h=560&fit=crop')"></div>
-                  <div class="mc-fover">
-                    <span class="fo like" onclick="like(this)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg><span class="n">18</span></span>
-                    <span class="fo" onclick="toast('Comments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>4</span>
-                  </div>
-                </div>
-                <div class="mc-title">Bath time 🛁</div>
-                <div class="mc-desc">Bath time splashes — he loves the water now, such a happy little fish.</div>
-              </div>
-            </div>
-          </div>
-          </div>
-          <div class="tgroup-label g-week collapsed" onclick="toggleGroup(this)">
-            <span class="tg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3.4"/><path d="M3.5 9.5h17M8 3.3v3.4M16 3.3v3.4"/></svg></span>
-            <div class="tg-tx"><span class="tgl-name">This Month</span><span class="tg-sub">2 memories</span></div>
-            <span class="tg-thumbs"><span class="tg-th" style="background-image:url('https://images.pexels.com/photos/32989520/pexels-photo-32989520.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop')"></span><span class="tg-th" style="background-image:url('https://images.pexels.com/photos/7328426/pexels-photo-7328426.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop')"></span></span>
-            <span class="tg-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-          </div>
-          <div class="tgroup collapsed">
-          <div class="titem">
-            <span class="tnode" style="background:linear-gradient(150deg,#d9f3df,#c3ead0)">🥣</span>
-            <div class="tcontent">
-              <div class="mcard">
-                <button class="mc-menu" onclick="toast('Options')" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-                <div class="mc-user"><div class="mc-av" style="--ac:#5a96d4">D</div><div class="mc-id"><div class="mc-name">David <span class="mc-rel">· Dad</span></div><div class="mc-when">2 weeks ago</div></div></div>
-                <div class="mc-imgwrap">
-                  <div class="mc-img" style="background-image:url('https://images.pexels.com/photos/32989520/pexels-photo-32989520.jpeg?auto=compress&cs=tinysrgb&w=720&h=560&fit=crop')"></div>
-                  <div class="mc-fover">
-                    <span class="fo like" onclick="like(this)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg><span class="n">15</span></span>
-                    <span class="fo" onclick="toast('Comments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>2</span>
-                  </div>
-                </div>
-                <div class="mc-title">First tastes 🥣</div>
-                <div class="mc-desc">Tried avocado for the first time — the faces were absolutely priceless!</div>
-              </div>
-            </div>
-          </div>
-          <div class="titem">
-            <span class="tnode" style="background:linear-gradient(150deg,#e6dcf7,#d7c8ef)">🔄</span>
-            <div class="tcontent">
-              <div class="mcard">
-                <button class="mc-menu" onclick="toast('Options')" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-                <div class="mc-user"><div class="mc-av" style="--ac:#e0638f">A</div><div class="mc-id"><div class="mc-name">Agnes <span class="mc-rel">· Mum</span></div><div class="mc-when">3 weeks ago</div></div></div>
-                <div class="mc-imgwrap">
-                  <div class="mc-img" style="background-image:url('https://images.pexels.com/photos/7328426/pexels-photo-7328426.jpeg?auto=compress&cs=tinysrgb&w=720&h=560&fit=crop')"></div>
-                  <div class="mc-fover">
-                    <span class="fo like" onclick="like(this)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg><span class="n">20</span></span>
-                    <span class="fo" onclick="toast('Comments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>5</span>
-                  </div>
-                </div>
-                <div class="mc-title">Rolled over! 🔄</div>
-                <div class="mc-desc">Front to back in one go. We caught the very proud face right after.</div>
-              </div>
-            </div>
-          </div>
-          </div>
-          <div class="tgroup-label g-earlier collapsed" onclick="toggleGroup(this)">
-            <span class="tg-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3.4"/><path d="M3.5 9.5h17M8 3.3v3.4M16 3.3v3.4"/></svg></span>
-            <div class="tg-tx"><span class="tgl-name">Earlier</span><span class="tg-sub">2 memories</span></div>
-            <span class="tg-thumbs"><span class="tg-th" style="background-image:url('https://images.pexels.com/photos/26621360/pexels-photo-26621360.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop')"></span><span class="tg-th" style="background-image:url('https://images.pexels.com/photos/28644158/pexels-photo-28644158.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop')"></span></span>
-            <span class="tg-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-          </div>
-          <div class="tgroup collapsed">
-          <div class="titem">
-            <span class="tnode" style="background:linear-gradient(150deg,#ffe3c0,#ffcf9c)">👶</span>
-            <div class="tcontent">
-              <div class="mcard">
-                <button class="mc-menu" onclick="toast('Options')" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-                <div class="mc-user"><div class="mc-av" style="--ac:#5a96d4">D</div><div class="mc-id"><div class="mc-name">David <span class="mc-rel">· Dad</span></div><div class="mc-when">2 months ago</div></div></div>
-                <div class="mc-imgwrap">
-                  <div class="mc-img" style="background-image:url('https://images.pexels.com/photos/26621360/pexels-photo-26621360.jpeg?auto=compress&cs=tinysrgb&w=720&h=560&fit=crop')"></div>
-                  <div class="mc-fover">
-                    <span class="fo like" onclick="like(this)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg><span class="n">31</span></span>
-                    <span class="fo" onclick="toast('Comments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>8</span>
-                  </div>
-                </div>
-                <div class="mc-title">First smile</div>
-                <div class="mc-desc">The very first proper smile — right at daddy. Heart = melted.</div>
-              </div>
-            </div>
-          </div>
-          <div class="titem">
-            <span class="tnode" style="background:linear-gradient(150deg,#ffe0ea,#ffc9db)">🏡</span>
-            <div class="tcontent">
-              <div class="mcard">
-                <button class="mc-menu" onclick="toast('Options')" aria-label="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
-                <div class="mc-user"><div class="mc-av" style="--ac:#e0638f">A</div><div class="mc-id"><div class="mc-name">Agnes <span class="mc-rel">· Mum</span></div><div class="mc-when">3 months ago</div></div></div>
-                <div class="mc-imgwrap">
-                  <div class="mc-img" style="background-image:url('https://images.pexels.com/photos/28644158/pexels-photo-28644158.jpeg?auto=compress&cs=tinysrgb&w=720&h=560&fit=crop')"></div>
-                  <div class="mc-fover">
-                    <span class="fo like" onclick="like(this)"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg><span class="n">42</span></span>
-                    <span class="fo" onclick="toast('Comments')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>11</span>
-                  </div>
-                </div>
-                <div class="mc-title">Coming home</div>
-                <div class="mc-desc">Mark’s first day home with us. Our whole world, in one tiny bundle.</div>
-              </div>
-            </div>
-          </div>
-          </div>
+          <div class="sec-head"><h2>Mark's Memories</h2><span class="sh-sub" id="shCount">17 shared</span></div>
+          <div class="mtimeline" id="mtimeline"></div>
         </div>
       </div>
 
@@ -454,6 +304,82 @@
   ];
   function seedComments(i){ var n=2+(i%2), out=[]; for(var k=0;k<n;k++){ out.push(Object.assign({},CPOOL[(i+k)%CPOOL.length])); } return out; }
 
+  /* ===== build the memory timeline to match the main flow: 3 year groups, milestone icons ===== */
+  (function buildTimeline(){
+    var MS_YEARS={
+      'Year 3':[['First Friend','#d5e6ff'],['First Puzzle','#e3daf6'],['Counting 1-10','#d3efdf'],['Third Birthday','#ffe0ea'],['First Song','#fff0d0']],
+      'Year 2':[['First Sentence','#e3daf6'],['First Run','#d5e6ff'],['Potty Training','#d3efdf'],['Second Birthday','#ffe0ea'],['First Scribble','#fff0d0']],
+      'Year 1':[['First Walk','#d5e6ff'],['First Word','#e3daf6'],['First Tooth','#d3efdf'],['First Birthday','#ffe0ea'],['First Haircut','#fff0d0']]
+    };
+    var TL_ACCENT={'#d5e6ff':'#5a9fc4','#e3daf6':'#8574b5','#d3efdf':'#39a876','#ffe0ea':'#e0638f','#fff0d0':'#e0955a'};
+    var CAKE_ART='<path d="M5 20v-6.2c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2V20z" fill="#f4aec0" stroke="#273244" stroke-width="2"/><path d="M5.6 14.4c1.1 1.1 2.2 1.1 3.3 0s2.2-1.1 3.3 0 2.2 1.1 3.3 0 2.2-1.1 3.3 0" stroke="#fff" stroke-width="1.9"/><path d="M8 11.8V9M12 11.8V9M16 11.8V9" stroke="#f6c86a" stroke-width="2"/><circle cx="8" cy="7.7" r="1.1" fill="#f7a93c" stroke="#273244" stroke-width="1.1"/><circle cx="12" cy="7.7" r="1.1" fill="#f7a93c" stroke="#273244" stroke-width="1.1"/><circle cx="16" cy="7.7" r="1.1" fill="#f7a93c" stroke="#273244" stroke-width="1.1"/><path d="M4.6 20h14.8" stroke="#273244" stroke-width="2"/>';
+    var MS_ART={
+      'First Walk':'<path d="M3.2 15.1 6.6 14.4 9.1 9.7c.42-.8 1.55-1 2.2-.35l.65.65c.33.33.44.83.26 1.3l-.62 1.6 5.2 1.35c1.75.45 3 2 3 3.8V19a1 1 0 0 1-1 1H4.2a1 1 0 0 1-1-1z" fill="#6aa6e0" stroke="#273244" stroke-width="2"/><path d="M7.2 13.1l-.8 3.1M10 12.2l-.7 3.6" stroke="#fff" stroke-width="1.6"/>',
+      'First Word':'<path d="M21 11.2a8.2 8.2 0 0 1-8.3 8.3 8.8 8.8 0 0 1-3.9-.9L3 20.5l1.8-5.4A8.2 8.2 0 0 1 4 11.2 8.2 8.2 0 0 1 12.4 3 8.2 8.2 0 0 1 21 11.2z" fill="#b083d6" stroke="#273244" stroke-width="2"/><circle cx="8.9" cy="11.3" r="1.1" fill="#fff"/><circle cx="12.4" cy="11.3" r="1.1" fill="#fff"/><circle cx="15.9" cy="11.3" r="1.1" fill="#fff"/>',
+      'First Tooth':'<path d="M12 3.4c-3.4 0-5.7 2.1-5.7 5.2 0 2.7.9 4.8 1.8 7.7.45 1.5 2.3 1.5 2.7 0l.5-2.4c.2-.95 1.25-.95 1.45 0l.5 2.4c.4 1.5 2.25 1.5 2.7 0 .9-2.9 1.8-5 1.8-7.7 0-3.1-2.3-5.2-5.75-5.2z" fill="#ffffff" stroke="#273244" stroke-width="2"/><path d="M8.8 7.4c.9-.8 2.1-1 3.1-.6" stroke="#273244" stroke-width="1.5" opacity=".4"/>',
+      'First Birthday':CAKE_ART,'Second Birthday':CAKE_ART,'Third Birthday':CAKE_ART,
+      'First Haircut':'<circle cx="6" cy="6.3" r="2.4" fill="#8fc9ee" stroke="#273244" stroke-width="1.9"/><circle cx="6" cy="17.7" r="2.4" fill="#8fc9ee" stroke="#273244" stroke-width="1.9"/><path d="M8.1 7.7 20 17M8.1 16.3 20 7" stroke="#273244" stroke-width="2"/><circle cx="12.6" cy="12" r=".9" fill="#273244"/>',
+      'First Sentence':'<path d="M21 11.2a8.2 8.2 0 0 1-8.3 8.3 8.8 8.8 0 0 1-3.9-.9L3 20.5l1.8-5.4A8.2 8.2 0 0 1 4 11.2 8.2 8.2 0 0 1 12.4 3 8.2 8.2 0 0 1 21 11.2z" fill="#56c4b4" stroke="#273244" stroke-width="2"/><path d="M8 10.2h8M8 13h5" stroke="#fff" stroke-width="1.8"/>',
+      'First Run':'<circle cx="15" cy="5.3" r="2.3" fill="#f0a24a" stroke="#273244" stroke-width="1.8"/><path d="M13.8 8.2 10.6 10.9l2.3 2.2-1.3 4.6" stroke="#273244" stroke-width="2.2" fill="none"/><path d="M11.4 12.9l3.4.9 1.9 3.9" stroke="#273244" stroke-width="2.2" fill="none"/><path d="M10.9 10.6 7.4 9.4" stroke="#273244" stroke-width="2.2"/>',
+      'Potty Training':'<rect x="8" y="3.6" width="8" height="3" rx="1.3" fill="#b7defa" stroke="#273244" stroke-width="1.8"/><rect x="4.6" y="8.4" width="14.8" height="2.8" rx="1.4" fill="#b7defa" stroke="#273244" stroke-width="1.8"/><path d="M6.2 11.2h11.6c-.4 3.1-2.1 5.1-4.5 5.8l-.5 2.9h-1.1l-.5-2.9c-2.4-.7-4.1-2.7-4.5-5.8z" fill="#8fc9ee" stroke="#273244" stroke-width="1.8"/>',
+      'First Scribble':'<path d="M16.2 3.3 20.7 7.8 9.6 18.9 4.2 20.4 5.7 15z" fill="#f0845f" stroke="#273244" stroke-width="1.9"/><path d="M14.4 5.1 18.9 9.6" stroke="#273244" stroke-width="1.6"/><path d="M4.2 20.4 6.6 18" stroke="#273244" stroke-width="1.9"/>',
+      'First Friend':'<circle cx="8.5" cy="8" r="2.9" fill="#8fc9ee" stroke="#273244" stroke-width="1.8"/><path d="M3.6 19c0-2.8 2.2-4.9 4.9-4.9s4.9 2.1 4.9 4.9z" fill="#8fc9ee" stroke="#273244" stroke-width="1.8"/><circle cx="16.8" cy="9.2" r="2.3" fill="#9fd98a" stroke="#273244" stroke-width="1.8"/><path d="M14.3 14.5c3-.4 5.5 1.6 5.5 4.5h-3.9" fill="#9fd98a" stroke="#273244" stroke-width="1.8"/>',
+      'First Puzzle':'<path d="M11 4.4a1.6 1.6 0 0 1 3 0c0 .9-.6 1.1-.6 1.5 0 .3.3.5.7.5H17a1 1 0 0 1 1 1v2.4c0 .4.2.7.5.7.4 0 .6-.6 1.5-.6a1.6 1.6 0 0 1 0 3c-.9 0-1.1-.6-1.5-.6-.3 0-.5.3-.5.7V18a1 1 0 0 1-1 1h-2.4c-.4 0-.7-.2-.7-.5 0-.4.6-.6.6-1.5a1.6 1.6 0 0 0-3 0c0 .9.6 1.1.6 1.5 0 .3-.3.5-.7.5H8a1 1 0 0 1-1-1v-2.4c0-.4-.2-.7-.5-.7-.4 0-.6.6-1.5.6a1.6 1.6 0 0 1 0-3c.9 0 1.1.6 1.5.6.3 0 .5-.3.5-.7V7.4a1 1 0 0 1 1-1h2.4c.4 0 .7-.2.7-.5 0-.4-.6-.6-.6-1.5z" fill="#b083d6" stroke="#273244" stroke-width="1.9"/>',
+      'Counting 1-10':'<rect x="3.5" y="12.5" width="7" height="7" rx="1.6" fill="#6aa6e0" stroke="#273244" stroke-width="1.8"/><rect x="13.5" y="12.5" width="7" height="7" rx="1.6" fill="#f6c86a" stroke="#273244" stroke-width="1.8"/><rect x="8.5" y="4" width="7" height="7" rx="1.6" fill="#ec8aa0" stroke="#273244" stroke-width="1.8"/>',
+      'First Song':'<path d="M9 18V5l10-2v13" fill="none" stroke="#273244" stroke-width="2"/><circle cx="6.3" cy="18" r="2.7" fill="#ec8aa0" stroke="#273244" stroke-width="1.8"/><circle cx="16.3" cy="16" r="2.7" fill="#ec8aa0" stroke="#273244" stroke-width="1.8"/><path d="M9 8l10-2" stroke="#273244" stroke-width="2"/>'
+    };
+    var HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg>';
+    var TL_CUSTOM=['Morning Cuddles','Park Adventure','Nap on Grandma','Tummy Time Wins','Story Before Bed','Garden Explorer','Splashy Bath Time'];
+    var IMGS=[14941957,33653834,20509003,32989520,7328426,26621360,28644158];
+    function photo(k,por){ var id=IMGS[k%IMGS.length]; return 'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=720&h='+(por?960:720)+'&fit=crop'; }
+    function thumb(k){ var id=IMGS[k%IMGS.length]; return 'https://images.pexels.com/photos/'+id+'/pexels-photo-'+id+'.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop'; }
+    var POSTERS=[['Agnes','Mum','#e0638f','A'],['David','Dad','#5a96d4','D'],['Priya','Aunt','#39a876','P'],['Liam','Uncle','#e0955a','L']];
+    var WHENS=['2 hours ago','Yesterday','3 days ago','Last week','2 weeks ago','3 weeks ago','1 month ago','5 weeks ago','6 weeks ago','2 months ago','10 weeks ago','3 months ago'];
+    function fmtAge(m){ if(m<=0) return 'Birth'; if(m<24) return m+' month'+(m===1?'':'s'); return (Math.round(m/12*10)/10)+' years'; }
+    var CAL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="16" rx="3.4"/><path d="M3.5 9.5h17M8 3.3v3.4M16 3.3v3.4"/></svg>';
+    var CHEV='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
+    var DOTS='<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+    var CHAT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>';
+    var GROUPS=[['Third Year','Year 3','g-today',12,35,24],['Second Year','Year 2','g-week',3,23,12],['First Year','Year 1','g-earlier',2,11,0]];
+    var html='';
+    GROUPS.forEach(function(G,gi){
+      var label=G[0], ms=MS_YEARS[G[1]], cls=G[2], count=G[3], hi=G[4], lo=G[5];
+      var collapsed=gi>0, items='', thumbs=[];
+      for(var sib=0; sib<count; sib++){
+        var isM=sib<ms.length, name, nc, icon, desc;
+        if(isM){ name=ms[sib][0]; nc=TL_ACCENT[ms[sib][1]]||'#8574b5';
+          icon=MS_ART[name]?'<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">'+MS_ART[name]+'</svg>':HEART;
+          desc='A proud first - one for the memory book 💛'; }
+        else { name=TL_CUSTOM[(sib-ms.length)%TL_CUSTOM.length]; nc='#e0567a'; icon=HEART;
+          desc='A sweet little moment we want to remember 💛'; }
+        var age=count>1?Math.round(hi-(hi-lo)*sib/(count-1)):hi;
+        var por=(sib%3===1), k=gi*5+sib;
+        if(thumbs.length<3) thumbs.push(thumb(k));
+        var P=POSTERS[(gi*3+sib)%POSTERS.length], likes=6+((gi*4+sib*3)%20), cmts=2+(sib%3);
+        items+='<div class="titem">'+
+          '<div class="al-meta"><div class="al-age">'+fmtAge(age)+'</div></div>'+
+          '<span class="tnode" style="--nc:'+nc+'">'+icon+'</span>'+
+          '<div class="tcontent"><div class="mcard">'+
+            '<div class="mc-user"><div class="mc-av" style="--ac:'+P[2]+'">'+P[3]+'</div><div class="mc-id"><div class="mc-name">'+P[0]+' <span class="mc-rel">· '+P[1]+'</span></div><div class="mc-when">'+WHENS[k%WHENS.length]+'</div></div></div>'+
+            '<div class="mc-imgwrap"><div class="mc-img'+(por?' r34':'')+'" style="background-image:url(\''+photo(k,por)+'\')"></div>'+
+              '<div class="mc-fover"><span class="fo like"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg><span class="n">'+likes+'</span></span>'+
+              '<span class="fo">'+CHAT+' '+cmts+'</span></div></div>'+
+            '<div class="mc-titlerow"><div class="mc-title">'+name+'</div>'+
+              '<button class="mc-menu" onclick="event.stopPropagation();toast(\'View only\')" aria-label="Options">'+DOTS+'</button></div>'+
+            '<div class="mc-desc">'+desc+'</div>'+
+          '</div></div></div>';
+      }
+      var tHtml=thumbs.map(function(u){return '<span class="tg-th" style="background-image:url(\''+u+'\')"></span>';}).join('')+(count>3?'<span class="tg-th tg-more">+'+(count-3)+'</span>':'');
+      html+='<div class="tgroup-label '+cls+(collapsed?' collapsed':'')+'" onclick="toggleGroup(this)">'+
+        '<span class="tg-ic">'+CAL+'</span>'+
+        '<div class="tg-tx"><span class="tgl-name">'+label+'</span><span class="tg-sub">'+count+' memories</span></div>'+
+        '<span class="tg-thumbs">'+tHtml+'</span><span class="tg-chev">'+CHEV+'</span></div>'+
+        '<div class="tgroup'+(collapsed?' collapsed':'')+'">'+items+'</div>';
+    });
+    document.getElementById('mtimeline').innerHTML=html;
+    var tot=GROUPS.reduce(function(a,G){return a+G[3];},0);
+    var sc=document.getElementById('shCount'); if(sc) sc.textContent=tot+' shared';
+  })();
   (function initMems(){
     document.querySelectorAll('.mcard').forEach(function(card,i){
       card.dataset.mem=i;
@@ -524,33 +450,6 @@
     if(card){ var c=Array.prototype.slice.call(card.querySelectorAll('.fo')).filter(function(f){return !f.classList.contains('like');})[0]; if(c) c.childNodes[c.childNodes.length-1].textContent=m.comments.length; }
     var sc=document.querySelector('#memDetail .md-scroll'); sc.scrollTop=sc.scrollHeight;
   }
-  /* ---- match the main flow timeline: green heart node + time meta + photo-top card ---- */
-  (function(){
-    var HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg>';
-    var AGE_DATE={'first giggle':['3 months','Oct 18, 2025'],'sitting up':['7 months','Feb 15, 2026'],'bath time':['5 months','Dec 20, 2025'],'first tastes':['6 months','Jan 15, 2026'],'rolled over':['4 months','Nov 20, 2025'],'first smile':['2 months','Sep 18, 2025'],'coming home':['Birth','Jul 15, 2025']};
-    /* per-memory node accent, pale-tint style like the main flow (--nc drives bg/border/icon) */
-    var ACCENT={'first giggle':'#e8992f','sitting up':'#5a96d4','bath time':'#3fa8c6','first tastes':'#4fa877','rolled over':'#8574b5','first smile':'#e0567a','coming home':'#e07b54'};
-    document.querySelectorAll('.titem').forEach(function(it){
-      var node=it.querySelector('.tnode');
-      var card=it.querySelector('.mcard'); if(!card){ if(node){ node.innerHTML=HEART; node.style.background=''; node.style.setProperty('--nc','#e0567a'); } return; }
-      var title=card.querySelector('.mc-title'); var tt=title?title.textContent.toLowerCase():'';
-      var ad=null, nc='#e0567a'; for(var k in AGE_DATE){ if(tt.indexOf(k)>-1){ ad=AGE_DATE[k]; if(ACCENT[k]) nc=ACCENT[k]; break; } }
-      if(node){ node.innerHTML=HEART; node.style.background=''; node.style.setProperty('--nc', nc); }
-      var when=card.querySelector('.mc-when'); var whenTxt=when?when.textContent.trim():'';
-      if(when) when.parentNode.removeChild(when);
-      if(!it.querySelector(':scope > .al-meta')){
-        var meta=document.createElement('div'); meta.className='al-meta';
-        var age=ad?ad[0]:whenTxt, date=ad?ad[1]:'';
-        meta.innerHTML='<div class="al-age">'+age+'</div>';
-        it.insertBefore(meta, it.firstChild);
-      }
-      var title=card.querySelector('.mc-title'), menu=card.querySelector('.mc-menu');
-      if(title && menu && !(title.parentNode && title.parentNode.classList.contains('mc-titlerow'))){
-        var row=document.createElement('div'); row.className='mc-titlerow';
-        title.parentNode.insertBefore(row, title); row.appendChild(title); row.appendChild(menu);
-      }
-    });
-  })();
 </script>
 </body>
 </html>
