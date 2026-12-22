@@ -1464,22 +1464,25 @@
     })();
     /* ---- new clean timeline: age/date meta + green heart node + photo-top card ---- */
     var TL_HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg>';
-    var TL_AGES={
-      'Third Year':[['2 years','Aug 2, 2027'],['2.5 years','Feb 10, 2028'],['2 years','Sep 5, 2027'],['2.5 years','Mar 1, 2028'],['2 years','Oct 8, 2027'],['2.5 years','Apr 2, 2028']],
-      'Second Year':[['13 months','Aug 20, 2026'],['15 months','Oct 14, 2026'],['18 months','Jan 18, 2027'],['20 months','Mar 22, 2027'],['22 months','May 9, 2027'],['16 months','Nov 30, 2026']],
-      'First Year':[['Birth','Jul 15, 2025'],['2 months','Sep 18, 2025'],['4 months','Nov 20, 2025'],['6 months','Jan 15, 2026'],['9 months','Apr 12, 2026'],['11 months','Jun 20, 2026']],
-      'Today':[['Just now','Today'],['Just now','Today'],['Just now','Today'],['Just now','Today'],['Just now','Today'],['Just now','Today']]
-    };
+    /* each group's age range in months, newest (top) first → oldest (bottom) */
+    var TL_RANGE={ 'Third Year':[35,24], 'Second Year':[23,12], 'First Year':[11,0] };
+    function tlFmtAge(m){ if(m<=0) return 'Birth'; if(m<24) return m+' month'+(m===1?'':'s'); var y=Math.round(m/12*10)/10; return (y%1===0?y:y)+' years'; }
+    /* age for an item: descending across the group so newest is on top */
+    function tlAgeFor(grp,sib,total){
+      var r=TL_RANGE[grp];
+      if(r){ var hi=r[0],lo=r[1]; var m=(total>1)?Math.round(hi-(hi-lo)*(sib/(total-1))):hi; return tlFmtAge(m); }
+      return 'Just now';
+    }
     function tlShortYr(s){ return (s||'').replace(/(\d{1,2}),\s*\d{2}(\d{2})\b/, '$1, $2'); }
     function tlAssign(it){
       if(it.querySelector(':scope > .al-meta')) return;
       var grp=it.getAttribute('data-group')||'';
       var sib=0, p=it.previousElementSibling;
       while(p){ if(p.classList&&p.classList.contains('titem')&&p.getAttribute('data-group')===grp) sib++; p=p.previousElementSibling; }
-      var list=TL_AGES[grp]||TL_AGES['First Year'];
-      var pair=list[sib%list.length];
+      var total=document.querySelectorAll('#mtimeline .titem[data-group="'+grp+'"]').length;
+      var age=tlAgeFor(grp,sib,total);
       var meta=document.createElement('div'); meta.className='al-meta';
-      meta.innerHTML='<div class="al-age">'+pair[0]+'</div>';
+      meta.innerHTML='<div class="al-age">'+age+'</div>';
       it.insertBefore(meta, it.firstChild);
       var node=it.querySelector('.tnode');
       if(node){
