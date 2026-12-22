@@ -315,6 +315,11 @@
   .pf-stat .ps-v{font-size:20px;font-weight:800;color:var(--ink);margin-top:5px;}
   .pf-sec{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.2px;margin:22px 2px 11px;}
   .pf-pills{display:flex;flex-wrap:wrap;gap:8px;} .pf-pill{font-size:12.5px;font-weight:800;color:#7a68ad;background:#f1ecf8;padding:7px 14px;border-radius:20px;}
+  .pf-badges{display:flex;gap:12px;overflow-x:auto;margin:0 -22px;padding:2px 22px 4px;} .pf-badges::-webkit-scrollbar{display:none;}
+  .pf-badge{flex:0 0 auto;width:104px;background:#fff;border:1px solid rgba(139,116,181,.1);border-radius:16px;padding:14px 8px;text-align:center;}
+  .pb-ic{width:46px;height:46px;border-radius:14px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:23px;} .pb-t{display:block;font-size:11.5px;font-weight:800;color:var(--ink);margin-top:9px;}
+  .pf-delacct{display:flex;align-items:center;gap:12px;width:100%;border:none;background:#fff;border:1px solid rgba(224,86,122,.18);border-radius:16px;padding:14px;font-family:inherit;font-size:15px;font-weight:800;color:#e0567a;cursor:pointer;text-align:left;} .pf-delacct:active{background:#fdf0f3;}
+  .pf-delacct .pf-ic{background:#fdecec;color:#e0567a;}
   /* sub-sheet head */
   .ss-head{display:flex;align-items:center;gap:10px;margin:-2px 0 16px;}
   .ss-back{width:36px;height:36px;border:none;background:#f1ecf8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#7a68ad;cursor:pointer;flex-shrink:0;} .ss-back svg{width:19px;height:19px;}
@@ -1337,17 +1342,26 @@
             <button class="pf-editbtn" onclick="openEditFt()" aria-label="Edit profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
             <div class="pf-avwrap"><div class="pf-av">A</div><span class="pf-dot"></span></div>
             <div class="pf-name2">Agnes Miller <span class="pf-vf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>
-            <span class="pf-tagpill">New parent 🌱</span>
-            <div class="pf-level">Just getting started</div>
-            <div class="pf-bio">Mum to Mark 💛 Here to capture his firsts, milestones and all the little wins.</div>
+            <span class="pf-tagpill">Mom of 2</span>
+            <div class="pf-level">Gold Parent · Level 4</div>
+            <div class="pf-bio">Mum to Mark &amp; Lily 💕 Tracking milestones, memories and all the little wins.</div>
             <div class="pf-stats">
-              <div class="pf-stat"><div class="ps-l">MEMORIES</div><div class="ps-v">0</div></div>
-              <div class="pf-stat"><div class="ps-l">MILESTONES</div><div class="ps-v">0</div></div>
-              <div class="pf-stat"><div class="ps-l">CHILDREN</div><div class="ps-v">1</div></div>
+              <div class="pf-stat"><div class="ps-l">MEMORIES</div><div class="ps-v">12</div></div>
+              <div class="pf-stat"><div class="ps-l">STREAK</div><div class="ps-v">23 🔥</div></div>
+              <div class="pf-stat"><div class="ps-l">POINTS</div><div class="ps-v">1,250</div></div>
             </div>
           </div>
           <div class="pf-sec">Interests</div>
-          <div class="pf-pills"><span class="pf-pill">Milestones</span><span class="pf-pill">Sleep</span><span class="pf-pill">Feeding</span><span class="pf-pill">First foods</span></div>
+          <div class="pf-pills"><span class="pf-pill">Milestones</span><span class="pf-pill">Feeding</span><span class="pf-pill">Sleep</span><span class="pf-pill">Play</span></div>
+          <div class="pf-sec">Badges earned</div>
+          <div class="pf-badges">
+            <div class="pf-badge"><span class="pb-ic" style="background:#fff4d6;color:#c2931f">🏅</span><span class="pb-t">First Memory</span></div>
+            <div class="pf-badge"><span class="pb-ic" style="background:#ffe1ea;color:#d6567a">🔥</span><span class="pb-t">7-Day Streak</span></div>
+            <div class="pf-badge"><span class="pb-ic" style="background:#e2f5e8;color:#2fa96f">✅</span><span class="pb-t">Checklist Champ</span></div>
+            <div class="pf-badge"><span class="pb-ic" style="background:#daf0f7;color:#2b93b0">⭐</span><span class="pb-t">Super Parent</span></div>
+          </div>
+          <div class="pf-sec">Account</div>
+          <button class="pf-delacct" onclick="openDeleteAcctFt()"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></span><span>Delete Account</span></button>
         </div>
       </div>
 
@@ -1486,6 +1500,17 @@
           <div class="lo-t">Log out?</div>
           <div class="lo-s">You’ll need to sign back in to see Mark’s memories and milestones.</div>
           <div class="lo-act"><button class="lo-keep" onclick="document.getElementById('ftLogout').classList.remove('open')">Stay</button><button class="lo-go" onclick="memToast('Logged out');document.getElementById('ftLogout').classList.remove('open')">Log out</button></div>
+        </div>
+      </div>
+
+      <!-- Delete account confirm -->
+      <div class="lo-layer" id="ftDelAcct">
+        <div class="lo-bd" onclick="document.getElementById('ftDelAcct').classList.remove('open')"></div>
+        <div class="lo-card">
+          <div class="lo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></div>
+          <div class="lo-t">Delete account?</div>
+          <div class="lo-s">This permanently deletes your account, all children and their records. This can’t be undone.</div>
+          <div class="lo-act"><button class="lo-keep" onclick="document.getElementById('ftDelAcct').classList.remove('open')">Keep account</button><button class="lo-go" onclick="memToast('Account deleted');document.getElementById('ftDelAcct').classList.remove('open')">Delete</button></div>
         </div>
       </div>
 
@@ -1966,6 +1991,7 @@
   function openTermsFt(){ ftOpenSheet('ftTerms'); }
   function openPrivacyFt(){ ftOpenSheet('ftPrivacy'); }
   function logoutFt(){ closeProfileMenu(); document.getElementById('ftLogout').classList.add('open'); }
+  function openDeleteAcctFt(){ document.getElementById('ftDelAcct').classList.add('open'); }
   function toggleFaqFt(q){ var f=q.parentNode; var open=f.classList.toggle('open'); var a=f.querySelector('.faq-a'); if(a) a.style.maxHeight=open?(a.scrollHeight+'px'):'0'; }
 
   function ftCommTab(t){
