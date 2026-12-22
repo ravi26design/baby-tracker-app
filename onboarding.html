@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baby Tracker — Onboarding</title>
+<title>Baby Tracker - Onboarding</title>
 <style>
   :root{
     --ink:#3a332e; --muted:#a99c92;
@@ -14,7 +14,7 @@
     --btn-shadow:0 12px 22px -10px rgba(140,116,181,.7);
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  /* flat design — no drop shadows anywhere */
+  /* flat design - no drop shadows anywhere */
   *,*::before,*::after{box-shadow:none!important;}
   html,body{height:100%;}
   body{
@@ -98,7 +98,7 @@
   .auth-h{font-size:26px;font-weight:800;letter-spacing:-.4px;margin-top:30px;}
   .auth-sub{font-size:14.5px;color:#7d7770;font-weight:500;line-height:1.6;margin-top:14px;max-width:300px;}
   .auth-foot{padding:0 26px 30px;}
-  /* notification permission — iOS system alert style */
+  /* notification permission - iOS system alert style */
   .sysalert-scrim{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(38,28,48,.3);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);}
   .sysalert{width:270px;border-radius:14px;overflow:hidden;background:rgba(250,250,251,.82);-webkit-backdrop-filter:saturate(1.6) blur(22px);backdrop-filter:saturate(1.6) blur(22px);box-shadow:0 12px 44px rgba(0,0,0,.22);font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',system-ui,sans-serif;animation:sysPop .26s cubic-bezier(.3,.9,.3,1.25) both;}
   .sysalert-body{padding:19px 16px 15px;text-align:center;}
@@ -280,12 +280,12 @@
               <p>Save photos and little notes for every moment as your baby grows.</p>
             </div>
             <div class="slide">
-              <div class="slide-art illus"><img src="celebrate-milestone.webp" alt="Celebrate every milestone — a joyful child with a trophy"></div>
+              <div class="slide-art illus"><img src="celebrate-milestone.webp" alt="Celebrate every milestone - a joyful child with a trophy"></div>
               <h2>Celebrate every milestone</h2>
-              <p>First smile, first steps, first words — we'll help you remember them all.</p>
+              <p>First smile, first steps, first words - we'll help you remember them all.</p>
             </div>
             <div class="slide">
-              <div class="slide-art illus"><img src="caring-community.webp" alt="A caring community — a family held in a heart"></div>
+              <div class="slide-art illus"><img src="caring-community.webp" alt="A caring community - a family held in a heart"></div>
               <h2>A caring community</h2>
               <p>Connect with parents and trusted experts who've been right where you are.</p>
             </div>
@@ -306,7 +306,7 @@
         <div class="auth-body">
           <div class="auth-logo">👶</div>
           <div class="auth-h" id="authH">Create your account</div>
-          <div class="auth-sub" id="authSub">Baby Tracker uses Google so your little one's memories stay safe — and signing in is just one tap.</div>
+          <div class="auth-sub" id="authSub">Baby Tracker uses Google so your little one's memories stay safe - and signing in is just one tap.</div>
         </div>
         <div class="auth-foot">
           <button class="gbtn" onclick="googleAuth()">
@@ -356,7 +356,7 @@
                 <button type="button" class="on" onclick="setChildMode('own')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>My child</button>
                 <button type="button" onclick="setChildMode('shared')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.1"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17.5" cy="9" r="2.3"/><path d="M16 14.4c2.2.2 4 1.8 4 4.1"/></svg>Shared child</button>
               </div>
-              <div class="mode-hint" id="modeHint">Create a profile for your own baby — you'll have full access.</div>
+              <div class="mode-hint" id="modeHint">Create a profile for your own baby - you'll have full access.</div>
 
               <div class="ob-body" id="modeOwn">
                 <label class="lbl">Baby's name</label>
@@ -440,7 +440,7 @@
         </div>
       </div>
 
-      <!-- milestone check — celebration -->
+      <!-- milestone check - celebration -->
       <div class="view" id="mcdone">
         <div class="mc2-conf" id="mcConf"></div>
         <div class="mc2done-in">
@@ -484,7 +484,7 @@
 
   function show(id){ document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('on', v.id===id); }); }
 
-  /* splash chime — a short, cheerful arpeggio synthesised with Web Audio (no audio file) */
+  /* splash chime - a short, cheerful arpeggio synthesised with Web Audio (no audio file) */
   function splashChime(){
     try{
       var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
@@ -549,7 +549,7 @@
     track.addEventListener('pointercancel', function(){ x0=null; });
   })();
 
-  /* auth — google only (sign up = sign in) */
+  /* auth - google only (sign up = sign in) */
   function openAuth(){ document.getElementById('authSwitch').innerHTML=''; show('auth'); }
   function googleAuth(){ DATA.user='Priya'; show('notifPerm'); } /* real app: name comes from the Google account; ask for notifications right after login */
   function allowNotif(){ /* real app: request the OS notification permission here */ goOnb(); }
@@ -577,7 +577,9 @@
     document.getElementById('modeShared').style.display = own ? 'none' : '';
     document.getElementById('step1Head').textContent = own ? "Set up your baby's profile" : "View a shared child";
     document.getElementById('step1Sub').textContent = own ? "A few quick details to personalize your little one's journey." : "Enter an invite code to follow a child someone shared with you.";
-    document.getElementById('modeHint').textContent = own ? "Create a profile for your own baby — you'll have full access." : "Join a child a parent has shared with you.";
+    var mh=document.getElementById('modeHint');
+    mh.textContent = own ? "Create a profile for your own baby - you'll have full access." : "";
+    mh.style.display = own ? '' : 'none';
     checkStep();
   }
   function checkStep(){
@@ -656,7 +658,7 @@
     var age=babyAgeText(), title, msg;
     if(age==='on the way'){
       title='All set, '+(DATA.user||'there')+'! 🎉';
-      msg=DATA.name+" is on the way — let's get everything ready for the big day.";
+      msg=DATA.name+" is on the way - let's get everything ready for the big day.";
     } else if(age){
       title='Wow - '+DATA.name+' is '+age+' already! 🎉';
       msg="Let's quickly check a few key milestones to see how "+DATA.name+" is doing.";
@@ -687,7 +689,7 @@
     var m=(now.getFullYear()-b.getFullYear())*12+(now.getMonth()-b.getMonth());
     if(now.getDate()<b.getDate()) m--; return m<0?0:m;
   }
-  /* category metadata — name + orange line icon */
+  /* category metadata - name + orange line icon */
   var MC_CAT={
     social:{name:'Social', ic:'<svg viewBox="0 0 24 24" fill="none" stroke="#8574b5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="10" r="6"/><path d="M6.9 9.6h.01M11.1 9.6h.01M7.1 12.3c.5.6 1.1.9 1.9.9s1.4-.3 1.9-.9"/><circle cx="16.4" cy="13" r="5" fill="#f1ecf7"/><path d="M14.8 12.7h.01M18 12.7h.01M14.9 14.6c.4.5.9.7 1.5.7s1.1-.2 1.5-.7"/></svg>'},
     cognitive:{name:'Cognitive', ic:'<svg viewBox="0 0 24 24" fill="none" stroke="#8574b5" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.9 10.6c.7.6 1.1 1.2 1.2 2.4h5.4c.1-1.2.5-1.8 1.2-2.4A6 6 0 0 0 12 3z"/></svg>'},
