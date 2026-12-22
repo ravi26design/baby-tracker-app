@@ -1464,6 +1464,13 @@
     })();
     /* ---- new clean timeline: age/date meta + green heart node + photo-top card ---- */
     var TL_HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg>';
+    /* extra predefined "first" memories (beyond the milestone list) → their icon */
+    var TL_EXTRA_ICON={
+      'First Bath Splashes':'<path d="M3 13h18v2a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z"/><path d="M6 13V6.6A2.3 2.3 0 0 1 8.3 4.3a2.2 2.2 0 0 1 2.2 1.8"/><path d="M6.5 18l-1 2M18 18l1 2"/>',
+      'First Smile':'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>',
+      'First Giggle':'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>'
+    };
+    function tlPreIcon(t){ return (typeof MS_SVG!=='undefined'&&MS_SVG[t]) || TL_EXTRA_ICON[t] || null; }
     /* each group's age range in months, newest (top) first → oldest (bottom) */
     var TL_RANGE={ 'Third Year':[35,24], 'Second Year':[23,12], 'First Year':[11,0] };
     function tlFmtAge(m){ if(m<=0) return 'Birth'; if(m<24) return m+' month'+(m===1?'':'s'); var y=Math.round(m/12*10)/10; return (y%1===0?y:y)+' years'; }
@@ -1487,9 +1494,9 @@
       var node=it.querySelector('.tnode');
       if(node){
         var tEl=it.querySelector('.mc-title'); var tt=tEl?tEl.textContent.trim():'';
-        var pre=(typeof MS_SVG!=='undefined')&&MS_SVG[tt];
+        var preSvg=tlPreIcon(tt);
         var nc, icon;
-        if(pre){ nc='#8574b5'; icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+MS_SVG[tt]+'</svg>'; }
+        if(preSvg){ nc='#8574b5'; icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+preSvg+'</svg>'; }
         else { nc='#e0567a'; icon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg>'; }
         node.innerHTML=icon; node.style.background=''; node.style.setProperty('--nc', nc); node.setAttribute('data-styled','1');
       }
