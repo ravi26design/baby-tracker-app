@@ -612,6 +612,23 @@
   .am-grp.on{background:color-mix(in srgb,#8574b5 9%,#fff);border-color:#9b8bc4;}
   .am-grp.on .am-grp-ck{background:#8574b5;border-color:#8574b5;color:#fff;}
   .am-grp:active{transform:scale(.995);}
+  .am-grp-inv{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;border:1.4px solid color-mix(in srgb,#8574b5 28%,#fff);background:color-mix(in srgb,#8574b5 10%,#fff);color:#7a5fd0;border-radius:11px;padding:6px 10px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;transition:background .14s;}
+  .am-grp-inv svg{width:14px;height:14px;}
+  .am-grp-inv:active{background:color-mix(in srgb,#8574b5 18%,#fff);}
+  /* group invite share sheet */
+  .gs-sheet{border-radius:26px 26px 46px 46px;}
+  .gs-head{padding:4px 2px 16px;}
+  .gs-title{font-size:19px;font-weight:850;color:var(--ink);letter-spacing:-.3px;}
+  .gs-sub{font-size:13px;font-weight:650;color:#a79fb0;margin-top:3px;letter-spacing:.1px;}
+  .gs-apps{display:flex;gap:16px;overflow-x:auto;padding:2px 2px 8px;}
+  .gs-apps::-webkit-scrollbar{display:none;}
+  .gs-app{display:flex;flex-direction:column;align-items:center;gap:9px;flex:0 0 auto;border:none;background:none;font-family:inherit;cursor:pointer;width:66px;}
+  .gs-app:active{transform:scale(.96);}
+  .gs-ic{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .gs-ic svg{width:27px;height:27px;}
+  .gs-nm{font-size:12.5px;font-weight:750;color:var(--ink);}
+  .gs-toast{position:absolute;left:50%;bottom:118px;transform:translateX(-50%) translateY(8px);background:rgba(30,20,38,.92);color:#fff;font-size:12.5px;font-weight:700;padding:9px 15px;border-radius:13px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:62;}
+  .gs-toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
   /* custom date picker */
   .dtpk{position:absolute;inset:11px;border-radius:46px;overflow:hidden;z-index:90;visibility:hidden;}
   .dtpk.open{visibility:visible;}
@@ -944,6 +961,23 @@
         </div>
       </div>
 
+      <!-- group invite share sheet -->
+      <div class="mt-layer" id="grpShareSheet">
+        <div class="mt-bd" onclick="closeGrpShare()"></div>
+        <div class="mt-sheet gs-sheet">
+          <div class="mt-grab"><span></span></div>
+          <div class="gs-head"><div class="gs-title">Share invite</div><div class="gs-sub" id="gsSub">cucu.app/join/…</div></div>
+          <div class="gs-apps">
+            <button type="button" class="gs-app" onclick="gsShareVia('WhatsApp')"><span class="gs-ic" style="background:#25d366"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 3.5H9l1.2 3.2-1.6 1.2a11 11 0 0 0 5.4 5.4l1.2-1.6L18.5 15v2.4a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></span><span class="gs-nm">WhatsApp</span></button>
+            <button type="button" class="gs-app" onclick="gsShareVia('Messages')"><span class="gs-ic" style="background:#34c759"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.3 8.3 0 0 1-12.4 7.2L3 20.5l1.8-5.4A8.3 8.3 0 1 1 21 11.5Z"/></svg></span><span class="gs-nm">Messages</span></button>
+            <button type="button" class="gs-app" onclick="gsShareVia('Telegram')"><span class="gs-ic" style="background:#29a9eb"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 2 11l6 2.4L11 21l3-5 6 3.5z"/><path d="M8 13.4 22 3l-8 13"/></svg></span><span class="gs-nm">Telegram</span></button>
+            <button type="button" class="gs-app" onclick="gsShareVia('Email')"><span class="gs-ic" style="background:#e24d7a"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span><span class="gs-nm">Email</span></button>
+            <button type="button" class="gs-app" onclick="gsShareVia('Copy')"><span class="gs-ic" style="background:#8574b5"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></span><span class="gs-nm">Copy</span></button>
+          </div>
+        </div>
+        <div class="gs-toast" id="gsToast"></div>
+      </div>
+
       <!-- custom date picker -->
       <div class="dtpk" id="dtPick">
         <div class="dtpk-bd" onclick="closeDtPicker()"></div>
@@ -1178,17 +1212,19 @@
     }
     function removeMemPhoto(i){ MEM_PHOTOS.splice(i,1); renderMemPhotos(); }
     var MS_DESC={'First Walk':'The first wobbly steps — so proud! 👣','First Smile':'That first gummy smile melted our hearts. 😊','First Steps':'Off and running — a huge milestone! 🎉','First Word':'The first little word we’ll never forget. 🗣️','First Food':'Messy, happy and a brand-new taste adventure! 🥣','First Bath':'Splashes, giggles and bubbles everywhere. 🛁'};
-    var MEM_GROUPS=[{nm:"Mark's Village",av:'🏡',sub:'4 members',col:'#39a876'},{nm:'Close Family',av:'❤️',sub:'2 members',col:'#e0638f'},{nm:'Playdate Parents',av:'🧸',sub:'3 members',col:'#e0a44e'}];
+    var MEM_GROUPS=[{nm:"Mark's Village",av:'🏡',sub:'4 members',col:'#39a876',code:'j4t73cq'},{nm:'Close Family',av:'❤️',sub:'2 members',col:'#e0638f',code:'f2k9mp1'},{nm:'Playdate Parents',av:'🧸',sub:'3 members',col:'#e0a44e',code:'p7x4rd2'}];
     var MEM_GROUP_SEL=[];
     var GRP_CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4 4 10-10"/></svg>';
+    var GRP_SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8 15.7 6.4M8.3 13.2l7.4 4.4"/></svg>';
     function renderMemGroups(){
       var el=document.getElementById('afGroups'); if(!el) return;
       el.innerHTML=MEM_GROUPS.map(function(g,i){
         var on=MEM_GROUP_SEL.indexOf(i)>=0;
-        return '<button type="button" class="am-grp'+(on?' on':'')+'" onclick="toggleMemGroup('+i+')">'+
+        return '<div class="am-grp'+(on?' on':'')+'" onclick="toggleMemGroup('+i+')">'+
           '<span class="am-grp-av" style="background:color-mix(in srgb,'+g.col+' 15%,#fff)">'+g.av+'</span>'+
           '<span class="am-grp-tx"><span class="am-grp-nm">'+g.nm+'</span><span class="am-grp-sub">'+g.sub+'</span></span>'+
-          '<span class="am-grp-ck">'+GRP_CHECK+'</span></button>';
+          '<button type="button" class="am-grp-inv" onclick="event.stopPropagation();openGrpShare('+i+')">'+GRP_SHARE+'<span>Invite</span></button>'+
+          '<span class="am-grp-ck">'+GRP_CHECK+'</span></div>';
       }).join('');
     }
     function toggleMemGroup(i){ var p=MEM_GROUP_SEL.indexOf(i); if(p>=0) MEM_GROUP_SEL.splice(p,1); else MEM_GROUP_SEL.push(i); renderMemGroups(); }
@@ -1233,6 +1269,14 @@
     function openMemType(){ renderMemTypeList(); document.getElementById('memTypeSheet').classList.add('open'); }
     function closeMemType(){ document.getElementById('memTypeSheet').classList.remove('open'); }
     function selectMemType(name){ setMemType(name); if(name!=='Custom'){ var t=document.getElementById('afTitle'); if(t&&!t.value.trim()) t.value=curChildName()+"'s "+name; } closeMemType(); }
+
+    /* ---------- group invite share sheet ---------- */
+    var GS_LINK='';
+    function openGrpShare(i){ var g=MEM_GROUPS[i]; GS_LINK='cucu.app/join/'+(g&&g.code||''); document.getElementById('gsSub').textContent=GS_LINK; document.getElementById('grpShareSheet').classList.add('open'); }
+    function closeGrpShare(){ document.getElementById('grpShareSheet').classList.remove('open'); }
+    function gsShareVia(app){ gsToast(app==='Copy' ? 'Invite link copied' : 'Opening '+app+'…'); setTimeout(closeGrpShare, 420); }
+    var _gsTt;
+    function gsToast(msg){ var t=document.getElementById('gsToast'); if(!t) return; t.textContent=msg; t.classList.add('show'); clearTimeout(_gsTt); _gsTt=setTimeout(function(){ t.classList.remove('show'); },1400); }
 
     /* ---------- custom date picker ---------- */
     var DT_MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
