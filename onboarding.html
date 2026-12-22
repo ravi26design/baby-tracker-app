@@ -224,6 +224,17 @@
   .seg button{flex:1;border:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:800;padding:13px 6px;border-radius:14px;background:#fff;color:#8574b5;transition:.14s;box-shadow:inset 0 0 0 1px rgba(139,116,181,.12);display:inline-flex;align-items:center;justify-content:center;gap:6px;}
   .seg-ic{width:16px;height:16px;flex-shrink:0;}
   .seg button.sel{background:linear-gradient(155deg,var(--lav-1),var(--lav-2));color:#fff;box-shadow:none;}
+  /* child-mode toggle (own vs shared) */
+  .mode-seg{display:flex;gap:6px;background:#eae2f4;border-radius:16px;padding:5px;margin-top:22px;}
+  .mode-seg button{flex:1;border:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:800;padding:12px 6px;border-radius:12px;background:transparent;color:#8574b5;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:7px;}
+  .mode-seg button.on{background:#fff;color:var(--ink);outline:1px solid rgba(139,116,181,.14);}
+  .mode-seg button svg{width:16px;height:16px;flex-shrink:0;}
+  .mode-hint{font-size:12px;color:#8a8296;font-weight:500;margin-top:11px;line-height:1.45;}
+  .shared-info{display:flex;gap:11px;align-items:flex-start;background:#f3eefb;border-radius:16px;padding:14px;margin-top:18px;outline:1px solid rgba(139,116,181,.12);}
+  .shared-info .si-ic{width:34px;height:34px;border-radius:11px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;color:#7a68ad;background:#fff;}
+  .shared-info .si-ic svg{width:18px;height:18px;}
+  .shared-info .si-tx{font-size:12.5px;color:#6f6683;font-weight:500;line-height:1.5;}
+  .shared-info .si-tx b{color:var(--ink);font-weight:750;}
   .bell{width:110px;height:110px;border-radius:34px;margin:8px auto 0;display:flex;align-items:center;justify-content:center;font-size:54px;
     background:linear-gradient(150deg,#efeaf7,#e3daf6);box-shadow:var(--shadow-soft);}
   .perk{display:flex;align-items:center;gap:12px;font-size:13.5px;color:#6a645f;font-weight:600;margin-top:14px;}
@@ -338,9 +349,16 @@
 
             <!-- step 1: baby profile (name, avatar, dob, gender) -->
             <div class="ostep">
-              <div class="ob-h" style="margin-top:8px">Set up your baby's profile</div>
-              <div class="ob-sub">A few quick details to personalize your little one's journey.</div>
-              <div class="ob-body">
+              <div class="ob-h" style="margin-top:8px" id="step1Head">Set up your baby's profile</div>
+              <div class="ob-sub" id="step1Sub">A few quick details to personalize your little one's journey.</div>
+
+              <div class="mode-seg" id="childMode">
+                <button type="button" class="on" onclick="setChildMode('own')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>My child</button>
+                <button type="button" onclick="setChildMode('shared')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.1"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17.5" cy="9" r="2.3"/><path d="M16 14.4c2.2.2 4 1.8 4 4.1"/></svg>Shared child</button>
+              </div>
+              <div class="mode-hint" id="modeHint">Create a profile for your own baby — you'll have full access.</div>
+
+              <div class="ob-body" id="modeOwn">
                 <label class="lbl">Baby's name</label>
                 <input class="field" id="babyName" type="text" placeholder="e.g. Mark" oninput="checkStep()" autocomplete="off">
                 <label class="lbl" style="margin-top:22px">Choose an avatar</label>
@@ -364,6 +382,16 @@
                 <label class="lbl" style="margin-top:22px">Referral code <span class="lbl-opt">Optional</span></label>
                 <input class="field" id="referralCode" type="text" placeholder="CUCU-2K4P" autocomplete="off" autocapitalize="characters" spellcheck="false" style="letter-spacing:.5px;text-transform:uppercase">
                 <div class="ref-hint">Have a code from a friend? Enter it to unlock your invite reward.</div>
+              </div>
+
+              <div class="ob-body" id="modeShared" style="display:none">
+                <label class="lbl">Invite code</label>
+                <input class="field" id="sharedCode" type="text" placeholder="e.g. CUCU-J4T7" autocomplete="off" autocapitalize="characters" spellcheck="false" style="letter-spacing:.5px;text-transform:uppercase" oninput="checkStep()">
+                <div class="ref-hint">Ask a parent to share their invite code with you from Profile → Invite.</div>
+                <div class="shared-info">
+                  <span class="si-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M2.5 12S5.5 5.5 12 5.5 21.5 12 21.5 12 18.5 18.5 12 18.5 2.5 12 2.5 12z"/></svg></span>
+                  <span class="si-tx"><b>View-only access.</b> You'll see the child's shared memories but can't edit anything. The parent can change or remove your access at any time.</span>
+                </div>
               </div>
             </div>
 
@@ -547,9 +575,24 @@
     document.getElementById('obBtn').textContent = last ? 'Finish' : 'Continue';
     checkStep();
   }
+  var CHILD_MODE='own';
+  function setChildMode(m){
+    CHILD_MODE=m;
+    var own=m==='own';
+    document.querySelectorAll('#childMode button').forEach(function(b,i){ b.classList.toggle('on', (i===0)===own); });
+    document.getElementById('modeOwn').style.display = own ? '' : 'none';
+    document.getElementById('modeShared').style.display = own ? 'none' : '';
+    document.getElementById('step1Head').textContent = own ? "Set up your baby's profile" : "View a shared child";
+    document.getElementById('step1Sub').textContent = own ? "A few quick details to personalize your little one's journey." : "Enter an invite code to follow a child someone shared with you.";
+    document.getElementById('modeHint').textContent = own ? "Create a profile for your own baby — you'll have full access." : "Join a child a parent has shared with you.";
+    checkStep();
+  }
   function checkStep(){
     var ok=true;
-    if(step===0) ok = (document.getElementById('babyName').value||'').trim().length>0 && !!document.getElementById('babyDob').value;
+    if(step===0){
+      if(CHILD_MODE==='shared') ok = (document.getElementById('sharedCode').value||'').trim().length>=4;
+      else ok = (document.getElementById('babyName').value||'').trim().length>0 && !!document.getElementById('babyDob').value;
+    }
     document.getElementById('obBtn').disabled = !ok;
   }
   function obBack(){ if(step>0){ step--; renderStep(); } else { openAuth('signup'); } }
