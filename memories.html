@@ -688,10 +688,38 @@
   .am-save:active{transform:scale(.99);}
   .pp-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;}
   .pp-row::-webkit-scrollbar{display:none;}
-  .pp-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:100%;height:158px;border-radius:20px;background:#faf8fc;border:1.6px dashed #d3c9ea;color:#8574b5;font-size:14.5px;font-weight:800;cursor:pointer;transition:transform .12s;}
-  .pp-big:active{transform:scale(.99);}
-  .pp-big svg{width:28px;height:28px;}
-  .pp-big small{font-size:11.5px;font-weight:600;color:#a99fbe;}
+  .pp-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;min-height:176px;padding:26px 16px;border-radius:22px;background:linear-gradient(170deg,#faf7fd,#f4eefa);border:1.7px dashed #cdbfe8;color:#8574b5;cursor:pointer;transition:transform .12s,border-color .15s;}
+  .pp-big:active{transform:scale(.99);border-color:#b7a6df;}
+  .pp-camtile{width:56px;height:56px;border-radius:17px;background:#fff;border:1px solid #efe9f6;display:flex;align-items:center;justify-content:center;margin-bottom:3px;}
+  .pp-camtile svg{width:26px;height:26px;color:#8574b5;}
+  .pp-big .pp-ttl{font-size:16px;font-weight:800;color:#7a5fd0;letter-spacing:-.2px;}
+  .pp-big small{font-size:12px;font-weight:600;color:#a99fbe;}
+  .pp-big .pp-ratio{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#7a5fd0;background:color-mix(in srgb,#8574b5 12%,#fff);padding:6px 13px;border-radius:13px;margin-top:6px;border:1px solid color-mix(in srgb,#8574b5 16%,#fff);}
+  .pp-big .pp-ratio svg{width:14px;height:14px;}
+  /* memory type field + picker */
+  #afTypeText{display:inline-flex;align-items:center;}
+  .aft-ic{display:inline-flex;align-items:center;margin-right:8px;color:#8574b5;}
+  .aft-ic svg{width:18px;height:18px;}
+  .aft-ic:empty{display:none;}
+  .mt-layer{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:50;visibility:hidden;}
+  .mt-layer.open{visibility:visible;}
+  .mt-bd{position:absolute;inset:0;background:rgba(35,22,12,.44);opacity:0;transition:opacity .28s;}
+  .mt-layer.open .mt-bd{opacity:1;}
+  .mt-sheet{position:absolute;left:0;right:0;bottom:0;max-height:74%;display:flex;flex-direction:column;background:#fff;border-radius:26px 26px 46px 46px;padding:8px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .34s cubic-bezier(.22,.9,.3,1);}
+  .mt-layer.open .mt-sheet{transform:none;}
+  .mt-grab{padding:6px 0 4px;} .mt-grab span{display:block;width:42px;height:5px;border-radius:3px;background:#e6dfdf;margin:0 auto;}
+  .mt-title{font-size:17px;font-weight:850;color:var(--ink);text-align:center;margin:2px 0 12px;}
+  .mt-list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;}
+  .mt-list::-webkit-scrollbar{display:none;}
+  .mt-opt{display:flex;align-items:center;gap:12px;width:100%;border:1.5px solid #ece7f1;background:#faf8fc;border-radius:15px;padding:10px 13px;font-family:inherit;cursor:pointer;text-align:left;transition:background .12s,border-color .12s;}
+  .mt-opt:active{background:#f3eff9;}
+  .mt-opt.on{border-color:#9b8bc4;background:color-mix(in srgb,#8574b5 8%,#fff);}
+  .mt-ic{width:38px;height:38px;border-radius:12px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--mtc,#8574b5) 14%,#fff);color:var(--mtc,#8574b5);}
+  .mt-ic svg{width:20px;height:20px;}
+  .mt-n{flex:1;font-size:14.5px;font-weight:800;color:var(--ink);}
+  .mt-ck{width:22px;height:22px;border-radius:50%;flex:0 0 auto;border:2px solid #d8d0e6;display:flex;align-items:center;justify-content:center;color:#fff;}
+  .mt-opt.on .mt-ck{background:#8574b5;border-color:#8574b5;}
+  .mt-ck svg{width:12px;height:12px;display:none;} .mt-opt.on .mt-ck svg{display:block;}
   .pp-card{position:relative;width:132px;height:158px;flex-shrink:0;border-radius:20px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
   .pp-x{position:absolute;top:8px;right:8px;width:25px;height:25px;border-radius:50%;background:rgba(20,14,10,.6);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;}
   .pp-add-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:132px;height:158px;flex-shrink:0;border-radius:20px;background:#faf8fc;border:1.6px dashed #d3c9ea;color:#8574b5;font-size:12px;font-weight:800;cursor:pointer;transition:transform .12s;}
@@ -893,13 +921,24 @@
             <div class="add-form">
               <div class="pp-row" id="mPhotos"></div>
               <div class="fld"><label>Title</label><input id="afTitle" type="text" placeholder="e.g. First Smile" /></div>
-              <div class="fld"><label>Date</label><input id="afDate" type="hidden"><button type="button" class="fld-date" onclick="openMemDate()"><span id="afDateText" class="fld-date-ph">dd/mm/yyyy</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9h17M8 3v3M16 3v3"/></svg></button></div>
+              <div class="fld"><label>Memory type</label><button type="button" class="fld-date" onclick="openMemType()"><span id="afTypeText"><span class="aft-ic" id="afTypeIc"></span>Custom</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></div>
+              <div class="fld"><label>Memory Date</label><input id="afDate" type="hidden"><button type="button" class="fld-date" onclick="openMemDate()"><span id="afDateText" class="fld-date-ph">dd/mm/yyyy</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9h17M8 3v3M16 3v3"/></svg></button></div>
               <div class="fld"><label>Description</label><textarea id="afDesc" placeholder="Write a little note about this moment..."></textarea></div>
               <div class="fld"><label>Share with group</label><div class="am-groups" id="afGroups"></div></div>
             </div>
           </div>
           <div class="am-foot"><button class="am-save" onclick="saveMemory()">Save</button></div>
           <input type="file" id="mFile" accept="image/*" multiple hidden onchange="addMemPhotos(this)" />
+        </div>
+      </div>
+
+      <!-- memory type picker -->
+      <div class="mt-layer" id="memTypeSheet">
+        <div class="mt-bd" onclick="closeMemType()"></div>
+        <div class="mt-sheet">
+          <div class="mt-grab"><span></span></div>
+          <div class="mt-title">Memory type</div>
+          <div class="mt-list" id="memTypeList"></div>
         </div>
       </div>
 
@@ -1086,7 +1125,7 @@
     var PP_CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     function renderMemPhotos(){
       var row=document.getElementById('mPhotos');
-      if(!MEM_PHOTOS.length){ row.innerHTML='<label class="pp-big" for="mFile">'+PP_CAM+'<span>Add photos</span><small>Tap to upload from your gallery</small></label>'; return; }
+      if(!MEM_PHOTOS.length){ row.innerHTML='<label class="pp-big" for="mFile"><span class="pp-camtile">'+PP_CAM+'</span><span class="pp-ttl">Add photos</span><small>Tap to upload from your gallery</small><small class="pp-ratio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v4H2M18 22v-4h4"/><path d="M6 6h11a1 1 0 0 1 1 1v11"/></svg>size: 3:3 or 3:4. Other sizes may be cropped.</small></label>'; return; }
       var html=MEM_PHOTOS.map(function(src,i){ return '<div class="pp-card" style="background-image:url(\''+src+'\')"><button class="pp-x" onclick="removeMemPhoto('+i+')" aria-label="Remove">&times;</button></div>'; }).join('');
       html+='<label class="pp-add-card" for="mFile">'+PP_CAM+'<span>Add</span></label>';
       row.innerHTML=html;
@@ -1156,13 +1195,40 @@
       MEM_PHOTOS=[]; renderMemPhotos();
       MEM_GROUP_SEL=[]; renderMemGroups();
       document.getElementById('afTitle').value = title || '';
-      document.getElementById('afDate').value = title ? new Date().toISOString().slice(0,10) : '';
+      setMemType(title && typeList().indexOf(title)>=0 ? title : 'Custom');
+      document.getElementById('afDate').value = '';
       document.getElementById('afDesc').value = title ? (MS_DESC[title] || ('A special first — '+title.toLowerCase()+'! 💛')) : '';
       document.getElementById('addSheetTitle').textContent = title ? ('Add · '+title) : 'Add Custom Memory';
       syncMemDate();
       document.getElementById('addSheet').classList.add('open');
     }
     function closeAdd(){ document.getElementById('addSheet').classList.remove('open'); }
+
+    /* ---------- memory type picker ---------- */
+    var AF_TYPE='Custom';
+    var TYPE_HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg>';
+    function typeIcon(name){
+      if(name==='Custom') return TYPE_HEART;
+      if(typeof MS_ART!=='undefined'&&MS_ART[name]) return '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">'+MS_ART[name]+'</svg>';
+      if(typeof MS_SVG!=='undefined'&&MS_SVG[name]) return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+MS_SVG[name]+'</svg>';
+      return '';
+    }
+    function typeColor(name){
+      if(name==='Custom') return '#e0567a';
+      if(typeof MS_YEARS!=='undefined'){ for(var y in MS_YEARS){ var l=MS_YEARS[y]; for(var i=0;i<l.length;i++){ if(l[i][0]===name) return (typeof TL_ACCENT!=='undefined'&&TL_ACCENT[l[i][2]])||'#8574b5'; } } }
+      return '#8574b5';
+    }
+    function typeList(){ var a=['Custom']; if(typeof MS_YEARS!=='undefined'){ ['Year 1','Year 2','Year 3'].forEach(function(y){ (MS_YEARS[y]||[]).forEach(function(m){ a.push(m[0]); }); }); } return a; }
+    function setMemType(name){ AF_TYPE=name; var tx=document.getElementById('afTypeText'); if(tx){ tx.innerHTML='<span class="aft-ic" style="color:'+typeColor(name)+'">'+typeIcon(name)+'</span>'+name; } }
+    function renderMemTypeList(){
+      var el=document.getElementById('memTypeList'); if(!el) return;
+      el.innerHTML=typeList().map(function(name){
+        return '<button type="button" class="mt-opt'+(name===AF_TYPE?' on':'')+'" onclick="selectMemType(\''+name.replace(/'/g,"\\'")+'\')"><span class="mt-ic" style="--mtc:'+typeColor(name)+'">'+typeIcon(name)+'</span><span class="mt-n">'+name+'</span><span class="mt-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></button>';
+      }).join('');
+    }
+    function openMemType(){ renderMemTypeList(); document.getElementById('memTypeSheet').classList.add('open'); }
+    function closeMemType(){ document.getElementById('memTypeSheet').classList.remove('open'); }
+    function selectMemType(name){ setMemType(name); if(name!=='Custom'){ var t=document.getElementById('afTitle'); if(t&&!t.value.trim()) t.value=name; } closeMemType(); }
 
     /* ---------- custom date picker ---------- */
     var DT_MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
