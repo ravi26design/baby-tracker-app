@@ -1501,9 +1501,10 @@
         var tEl=it.querySelector('.mc-title');
         var msKey=TL_GROUP_MS[grp]; var msList=msKey?MS_YEARS[msKey]:null;
         var name, preSvg, nc;
-        if(msList && sib<msList.length){ /* each predefined milestone appears once, with its icon + its colour */
+        if(msList && sib<msList.length){ /* each predefined milestone appears once, with the SAME icon as the top strip */
           name=msList[sib][0];
-          preSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(MS_SVG[name]||'')+'</svg>';
+          preSvg = (typeof MS_ART!=='undefined'&&MS_ART[name]) ? '<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">'+MS_ART[name]+'</svg>'
+                 : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(MS_SVG[name]||'')+'</svg>';
           nc=TL_ACCENT[msList[sib][2]]||'#8574b5';
         } else { /* custom memory → heart */
           name=TL_CUSTOM[(sib-(msList?msList.length:0))%TL_CUSTOM.length];
