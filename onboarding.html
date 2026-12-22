@@ -247,6 +247,10 @@
     background:linear-gradient(150deg,#d6f3e0,#bfe8d0);box-shadow:0 24px 50px -18px rgba(60,150,100,.5);animation:pop .6s cubic-bezier(.2,.9,.3,1.4) both;}
   #done h2{font-size:26px;font-weight:800;letter-spacing:-.4px;margin-top:26px;}
   #done p{font-size:14.5px;color:#7d7770;font-weight:500;margin-top:12px;line-height:1.6;max-width:290px;}
+  .done-access{width:100%;max-width:300px;margin:22px auto 0;display:flex;flex-direction:column;gap:9px;text-align:left;}
+  .done-access .da-cap{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#a79dba;margin:0 0 2px 3px;}
+  .done-access .da-row{display:flex;align-items:center;gap:10px;background:#fff;border-radius:13px;padding:11px 13px;outline:1px solid rgba(139,116,181,.12);font-size:13px;font-weight:650;color:var(--ink);}
+  .done-access .da-row svg{width:16px;height:16px;color:#17935c;flex:0 0 auto;}
   .done-foot{position:absolute;left:0;right:0;bottom:0;padding:0 26px 34px;display:flex;justify-content:center;}
   .done-hint{font-size:13px;font-weight:600;color:#a49ea6;letter-spacing:.2px;display:inline-flex;align-items:center;gap:8px;}
   .done-hint::before{content:'';width:15px;height:15px;border-radius:50%;border:2px solid #d9d2e6;border-top-color:#9a85d6;animation:spin .8s linear infinite;}
@@ -417,7 +421,13 @@
         <div class="done-badge">🎉</div>
         <h2 id="doneTitle">You're all set!</h2>
         <p id="doneMsg">Your baby's journey starts now. Let's capture the first of many beautiful moments.</p>
-        <div class="done-foot"><button class="btn" onclick="startMileCheck()">Let's go <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:2px"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
+        <div class="done-access" id="doneAccess" style="display:none">
+          <div class="da-cap">Your access</div>
+          <div class="da-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>View shared memories &amp; photos</div>
+          <div class="da-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Follow milestones &amp; moments</div>
+          <div class="da-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Like &amp; comment on updates</div>
+        </div>
+        <div class="done-foot"><button class="btn" id="doneBtn" onclick="startMileCheck()">Let's go <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-left:2px"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button></div>
       </div>
 
       <!-- ============ MILESTONE CHECK ============ -->
@@ -660,20 +670,32 @@
     checkStep();
   }
   function finish(){
-    DATA.name=(document.getElementById('babyName').value||'').trim()||'your little one';
+    var shared = (typeof CHILD_MODE!=='undefined' && CHILD_MODE==='shared');
     var conf=document.getElementById('confetti'); var cols=['#ffc9db','#c3daff','#bfe8d0','#d5c8ef','#ffe0a8']; var h='';
     for(var i=0;i<26;i++){ h+='<span style="left:'+Math.round(Math.random()*100)+'%;background:'+cols[i%5]+';animation-delay:'+(Math.random()*2).toFixed(2)+'s"></span>'; }
     conf.innerHTML=h;
-    var age=babyAgeText(), title, msg;
-    if(age==='on the way'){
-      title='All set, '+(DATA.user||'there')+'! 🎉';
-      msg=DATA.name+" is on the way - let's get everything ready for the big day.";
-    } else if(age){
-      title='Wow - '+DATA.name+' is '+age+' already! 🎉';
-      msg="Let's quickly check a few key milestones to see how "+DATA.name+" is doing.";
+    var title, msg, db=document.getElementById('doneBtn');
+    if(shared){
+      var childName='Mark'; /* demo: the invite code resolves to the shared child */
+      title='Congratulations, '+(DATA.user||'there')+'! 🎉';
+      msg="Your setup is done - you now have view-only access to "+childName+"'s memories.";
+      document.getElementById('doneAccess').style.display='';
+      db.onclick=function(){ location.href='shared-memories.html'; };
     } else {
-      title='All set, '+(DATA.user||'there')+'! 🎉';
-      msg="Let's quickly check a few key milestones to see how "+DATA.name+" is doing.";
+      DATA.name=(document.getElementById('babyName').value||'').trim()||'your little one';
+      var age=babyAgeText();
+      if(age==='on the way'){
+        title='All set, '+(DATA.user||'there')+'! 🎉';
+        msg=DATA.name+" is on the way - let's get everything ready for the big day.";
+      } else if(age){
+        title='Wow - '+DATA.name+' is '+age+' already! 🎉';
+        msg="Let's quickly check a few key milestones to see how "+DATA.name+" is doing.";
+      } else {
+        title='All set, '+(DATA.user||'there')+'! 🎉';
+        msg="Let's quickly check a few key milestones to see how "+DATA.name+" is doing.";
+      }
+      document.getElementById('doneAccess').style.display='none';
+      db.onclick=function(){ startMileCheck(); };
     }
     document.getElementById('doneTitle').textContent=title;
     document.getElementById('doneMsg').textContent=msg;
