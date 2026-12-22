@@ -600,6 +600,20 @@
 
   <script>
     function goBack(){ if(document.referrer && history.length>1){ history.back(); } else { location.href='home3.html'; } }
+    /* Render the memory the user actually tapped (image(s) + ratio + title + desc), passed via sessionStorage. */
+    (function(){
+      var d; try{ d=JSON.parse(sessionStorage.getItem('memDetail')||'null'); }catch(e){ d=null; }
+      if(!d || !d.imgs || !d.imgs.length) return;
+      var arCls = (d.ar==='3 / 4') ? ' r34' : '';
+      document.getElementById('dtlSlider').innerHTML = d.imgs.map(function(u){
+        return '<div class="ds-slide"><div class="ds-img'+arCls+'" style="background-image:url(\''+u+'\')"></div></div>';
+      }).join('');
+      var dotsEl=document.getElementById('dtlDots');
+      if(d.imgs.length>1){ dotsEl.innerHTML=d.imgs.map(function(_,i){ return '<span class="dot'+(i===0?' active':'')+'"></span>'; }).join(''); dotsEl.style.display=''; }
+      else { dotsEl.style.display='none'; }
+      if(d.title){ var t=document.querySelector('.dtl-title'); if(t) t.textContent=d.title; }
+      if(d.desc!=null){ var ds=document.querySelector('.dtl-desc'); if(ds) ds.textContent=d.desc; }
+    })();
     (function(){
       var sl=document.getElementById('dtlSlider'), dots=document.querySelectorAll('#dtlDots .dot');
       var n=dots.length, timer=null;
