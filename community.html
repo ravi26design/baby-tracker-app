@@ -970,10 +970,14 @@
   .ps-body{padding:16px 20px 24px;overflow-y:auto;flex:1;min-height:0;}
   .pp-row{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;}
   .pp-row::-webkit-scrollbar{display:none;}
-  .pp-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:100%;height:158px;border-radius:20px;background:#faf8fc;border:1.6px dashed #d3c9ea;color:#8574b5;font-size:14.5px;font-weight:800;cursor:pointer;transition:transform .12s;}
-  .pp-big:active{transform:scale(.99);}
-  .pp-big svg{width:28px;height:28px;}
-  .pp-big small{font-size:11.5px;font-weight:600;color:#a99fbe;}
+  .pp-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:100%;min-height:176px;padding:26px 16px;border-radius:22px;background:linear-gradient(170deg,#faf7fd,#f4eefa);border:1.7px dashed #cdbfe8;color:#8574b5;cursor:pointer;transition:transform .12s,border-color .15s;}
+  .pp-big:active{transform:scale(.99);border-color:#b7a6df;}
+  .pp-camtile{width:56px;height:56px;border-radius:17px;background:#fff;border:1px solid #efe9f6;display:flex;align-items:center;justify-content:center;margin-bottom:3px;}
+  .pp-camtile svg{width:26px;height:26px;color:#8574b5;}
+  .pp-big .pp-ttl{font-size:16px;font-weight:800;color:#7a5fd0;letter-spacing:-.2px;}
+  .pp-big small{font-size:12px;font-weight:600;color:#a99fbe;}
+  .pp-big .pp-ratio{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#7a5fd0;background:color-mix(in srgb,#8574b5 12%,#fff);padding:6px 13px;border-radius:13px;margin-top:6px;border:1px solid color-mix(in srgb,#8574b5 16%,#fff);}
+  .pp-big .pp-ratio svg{width:14px;height:14px;}
   .pp-card{position:relative;width:132px;aspect-ratio:1 / 1;flex-shrink:0;border-radius:20px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
   .pp-x{position:absolute;top:8px;right:8px;width:25px;height:25px;border-radius:50%;background:rgba(20,14,10,.6);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;}
   .pp-add-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:132px;aspect-ratio:1 / 1;flex-shrink:0;border-radius:20px;background:#faf8fc;border:1.6px dashed #d3c9ea;color:#8574b5;font-size:12px;font-weight:800;cursor:pointer;transition:transform .12s;}
@@ -2071,7 +2075,7 @@
     function renderPostPhotos(){
       var row=document.getElementById('pPhotos');
       if(!POST_PHOTOS.length){
-        row.innerHTML='<label class="pp-big" for="pFile">'+PP_CAM+'<span>Add photos</span><small>Tap to upload from your gallery</small></label>';
+        row.innerHTML='<label class="pp-big" for="pFile"><span class="pp-camtile">'+PP_CAM+'</span><span class="pp-ttl">Add photos</span><small>Tap to upload from your gallery</small><small class="pp-ratio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v4H2M18 22v-4h4"/><path d="M6 6h11a1 1 0 0 1 1 1v11"/></svg>size: 3:3 or 3:4. Other sizes may be cropped.</small></label>';
         return;
       }
       var html=POST_PHOTOS.map(function(src,i){ return '<div class="pp-card" style="aspect-ratio:'+(POST_PHOTO_AR[i]||'1 / 1')+';background-image:url(\''+src+'\')"><button class="pp-x" onclick="removePostPhoto('+i+')" aria-label="Remove">&times;</button></div>'; }).join('');
