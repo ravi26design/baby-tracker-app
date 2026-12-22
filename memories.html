@@ -1194,8 +1194,9 @@
       EDIT_CARD=null; var _sb0=document.querySelector('.am-save'); if(_sb0) _sb0.textContent='Save';
       MEM_PHOTOS=[]; renderMemPhotos();
       MEM_GROUP_SEL=[]; renderMemGroups();
-      document.getElementById('afTitle').value = title || '';
-      setMemType(title && typeList().indexOf(title)>=0 ? title : 'Custom');
+      var _isPre = title && typeList().indexOf(title)>=0;
+      document.getElementById('afTitle').value = _isPre ? (curChildName()+"'s "+title) : '';
+      setMemType(_isPre ? title : 'Custom');
       document.getElementById('afDate').value = '';
       document.getElementById('afDesc').value = title ? (MS_DESC[title] || ('A special first — '+title.toLowerCase()+'! 💛')) : '';
       document.getElementById('addSheetTitle').textContent = title ? ('Add · '+title) : 'Add Custom Memory';
@@ -1218,6 +1219,7 @@
       if(typeof MS_YEARS!=='undefined'){ for(var y in MS_YEARS){ var l=MS_YEARS[y]; for(var i=0;i<l.length;i++){ if(l[i][0]===name) return (typeof TL_ACCENT!=='undefined'&&TL_ACCENT[l[i][2]])||'#8574b5'; } } }
       return '#8574b5';
     }
+    function curChildName(){ var t=document.querySelector('.child-tab[data-key="'+CUR_CHILD+'"] .ct-name'); return t ? t.textContent.trim() : ''; }
     function typeList(){ var a=['Custom']; if(typeof MS_YEARS!=='undefined'){ ['Year 1','Year 2','Year 3'].forEach(function(y){ (MS_YEARS[y]||[]).forEach(function(m){ a.push(m[0]); }); }); } return a; }
     function setMemType(name){ AF_TYPE=name; var tx=document.getElementById('afTypeText'); if(tx){ tx.innerHTML='<span class="aft-ic" style="color:'+typeColor(name)+'">'+typeIcon(name)+'</span>'+name; } }
     function renderMemTypeList(){
@@ -1228,7 +1230,7 @@
     }
     function openMemType(){ renderMemTypeList(); document.getElementById('memTypeSheet').classList.add('open'); }
     function closeMemType(){ document.getElementById('memTypeSheet').classList.remove('open'); }
-    function selectMemType(name){ setMemType(name); if(name!=='Custom'){ var t=document.getElementById('afTitle'); if(t&&!t.value.trim()) t.value=name; } closeMemType(); }
+    function selectMemType(name){ setMemType(name); if(name!=='Custom'){ var t=document.getElementById('afTitle'); if(t&&!t.value.trim()) t.value=curChildName()+"'s "+name; } closeMemType(); }
 
     /* ---------- custom date picker ---------- */
     var DT_MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
