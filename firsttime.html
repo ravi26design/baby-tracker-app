@@ -811,6 +811,28 @@
   .al-cbody{padding:14px 16px 16px;}
   .al-t{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.3px;line-height:1.2;}
   .al-sub{font-size:13.5px;color:var(--muted);font-weight:500;margin-top:5px;line-height:1.35;}
+  /* photo cropper (same as main flow) */
+  .crop-layer{position:absolute;inset:11px;border-radius:46px;overflow:hidden;z-index:80;visibility:hidden;pointer-events:none;}
+  .crop-layer.open{visibility:visible;pointer-events:auto;}
+  .crop-bd{position:absolute;inset:0;background:rgba(18,12,8,.92);opacity:0;transition:opacity .25s;}
+  .crop-layer.open .crop-bd{opacity:1;}
+  .crop-panel{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 22px;}
+  .crop-head{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:20px 22px;color:#fff;}
+  .crop-title{font-size:15px;font-weight:800;}
+  .crop-cancel,.crop-done{border:none;background:none;color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:4px;}
+  .crop-done{color:#d5c8ef;}
+  .crop-stage{position:relative;width:100%;max-width:300px;aspect-ratio:1/1;overflow:hidden;border-radius:22px;background:#0a0708;touch-action:none;cursor:grab;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25);}
+  .crop-stage:active{cursor:grabbing;}
+  .crop-stage img{position:absolute;left:0;top:0;transform-origin:0 0;user-select:none;-webkit-user-drag:none;max-width:none;}
+  .crop-ratios{display:flex;gap:10px;justify-content:center;margin-top:20px;}
+  .crop-ar{display:inline-flex;align-items:center;gap:8px;border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:13px;font-weight:800;padding:8px 15px;border-radius:12px;cursor:pointer;transition:background .15s,color .15s,border-color .15s;}
+  .crop-ar.on{background:#fff;color:#2a2233;border-color:#fff;}
+  .car-ic{display:inline-block;border:2px solid currentColor;border-radius:3px;flex:0 0 auto;}
+  .car-ic.sq{width:14px;height:14px;}
+  .car-ic.por{width:12px;height:16px;}
+  .crop-zoom{display:flex;align-items:center;gap:12px;width:100%;max-width:300px;margin:16px auto 0;color:#fff;}
+  .crop-zoom input[type=range]{flex:1;accent-color:#b0a2d8;height:4px;}
+  .crop-zoom svg{width:17px;height:17px;opacity:.85;flex-shrink:0;}
 </style>
 </head>
 <body>
@@ -1236,6 +1258,20 @@
         </div>
       </div>
 
+      <!-- photo cropper -->
+      <div class="crop-layer" id="cropSheet">
+        <div class="crop-bd"></div>
+        <div class="crop-panel">
+          <div class="crop-head"><button class="crop-cancel" onclick="cancelCrop()">Cancel</button><span class="crop-title">Crop photo</span><button class="crop-done" onclick="applyCrop()">Done</button></div>
+          <div class="crop-stage" id="cropStage"><img id="cropImg" alt=""></div>
+          <div class="crop-ratios">
+            <button type="button" class="crop-ar on" data-ar="sq" onclick="setCropRatio('sq')"><span class="car-ic sq"></span>3:3</button>
+            <button type="button" class="crop-ar" data-ar="por" onclick="setCropRatio('por')"><span class="car-ic por"></span>3:4</button>
+          </div>
+          <div class="crop-zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.5-3.5M8 11h6"/></svg><input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1" oninput="cropZoomChange()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.5-3.5M11 8v6M8 11h6"/></svg></div>
+        </div>
+      </div>
+
       <!-- first-time cloud backup permission -->
       <div class="mm-layer cb-layer" id="cbLayer">
         <div class="mm-bd" onclick="cbDismiss()"></div>
@@ -1595,7 +1631,7 @@
     closeAdd();
     document.getElementById('mmName').value = prefill || '';
     document.getElementById('mmDesc').value = '';
-    var ph=document.getElementById('mmPhoto'); ph.classList.remove('has-img'); ph.style.backgroundImage='';
+    var ph=document.getElementById('mmPhoto'); ph.classList.remove('has-img'); ph.style.backgroundImage=''; ph.style.aspectRatio=''; ph.style.height='';
     document.getElementById('mmDate').classList.add('ph');
     document.getElementById('mmDateTx').textContent='dd/mm/yyyy';
     var gs=document.querySelectorAll('#mmGrps .mm-grp');
@@ -1612,9 +1648,38 @@
   function mmPhotoChosen(inp){
     var f=inp.files && inp.files[0]; if(!f) return;
     var r=new FileReader();
-    r.onload=function(e){ var ph=document.getElementById('mmPhoto'); ph.style.backgroundImage='url('+e.target.result+')'; ph.classList.add('has-img'); };
+    r.onload=function(e){ openCropper(e.target.result); };
     r.readAsDataURL(f); inp.value='';
   }
+  /* ---- photo cropper (same style as main flow) ---- */
+  var cropBaseW=0,cropBaseH=0,cropZ=1,cropOX=0,cropOY=0,cropSW=0,cropSH=0,cropNW=0,cropNH=0,cropRatio='sq';
+  var CROP_AR={sq:{css:'1 / 1',w:1,h:1,out:720},por:{css:'3 / 4',w:3,h:4,out:720}};
+  function cropStageSet(){ var ar=CROP_AR[cropRatio]; document.getElementById('cropStage').style.aspectRatio=ar.css;
+    Array.prototype.forEach.call(document.querySelectorAll('.crop-ar'),function(b){ b.classList.toggle('on', b.getAttribute('data-ar')===cropRatio); }); }
+  function cropFit(){ var ar=CROP_AR[cropRatio], stage=document.getElementById('cropStage');
+    cropSW=stage.clientWidth||280; cropSH=cropSW*ar.h/ar.w;
+    var base=Math.max(cropSW/cropNW, cropSH/cropNH);
+    cropBaseW=cropNW*base; cropBaseH=cropNH*base;
+    cropZ=1; document.getElementById('cropZoom').value=1;
+    cropOX=(cropSW-cropBaseW)/2; cropOY=(cropSH-cropBaseH)/2; applyCropTransform(); }
+  function openCropper(src){ var img=document.getElementById('cropImg'); img.onload=function(){ cropNW=img.naturalWidth; cropNH=img.naturalHeight; cropStageSet(); cropFit(); }; img.src=src; document.getElementById('cropSheet').classList.add('open'); }
+  function setCropRatio(r){ if(!CROP_AR[r]) return; cropRatio=r; cropStageSet(); requestAnimationFrame(cropFit); }
+  function clampCrop(){ var dW=cropBaseW*cropZ,dH=cropBaseH*cropZ; cropOX=Math.min(0,Math.max(cropSW-dW,cropOX)); cropOY=Math.min(0,Math.max(cropSH-dH,cropOY)); }
+  function applyCropTransform(){ clampCrop(); var img=document.getElementById('cropImg'); img.style.width=(cropBaseW*cropZ)+'px'; img.style.height=(cropBaseH*cropZ)+'px'; img.style.transform='translate('+cropOX+'px,'+cropOY+'px)'; }
+  function cropZoomChange(){ var nz=parseFloat(document.getElementById('cropZoom').value); var oldDW=cropBaseW*cropZ,oldDH=cropBaseH*cropZ,newDW=cropBaseW*nz,newDH=cropBaseH*nz; var fx=(cropSW/2-cropOX)/oldDW, fy=(cropSH/2-cropOY)/oldDH; cropOX=cropSW/2-fx*newDW; cropOY=cropSH/2-fy*newDH; cropZ=nz; applyCropTransform(); }
+  (function(){ var stage=document.getElementById('cropStage'); if(!stage) return; var dragging=false,sx=0,sy=0,ox0=0,oy0=0;
+    stage.addEventListener('pointerdown',function(e){ dragging=true; sx=e.clientX; sy=e.clientY; ox0=cropOX; oy0=cropOY; stage.setPointerCapture(e.pointerId); });
+    stage.addEventListener('pointermove',function(e){ if(!dragging) return; cropOX=ox0+(e.clientX-sx); cropOY=oy0+(e.clientY-sy); applyCropTransform(); });
+    stage.addEventListener('pointerup',function(){ dragging=false; });
+    stage.addEventListener('pointercancel',function(){ dragging=false; }); })();
+  function cancelCrop(){ document.getElementById('cropSheet').classList.remove('open'); }
+  function applyCrop(){ var img=document.getElementById('cropImg'), ar=CROP_AR[cropRatio];
+    var per=cropNW/(cropBaseW*cropZ);
+    var srcX=-cropOX*per, srcY=-cropOY*per, srcW=cropSW*per, srcH=cropSH*per;
+    var OUTW=ar.out, OUTH=Math.round(ar.out*ar.h/ar.w), cv=document.createElement('canvas'); cv.width=OUTW; cv.height=OUTH;
+    cv.getContext('2d').drawImage(img, srcX, srcY, srcW, srcH, 0, 0, OUTW, OUTH);
+    var ph=document.getElementById('mmPhoto'); ph.style.backgroundImage='url('+cv.toDataURL('image/jpeg',0.9)+')'; ph.classList.add('has-img'); ph.style.aspectRatio=ar.css; ph.style.height='auto';
+    document.getElementById('cropSheet').classList.remove('open'); }
   function mmSetToday(){
     var d=new Date(), p=function(n){return ('0'+n).slice(-2);};
     document.getElementById('mmDateTx').textContent = p(d.getDate())+'/'+p(d.getMonth()+1)+'/'+d.getFullYear();
