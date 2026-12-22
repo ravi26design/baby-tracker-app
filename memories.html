@@ -1471,6 +1471,11 @@
       'First Giggle':'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>'
     };
     function tlPreIcon(t){ return (typeof MS_SVG!=='undefined'&&MS_SVG[t]) || TL_EXTRA_ICON[t] || null; }
+    /* map each timeline group to its predefined milestone set (shown first, with icons) */
+    var TL_GROUP_MS={ 'Third Year':'Year 3', 'Second Year':'Year 2', 'First Year':'Year 1' };
+    var TL_CUSTOM=['Morning Cuddles','Park Adventure','Nap on Grandma','Tummy Time Wins','Story Before Bed','Garden Explorer','Splashy Bath Time'];
+    /* milestone pastel (MS_YEARS c1) → saturated accent for the timeline node */
+    var TL_ACCENT={ '#d5e6ff':'#5a9fc4', '#e3daf6':'#8574b5', '#d3efdf':'#39a876', '#ffe0ea':'#e0638f', '#fff0d0':'#e0955a' };
     /* each group's age range in months, newest (top) first → oldest (bottom) */
     var TL_RANGE={ 'Third Year':[35,24], 'Second Year':[23,12], 'First Year':[11,0] };
     function tlFmtAge(m){ if(m<=0) return 'Birth'; if(m<24) return m+' month'+(m===1?'':'s'); var y=Math.round(m/12*10)/10; return (y%1===0?y:y)+' years'; }
@@ -1485,19 +1490,28 @@
       if(it.querySelector(':scope > .al-meta')) return;
       var grp=it.getAttribute('data-group')||'';
       var sib=0, p=it.previousElementSibling;
-      while(p){ if(p.classList&&p.classList.contains('titem')&&p.getAttribute('data-group')===grp) sib++; p=p.previousElementSibling; }
-      var total=document.querySelectorAll('#mtimeline .titem[data-group="'+grp+'"]').length;
+      while(p){ if(p.classList&&p.classList.contains('titem')&&p.getAttribute('data-group')===grp&&!p.classList.contains('hide')) sib++; p=p.previousElementSibling; }
+      var total=Array.prototype.filter.call(document.querySelectorAll('#mtimeline .titem[data-group="'+grp+'"]'),function(x){return !x.classList.contains('hide');}).length;
       var age=tlAgeFor(grp,sib,total);
       var meta=document.createElement('div'); meta.className='al-meta';
       meta.innerHTML='<div class="al-age">'+age+'</div>';
       it.insertBefore(meta, it.firstChild);
       var node=it.querySelector('.tnode');
       if(node){
-        var tEl=it.querySelector('.mc-title'); var tt=tEl?tEl.textContent.trim():'';
-        var preSvg=tlPreIcon(tt);
-        var nc, icon;
-        if(preSvg){ nc='#8574b5'; icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+preSvg+'</svg>'; }
-        else { nc='#e0567a'; icon='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg>'; }
+        var tEl=it.querySelector('.mc-title');
+        var msKey=TL_GROUP_MS[grp]; var msList=msKey?MS_YEARS[msKey]:null;
+        var name, preSvg, nc;
+        if(msList && sib<msList.length){ /* each predefined milestone appears once, with its icon + its colour */
+          name=msList[sib][0];
+          preSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+(MS_SVG[name]||'')+'</svg>';
+          nc=TL_ACCENT[msList[sib][2]]||'#8574b5';
+        } else { /* custom memory → heart */
+          name=TL_CUSTOM[(sib-(msList?msList.length:0))%TL_CUSTOM.length];
+          preSvg=null; nc='#e0567a';
+        }
+        if(tEl) tEl.textContent=name;
+        var dEl=it.querySelector('.mc-desc'); if(dEl) dEl.textContent = preSvg ? 'A proud first — one for the memory book 💛' : 'A sweet little moment we want to remember 💛';
+        var icon = preSvg || '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg>';
         node.innerHTML=icon; node.style.background=''; node.style.setProperty('--nc', nc); node.setAttribute('data-styled','1');
       }
       /* keep each upload's own ratio — 3:3 square or 3:4 portrait (demo mix) */
