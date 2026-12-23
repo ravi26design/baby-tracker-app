@@ -61,6 +61,7 @@
 
   .rv-actions{width:100%;margin-top:22px;display:flex;flex-direction:column;gap:11px;}
   .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;border-radius:16px;padding:16px;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.2px;cursor:pointer;transition:transform .12s;}
+  .btn svg{width:18px;height:18px;flex:0 0 auto;position:relative;}
   .btn:active{transform:scale(.985);}
   .btn.primary{color:#fff;background:linear-gradient(135deg,#a897d9,#8574b5);}
   .btn.primary::after{content:'';position:absolute;left:0;right:0;top:0;height:52%;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0));pointer-events:none;}
@@ -70,6 +71,10 @@
   .rv-note{display:flex;align-items:center;gap:10px;width:100%;font-size:12.5px;color:#1a7a52;font-weight:700;margin-top:16px;line-height:1.4;background:color-mix(in srgb,#17935c 7%,#fff);padding:12px 14px;border-radius:15px;outline:1px solid color-mix(in srgb,#17935c 15%,transparent);text-align:left;}
   .rv-note .nk{width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,#17935c 13%,#fff);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
   .rv-note svg{width:15px;height:15px;flex:0 0 auto;color:#17935c;}
+
+  .rv-prompt{font-size:14px;font-weight:750;color:var(--ink);margin-top:22px;line-height:1.5;max-width:300px;letter-spacing:-.1px;}
+  .rv-prompt span{display:block;font-size:12.5px;font-weight:500;color:var(--muted);margin-top:4px;letter-spacing:0;}
+  .rv-prompt + .rv-actions{margin-top:14px;}
 
   /* account / profile drawer */
   .pf-layer{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:58;visibility:hidden;pointer-events:none;}
@@ -129,12 +134,11 @@
             <span class="rm-tag">Revoked</span>
           </div>
 
+          <div class="rv-prompt">Right now you don't have any child access.<span>Add your own child, or join a shared child to get started.</span></div>
           <div class="rv-actions">
-            <button class="btn primary" onclick="toast('Request sent to Agnes Miller')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.4-5.2 5.5-5.2 1.3 0 2.5.4 3.4 1"/><path d="M18 8.5v5M20.5 11h-5"/></svg>Request access again</button>
-            <button class="btn ghost" onclick="location.href='home3.html'">Go to my account</button>
+            <button class="btn primary" onclick="toast('Opening Add my child…')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add my child</button>
+            <button class="btn ghost" onclick="toast('Opening Add shared child…')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.1"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17.5" cy="9" r="2.3"/><path d="M16 14.4c2.2.2 4 1.8 4 4.1"/></svg>Add shared child</button>
           </div>
-
-          <div class="rv-note"><span class="nk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Your own space and children aren't affected.</div>
         </div>
       </div>
 
