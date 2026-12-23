@@ -131,19 +131,28 @@
   .secured svg{width:14px;height:14px;}
 
   /* ===== Step 3: success ===== */
-  .success{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 30px 40px;}
-  .check{position:relative;width:104px;height:104px;border-radius:50%;background:linear-gradient(150deg,color-mix(in srgb,var(--green) 18%,#fff),color-mix(in srgb,var(--green) 10%,#fff));
-    display:flex;align-items:center;justify-content:center;outline:1px solid color-mix(in srgb,var(--green) 22%,#fff);}
-  .check::before{content:"";position:absolute;inset:-18px;border-radius:50%;background:radial-gradient(circle,rgba(34,181,115,.2),rgba(34,181,115,0) 68%);z-index:-1;}
-  .check svg{width:52px;height:52px;color:var(--green);}
-  .s-title{font-size:25px;font-weight:850;letter-spacing:-.5px;margin-top:24px;}
-  .s-sub{font-size:14px;color:var(--muted);font-weight:500;margin-top:9px;line-height:1.5;max-width:270px;}
-  .s-card{width:100%;background:#fff;border-radius:18px;padding:16px 18px;outline:1.5px solid rgba(139,116,181,.12);margin-top:26px;text-align:left;}
-  .s-card .sc-h{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:11px;}
-  .s-ul{display:flex;flex-direction:column;gap:10px;}
-  .s-li{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:650;color:var(--ink);}
-  .s-li svg{width:17px;height:17px;color:var(--green);flex:0 0 auto;}
-  .s-plan{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted);margin-top:14px;padding-top:13px;border-top:1px solid var(--line);}
+  .success{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 30px 40px;overflow:hidden;}
+  .success > *:not(.confetti){position:relative;z-index:1;}
+
+  .confetti{position:absolute;inset:0;pointer-events:none;z-index:0;}
+  .confetti i{position:absolute;width:9px;height:9px;border-radius:2px;opacity:.92;}
+
+  .check{position:relative;width:110px;height:110px;border-radius:50%;background:linear-gradient(150deg,#45d08c,#1f9d5f);
+    display:flex;align-items:center;justify-content:center;}
+  .check::before{content:"";position:absolute;inset:-20px;border-radius:50%;background:radial-gradient(circle,rgba(34,181,115,.26),rgba(34,181,115,0) 68%);z-index:-1;}
+  .check::after{content:"";position:absolute;inset:-12px;border-radius:50%;outline:1.5px dashed rgba(34,181,115,.32);}
+  .check svg{width:55px;height:55px;color:#fff;}
+  .s-crown{position:absolute;right:-2px;bottom:-2px;width:38px;height:38px;border-radius:50%;background:linear-gradient(150deg,#f6dca8,#e0a44e);display:flex;align-items:center;justify-content:center;font-size:18px;outline:3.5px solid #f2eef8;}
+
+  .s-title{font-size:26px;font-weight:850;letter-spacing:-.5px;margin-top:26px;}
+  .s-sub{font-size:14px;color:var(--muted);font-weight:500;margin-top:9px;line-height:1.5;max-width:272px;}
+  .s-card{width:100%;background:#fff;border-radius:20px;padding:17px 18px;outline:1.5px solid rgba(139,116,181,.12);margin-top:26px;text-align:left;}
+  .s-card .sc-h{font-size:12px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:var(--muted);margin-bottom:12px;}
+  .s-ul{display:flex;flex-direction:column;gap:11px;}
+  .s-li{display:flex;align-items:center;gap:11px;font-size:13.5px;font-weight:650;color:var(--ink);}
+  .s-li .tick{width:23px;height:23px;border-radius:50%;background:color-mix(in srgb,var(--green) 15%,#fff);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .s-li .tick svg{width:13px;height:13px;color:#17935c;}
+  .s-plan{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted);margin-top:15px;padding-top:14px;border-top:1px solid var(--line);}
   .s-plan b{color:var(--ink);font-weight:800;}
 
   .footbtn{flex-shrink:0;padding:14px 22px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(247,244,251,0),#f3eef8 32%);}
@@ -272,15 +281,29 @@
       <!-- ===== Step 3: Success ===== -->
       <div class="step" id="step3">
         <div class="success">
-          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <div class="confetti" aria-hidden="true">
+            <i style="left:11%;top:13%;background:#b0a2d8;transform:rotate(25deg)"></i>
+            <i style="left:23%;top:7%;background:#e0a44e;border-radius:50%"></i>
+            <i style="left:40%;top:16%;background:#22b573;transform:rotate(-18deg)"></i>
+            <i style="left:52%;top:5%;background:#b0a2d8;transform:rotate(15deg)"></i>
+            <i style="left:63%;top:11%;background:#f3a9bd;transform:rotate(40deg)"></i>
+            <i style="left:77%;top:15%;background:#9b8bc4;border-radius:50%"></i>
+            <i style="left:88%;top:23%;background:#e0a44e;transform:rotate(-30deg)"></i>
+            <i style="left:7%;top:30%;background:#f3a9bd;border-radius:50%"></i>
+            <i style="left:17%;top:42%;background:#9b8bc4;transform:rotate(-40deg)"></i>
+            <i style="left:33%;top:37%;background:#e0a44e;transform:rotate(50deg)"></i>
+            <i style="left:71%;top:40%;background:#22b573;border-radius:50%"></i>
+            <i style="left:90%;top:38%;background:#b0a2d8;transform:rotate(20deg)"></i>
+          </div>
+          <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span class="s-crown">👑</span></div>
           <div class="s-title">You're Premium! 🎉</div>
           <div class="s-sub">Your free trial has started. Everything is unlocked across all your devices.</div>
           <div class="s-card">
             <div class="sc-h">What's unlocked</div>
             <div class="s-ul">
-              <div class="s-li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Unlimited memories & HD photos</div>
-              <div class="s-li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Invite unlimited caregivers</div>
-              <div class="s-li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Growth & milestone insights</div>
+              <div class="s-li"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Unlimited memories & HD photos</div>
+              <div class="s-li"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Invite unlimited caregivers</div>
+              <div class="s-li"><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>Growth & milestone insights</div>
             </div>
             <div class="s-plan"><span id="sPlanLbl">Yearly plan</span><span>First charge <b id="sChargeDate">Jan 5</b></span></div>
           </div>
