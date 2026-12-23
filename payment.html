@@ -155,6 +155,36 @@
   .s-plan{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--muted);margin-top:15px;padding-top:14px;border-top:1px solid var(--line);}
   .s-plan b{color:var(--ink);font-weight:800;}
 
+  /* ===== success animations (plays when step 3 shows) ===== */
+  @keyframes popIn{0%{transform:scale(0);opacity:0}62%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+  @keyframes drawCheck{to{stroke-dashoffset:0}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes haloPulse{0%{transform:scale(.9);opacity:.7}70%{opacity:0}100%{transform:scale(1.35);opacity:0}}
+  @keyframes confRain{0%{opacity:0;transform:translateY(-26px) rotate(0)}12%{opacity:1}84%{opacity:1}100%{opacity:0;transform:translateY(540px) rotate(300deg)}}
+
+  .step.on .check{animation:popIn .55s cubic-bezier(.2,.8,.3,1.3) both;}
+  .step.on .check::after{animation:haloPulse 1.9s .45s ease-out infinite;}
+  .step.on .check svg path{stroke-dasharray:32;stroke-dashoffset:32;animation:drawCheck .4s .38s ease forwards;}
+  .step.on .s-crown{animation:popIn .45s .5s backwards;}
+  .step.on .s-title{animation:fadeUp .5s .28s both;}
+  .step.on .s-sub{animation:fadeUp .5s .38s both;}
+  .step.on .s-card{animation:fadeUp .5s .48s both;}
+
+  .step.on .confetti i{animation:confRain 3.8s linear infinite;}
+  .confetti i:nth-child(odd){animation-duration:4.4s;}
+  .confetti i:nth-child(1){animation-delay:.1s}.confetti i:nth-child(2){animation-delay:.7s}
+  .confetti i:nth-child(3){animation-delay:1.3s}.confetti i:nth-child(4){animation-delay:.35s}
+  .confetti i:nth-child(5){animation-delay:1s}.confetti i:nth-child(6){animation-delay:1.6s}
+  .confetti i:nth-child(7){animation-delay:.2s}.confetti i:nth-child(8){animation-delay:1.15s}
+  .confetti i:nth-child(9){animation-delay:.55s}.confetti i:nth-child(10){animation-delay:1.75s}
+  .confetti i:nth-child(11){animation-delay:.85s}.confetti i:nth-child(12){animation-delay:1.45s}
+
+  @media (prefers-reduced-motion:reduce){
+    .step.on .check,.step.on .check::after,.step.on .check svg path,.step.on .s-crown,
+    .step.on .s-title,.step.on .s-sub,.step.on .s-card,.step.on .confetti i{animation:none!important;}
+    .step.on .check svg path{stroke-dashoffset:0;}
+  }
+
   .footbtn{flex-shrink:0;padding:14px 22px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(247,244,251,0),#f3eef8 32%);}
 
   /* toast */
