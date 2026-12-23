@@ -957,6 +957,34 @@
         </div>
       </div>
 
+      <!-- saving a memory is premium (after the first free one) -->
+      <style>
+        #memPremGate{position:absolute;inset:0;border-radius:46px;overflow:hidden;z-index:80;visibility:hidden;pointer-events:none;}
+        #memPremGate.open{visibility:visible;pointer-events:auto;}
+        #memPremGate .pg-bd{position:absolute;inset:0;background:rgba(35,22,12,.46);opacity:0;transition:opacity .3s;}
+        #memPremGate.open .pg-bd{opacity:1;}
+        #memPremGate .pg-panel{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:30px 30px 46px 46px;padding:10px 24px calc(26px + env(safe-area-inset-bottom));text-align:center;transform:translateY(100%);transition:transform .4s cubic-bezier(.32,.72,0,1);}
+        #memPremGate.open .pg-panel{transform:none;}
+        #memPremGate .pg-grab{padding:2px 0 4px;} #memPremGate .pg-grab span{display:block;width:40px;height:5px;border-radius:3px;background:#e9e3ee;margin:0 auto;}
+        #memPremGate .pg-crown{width:72px;height:72px;margin:14px auto 0;border-radius:22px;background:linear-gradient(150deg,#fbeccf,#f3d8a3);outline:1px solid rgba(224,164,78,.25);display:flex;align-items:center;justify-content:center;font-size:35px;}
+        #memPremGate .pg-title{font-size:20px;font-weight:850;color:var(--ink);letter-spacing:-.3px;margin-top:18px;}
+        #memPremGate .pg-sub{font-size:13.5px;color:#8a8296;font-weight:500;line-height:1.5;margin-top:8px;max-width:284px;margin-left:auto;margin-right:auto;}
+        #memPremGate .pg-cta{width:100%;border:none;cursor:pointer;font-family:inherit;background:linear-gradient(155deg,#b0a2d8,#9b8bc4);color:#fff;font-size:16px;font-weight:800;padding:16px;border-radius:18px;margin-top:22px;transition:transform .12s;}
+        #memPremGate .pg-cta:active{transform:scale(.99);}
+        #memPremGate .pg-later{margin-top:8px;border:none;background:none;font-family:inherit;font-size:14px;font-weight:700;color:#9a93a6;cursor:pointer;padding:9px;}
+      </style>
+      <div id="memPremGate">
+        <div class="pg-bd" onclick="closeMemGate()"></div>
+        <div class="pg-panel">
+          <div class="pg-grab"><span></span></div>
+          <div class="pg-crown">👑</div>
+          <div class="pg-title">You've used your free memory</div>
+          <div class="pg-sub">Switch on CuCu Premium to keep saving memories and unlock everything.</div>
+          <button class="pg-cta" onclick="goPremiumMem()">Unlock Premium</button>
+          <button class="pg-later" onclick="closeMemGate()">Not now</button>
+        </div>
+      </div>
+
       <!-- memory type picker -->
       <div class="mt-layer" id="memTypeSheet">
         <div class="mt-bd" onclick="closeMemType()"></div>
@@ -1256,7 +1284,12 @@
       }).join('');
     }
     function toggleMemGroup(i){ var p=MEM_GROUP_SEL.indexOf(i); if(p>=0) MEM_GROUP_SEL.splice(p,1); else MEM_GROUP_SEL.push(i); renderMemGroups(); }
+    var isPremium=false, MEM_FREE=1, MEM_POSTED=0;
+    function openMemGate(){ document.getElementById('memPremGate').classList.add('open'); }
+    function closeMemGate(){ document.getElementById('memPremGate').classList.remove('open'); }
+    function goPremiumMem(){ location.href='payment.html'; }
     function openAdd(title){
+      if(!isPremium && MEM_POSTED>=MEM_FREE){ openMemGate(); return; }
       EDIT_CARD=null; var _sb0=document.querySelector('.am-save'); if(_sb0) _sb0.textContent='Save';
       MEM_PHOTOS=[]; MEM_PHOTO_AR=[]; renderMemPhotos();
       MEM_GROUP_SEL=[]; renderMemGroups();
@@ -1399,6 +1432,7 @@
             '<span class="fo" onclick="event.stopPropagation();openMemSheet(\'comments\',0)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg> 0</span></div></div>'+
           '<div class="mc-title">'+t+'</div><div class="mc-desc">'+d+'</div></div></div>';
       grp.insertBefore(it, grp.firstChild);
+      MEM_POSTED++;
       document.getElementById('afTitle').value=''; document.getElementById('afDesc').value=''; document.getElementById('afDate').value='';
       var msc=document.querySelector('.ms-card[data-ms="'+t+'"]'); if(msc){ msc.remove(); }
       if(window.__fromHomeFirst){   // posted from the home first-time card → persist + return home
