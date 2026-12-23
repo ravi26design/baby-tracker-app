@@ -2381,6 +2381,7 @@
             <button class="ac2-gen" data-g="" onclick="acGender('')">Prefer not</button>
           </div>
         </div>
+        <div id="acEditOnly">
         <div class="ac2-field">
           <div class="ac2-lbl">Blood Type</div>
           <div class="hm-btgrid" id="acBtGrid"></div>
@@ -2390,6 +2391,7 @@
           <div class="hm-alrow"><input class="ac2-in" id="acAlgInput" placeholder="Add an allergy…" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();acAlgAdd();}"><button class="hm-alladd" onclick="acAlgAdd()">Add</button></div>
           <div id="acAlgChips" class="hm-chips" style="margin-top:10px"></div>
         </div>
+        </div><!-- /acEditOnly -->
         <div class="ac2-privacy">
           <span class="ac2-privacy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 7.4-7 8.6-4-1.2-7-4.3-7-8.6v-5z"/><path d="M9 11.8l2 2 4-4"/></svg></span>
           <div class="ac2-privacy-tx">Private &amp; encrypted. Only you and people you invite can see this. <button class="ac2-privacy-link" onclick="openPrivacy()">Privacy Policy</button></div>
@@ -3589,8 +3591,8 @@
       document.getElementById('acModeHint').textContent = own ? "Create a profile for your own baby - you'll have full access." : "Follow a child someone shared with you - view-only access.";
       var b=document.querySelector('#addChildSheet .hm-addf-save'); if(b) b.textContent = own ? 'Add Child' : 'Join Child';
     }
-    function addChildShow(){ acReset(null); acSyncTitle('Add a Child','Add Child'); acRenderAll(); var jc=document.getElementById('acJoinCode'); if(jc) jc.value=''; document.getElementById('acModeSeg').style.display=''; document.getElementById('acModeHint').style.display=''; acSetMode('own'); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
-    function acEditShow(key){ acReset(key); acSyncTitle('Edit Child','Save Changes'); acRenderAll(); AC_MODE='own'; document.getElementById('acModeSeg').style.display='none'; document.getElementById('acModeHint').style.display='none'; document.getElementById('acModeOwn').style.display=''; document.getElementById('acModeShared').style.display='none'; var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
+    function addChildShow(){ acReset(null); acSyncTitle('Add a Child','Add Child'); acRenderAll(); var jc=document.getElementById('acJoinCode'); if(jc) jc.value=''; document.getElementById('acEditOnly').style.display='none'; document.getElementById('acModeSeg').style.display=''; document.getElementById('acModeHint').style.display=''; acSetMode('own'); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
+    function acEditShow(key){ acReset(key); acSyncTitle('Edit Child','Save Changes'); acRenderAll(); AC_MODE='own'; document.getElementById('acEditOnly').style.display=''; document.getElementById('acModeSeg').style.display='none'; document.getElementById('acModeHint').style.display='none'; document.getElementById('acModeOwn').style.display=''; document.getElementById('acModeShared').style.display='none'; var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
     function addChildHide(){ document.getElementById('addChildSheet').classList.remove('open'); AC=null; }
     function acRenderAvRow(){
       var row=document.getElementById('acAvRow'); if(!row||!AC) return;
