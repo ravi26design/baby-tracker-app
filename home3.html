@@ -1808,16 +1808,15 @@
       .chrow-nm{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.1;}
       .chrow-sub{font-size:12px;font-weight:600;color:var(--muted);margin-top:2px;}
       /* Add a child — reference-aligned */
-      .ac-upav{display:inline-flex;align-items:center;gap:14px;border:none;background:none;cursor:pointer;font-family:inherit;padding:0;}
-      .ac-upav-img{width:60px;height:60px;border-radius:50%;background:#f3eff9;display:flex;align-items:center;justify-content:center;color:#9b8bc4;background-size:cover;background-position:center;overflow:hidden;border:2px dashed #cdc0e4;flex-shrink:0;}
-      .ac-upav-img svg{width:24px;height:24px;}
-      .ac-upav-img.has{border-style:solid;border-color:#e3daf6;}
-      .ac-upav-img.has svg{display:none;}
-      .ac-upav-tx{font-size:13.5px;font-weight:800;color:#7a68ad;}
-      .ac-relrow{display:flex;flex-wrap:wrap;gap:8px;}
-      .ac-relchip{border:1px solid rgba(139,116,181,.2);background:#fff;color:#7a68ad;border-radius:13px;padding:10px 15px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;transition:transform .12s,background .14s,color .14s,border-color .14s;}
-      .ac-relchip.on{background:linear-gradient(155deg,#b0a2d8,#9b8bc4);color:#fff;border-color:transparent;}
-      .ac-relchip:active{transform:scale(.96);}
+      .ac-rolelist{display:flex;flex-direction:column;gap:12px;}
+      .ac-role{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:none;cursor:pointer;font-family:inherit;background:#fff;border-radius:18px;padding:15px 16px;border:2px solid transparent;transition:border-color .14s,background .14s,transform .12s;}
+      .ac-role.on{border-color:#cdbdef;background:linear-gradient(150deg,#f6f2fb,#efe9f7);}
+      .ac-role:active{transform:scale(.99);}
+      .ac-role-ic{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+      .ac-role-ic svg{width:24px;height:24px;}
+      .ac-role-t{display:flex;flex-direction:column;gap:2px;min-width:0;}
+      .ac-role-nm{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.1;}
+      .ac-role-desc{font-size:12.5px;font-weight:600;color:var(--muted);}
       .ac-intro{margin-bottom:22px;}
       .ac-intro-h{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.3px;line-height:1.2;}
       .ac-intro-sub{font-size:13.5px;color:#8a8296;font-weight:500;margin-top:7px;line-height:1.45;}
@@ -2359,7 +2358,7 @@
       <div class="pf-sheet-bd" onclick="addChildHide()"></div>
       <div class="pf-sheet">
         <div class="grabber-x"><span></span></div>
-        <div class="ss-head"><button class="ss-back" onclick="addChildHide()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Add a Child</div></div>
+        <div class="ss-head"><button class="ss-back" onclick="acCancel()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Add a Child</div></div>
         <div id="acModeOwn">
         <div class="ac-intro" id="acIntro">
           <div class="ac-intro-h">Set up your baby's profile</div>
@@ -2404,28 +2403,25 @@
         </div><!-- /acEditOnly -->
         </div><!-- /acModeOwn -->
         <div id="acModeShared" style="display:none">
-          <div class="ac2-field">
-            <div class="ac2-lbl">Invite code</div>
-            <input class="ac2-in" id="acJoinCode" placeholder="e.g. MARK-2K9F" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.5px">
+          <div id="acShStep1">
+            <div class="ac2-field">
+              <div class="ac2-lbl">Invite code</div>
+              <input class="ac2-in" id="acJoinCode" placeholder="e.g. MARK-2K9F" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.5px">
+            </div>
+            <div class="ac2-privacy">
+              <span class="ac2-privacy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 7.4-7 8.6-4-1.2-7-4.3-7-8.6v-5z"/><path d="M9 11.8l2 2 4-4"/></svg></span>
+              <div class="ac2-privacy-tx">Ask a parent to share their invite code from Profile → Invite. You'll get view-only access once they approve.</div>
+            </div>
           </div>
-          <div class="ac2-field">
-            <div class="ac2-lbl">Your photo <span class="ac2-opt">Optional</span></div>
-            <button type="button" class="ac-upav" onclick="document.getElementById('acShPhotoFile').click()">
-              <span class="ac-upav-img" id="acShPhotoImg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/></svg></span>
-              <span class="ac-upav-tx" id="acShPhotoTx">Add a photo</span>
-            </button>
-            <input type="file" id="acShPhotoFile" accept="image/*" style="display:none" onchange="acShPhoto(this)">
-          </div>
-          <div class="ac2-field">
-            <div class="ac2-lbl">Relation with child</div>
-            <div class="ac-relrow" id="acRelRow"></div>
-          </div>
-          <div class="ac2-privacy">
-            <span class="ac2-privacy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 7.4-7 8.6-4-1.2-7-4.3-7-8.6v-5z"/><path d="M9 11.8l2 2 4-4"/></svg></span>
-            <div class="ac2-privacy-tx">Ask a parent to share their invite code from Profile → Invite. You'll get view-only access once they approve.</div>
+          <div id="acShStep2" style="display:none">
+            <div class="ac-intro">
+              <div class="ac-intro-h">What's your role?</div>
+              <div class="ac-intro-sub">So the family knows how you're related to the child.</div>
+            </div>
+            <div class="ac-rolelist" id="acRoleList"></div>
           </div>
         </div>
-        <div class="hm-addf-act" style="margin-top:18px"><button class="hm-addf-cancel" onclick="addChildHide()">Cancel</button><button class="hm-addf-save" onclick="acSave()">Add Child</button></div>
+        <div class="hm-addf-act" style="margin-top:18px"><button class="hm-addf-cancel" onclick="acCancel()">Cancel</button><button class="hm-addf-save" onclick="acSave()">Add Child</button></div>
       </div>
       <!-- DOB wheel picker (onboarding style) -->
       <div class="acdp-layer" id="acDobSheet">
@@ -3605,17 +3601,30 @@
       AC_MODE=m; var own=m==='own';
       document.getElementById('acModeOwn').style.display = own ? '' : 'none';
       document.getElementById('acModeShared').style.display = own ? 'none' : '';
-      var b=document.querySelector('#addChildSheet .hm-addf-save'); if(b) b.textContent = own ? 'Add Child' : 'Join Child';
     }
-    /* Shared child — photo + relation */
-    var AC_RELATIONS=['Grandparent','Aunt / Uncle','Sibling','Family friend','Caregiver','Other'];
-    var AC_REL='', AC_SH_PHOTO='';
-    function acRenderRel(){ var el=document.getElementById('acRelRow'); if(!el) return; el.innerHTML=AC_RELATIONS.map(function(r){ return '<button type="button" class="ac-relchip'+(r===AC_REL?' on':'')+'" onclick="acPickRel(\''+r.replace(/'/g,'')+'\')">'+r+'</button>'; }).join(''); }
-    function acPickRel(r){ AC_REL=(AC_REL===r?'':r); acRenderRel(); }
-    function acShPhoto(inp){ var f=inp.files&&inp.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(e){ AC_SH_PHOTO=e.target.result; var im=document.getElementById('acShPhotoImg'); im.classList.add('has'); im.style.backgroundImage='url('+e.target.result+')'; document.getElementById('acShPhotoTx').textContent='Change photo'; }; rd.readAsDataURL(f); inp.value=''; }
-    function acResetShared(){ AC_REL=''; AC_SH_PHOTO=''; acRenderRel(); var im=document.getElementById('acShPhotoImg'); if(im){ im.classList.remove('has'); im.style.backgroundImage=''; } var tx=document.getElementById('acShPhotoTx'); if(tx) tx.textContent='Add a photo'; }
-    function addChildShow(mode){ acReset(null); acSyncTitle('Add a Child','Add Child'); acRenderAll(); var jc=document.getElementById('acJoinCode'); if(jc) jc.value=''; acResetShared(); document.getElementById('acEditOnly').style.display='none'; document.getElementById('acIntro').style.display=''; acSetMode(mode==='shared'?'shared':'own'); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
-    function acEditShow(key){ acReset(key); acSyncTitle('Edit Child','Save Changes'); acRenderAll(); AC_MODE='own'; document.getElementById('acIntro').style.display='none'; document.getElementById('acEditOnly').style.display=''; document.getElementById('acModeOwn').style.display=''; document.getElementById('acModeShared').style.display='none'; var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
+    /* Shared child — two-step: invite code -> role */
+    var AC_REL='', AC_SH_STEP=1;
+    var AC_ROLES=[
+      {k:'Mom',d:'Mother of the little one',bg:'#ffe1ea',c:'#d96a93',p:'<circle cx="9" cy="6" r="3"/><path d="M3.5 20c0-3.6 2.5-6.3 5.5-6.3 1.7 0 3.2.9 4.2 2.3"/><circle cx="17" cy="15" r="2.3"/><path d="M14.3 20c0-1.6 1.2-2.7 2.7-2.7s2.7 1.1 2.7 2.7"/>'},
+      {k:'Dad',d:'Father of the little one',bg:'#dbeafb',c:'#5b8fc9',p:'<circle cx="12" cy="7" r="3.2"/><path d="M5.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/>'},
+      {k:'Grandparent',d:'Grandma or grandpa',bg:'#fbe8d2',c:'#cf9553',p:'<circle cx="9" cy="8.5" r="2.1"/><circle cx="15" cy="8.5" r="2.1"/><path d="M11.1 8.5h1.8M6.9 8.5H4.6M19.4 8.5H17.1"/><path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/>'},
+      {k:'Guardian',d:'Caregiver or family',bg:'#d6f3e0',c:'#4faa77',p:'<path d="M12 3l6.5 2.3v4.9c0 4-2.8 7.2-6.5 8.4-3.7-1.2-6.5-4.4-6.5-8.4V5.3L12 3z"/><path d="M12 10.3c-.7-1.1-2.5-.8-2.5.7 0 1.1 1.5 2.1 2.5 2.8 1-.7 2.5-1.7 2.5-2.8 0-1.5-1.8-1.8-2.5-.7z"/>'},
+      {k:'Custom',d:'Something else',bg:'#ece4f8',c:'#8574b5',p:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>'}
+    ];
+    function acRenderRoles(){ var el=document.getElementById('acRoleList'); if(!el) return; el.innerHTML=AC_ROLES.map(function(r){ return '<button type="button" class="ac-role'+(r.k===AC_REL?' on':'')+'" onclick="acPickRel(\''+r.k+'\')"><span class="ac-role-ic" style="background:'+r.bg+';color:'+r.c+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+r.p+'</svg></span><span class="ac-role-t"><span class="ac-role-nm">'+r.k+'</span><span class="ac-role-desc">'+r.d+'</span></span></button>'; }).join(''); }
+    function acPickRel(r){ AC_REL=r; acRenderRoles(); }
+    function acShGoStep(n){
+      AC_SH_STEP=n;
+      document.getElementById('acShStep1').style.display = n===1 ? '' : 'none';
+      document.getElementById('acShStep2').style.display = n===2 ? '' : 'none';
+      var cancel=document.querySelector('#addChildSheet .hm-addf-cancel'); if(cancel) cancel.textContent = n===2 ? 'Back' : 'Cancel';
+      var save=document.querySelector('#addChildSheet .hm-addf-save'); if(save) save.textContent = n===2 ? 'Join Child' : 'Continue';
+      var p=document.querySelector('#addChildSheet .pf-sheet'); if(p) p.scrollTop=0;
+    }
+    function acCancel(){ if(AC_MODE==='shared' && AC_SH_STEP===2){ acShGoStep(1); return; } addChildHide(); }
+    function acResetShared(){ AC_REL=''; AC_SH_STEP=1; acRenderRoles(); }
+    function addChildShow(mode){ var shared=mode==='shared'; acReset(null); acSyncTitle(shared?'Add shared child':'Add my child','Add Child'); acRenderAll(); var jc=document.getElementById('acJoinCode'); if(jc) jc.value=''; acResetShared(); document.getElementById('acEditOnly').style.display='none'; document.getElementById('acIntro').style.display=''; acSetMode(shared?'shared':'own'); var cancel=document.querySelector('#addChildSheet .hm-addf-cancel'); if(cancel) cancel.textContent='Cancel'; if(shared) acShGoStep(1); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
+    function acEditShow(key){ acReset(key); acSyncTitle('Edit Child','Save Changes'); acRenderAll(); acSetMode('own'); document.getElementById('acIntro').style.display='none'; document.getElementById('acEditOnly').style.display=''; var cancel=document.querySelector('#addChildSheet .hm-addf-cancel'); if(cancel) cancel.textContent='Cancel'; var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
     function addChildHide(){ document.getElementById('addChildSheet').classList.remove('open'); AC=null; }
     function acRenderAvRow(){
       var row=document.getElementById('acAvRow'); if(!row||!AC) return;
@@ -3637,8 +3646,12 @@
     function acSave(){
       if(!AC) return;
       if(AC_MODE==='shared'){
-        var code=(document.getElementById('acJoinCode').value||'').trim();
-        if(code.length<4){ hToast('Enter an invite code'); return; }
+        if(AC_SH_STEP===1){
+          var code=(document.getElementById('acJoinCode').value||'').trim();
+          if(code.length<4){ hToast('Enter an invite code'); return; }
+          acShGoStep(2); return;
+        }
+        if(!AC_REL){ hToast('Select your relation'); return; }
         addChildHide(); hToast('Request sent - waiting for approval');
         return;
       }
