@@ -866,11 +866,32 @@
   .help-act .ha-s{font-size:10px;font-weight:600;color:#a99fbb;margin-top:-3px;}
   #helpSheet .faq{background:#fff;border:1px solid rgba(139,116,181,.1);margin-bottom:10px;}
   #helpSheet .faq-q{font-size:14px;padding:15px 16px;}
-  .help-contact{background:#fff;border:1px solid rgba(139,116,181,.1);border-radius:18px;padding:15px 15px 16px;margin-bottom:6px;}
-  .help-contact .hm-in{font-size:13.5px;}
-  .hc-submit{width:100%;border:none;cursor:pointer;font-family:inherit;font-size:14.5px;font-weight:800;padding:14px;border-radius:14px;background:linear-gradient(155deg,#b0a2d8,#9b8bc4);color:#fff;transition:transform .12s;}
+  .help-hero{background:linear-gradient(150deg,#b0a2d8,#9b8bc4);border-radius:22px;padding:22px 20px 20px;text-align:center;color:#fff;margin:2px 0 18px;}
+  .help-hero-ic{width:54px;height:54px;border-radius:17px;background:rgba(255,255,255,.2);display:inline-flex;align-items:center;justify-content:center;margin-bottom:13px;}
+  .help-hero-ic svg{width:28px;height:28px;color:#fff;}
+  .help-hero-t{font-size:19px;font-weight:800;letter-spacing:-.3px;}
+  .help-hero-s{font-size:13px;font-weight:600;line-height:1.5;margin-top:5px;color:rgba(255,255,255,.92);}
+  .hc-field-card{background:#fff;border:1px solid #efe7f0;border-radius:18px;padding:14px 14px 15px;margin-bottom:12px;}
+  .hc-lbl{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:10px;}
+  .hc-lbl svg{width:15px;height:15px;color:#9b8bc4;}
+  .hc-input{width:100%;border:1.5px solid #ece6f4;background:#faf8fd;border-radius:13px;padding:13px;font-family:inherit;font-size:14px;color:var(--ink);outline:none;transition:border-color .15s,background .15s;}
+  .hc-input:focus{border-color:#9b8bc4;background:#fff;}
+  .hc-input::placeholder{color:#b6aec0;}
+  .hc-ta{resize:none;min-height:118px;line-height:1.5;display:block;}
+  .hc-select{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;}
+  .hc-select svg{width:18px;height:18px;color:#9b8bc4;flex-shrink:0;}
+  .hc-select-ph{color:#b6aec0;font-weight:500;}
+  .hc-select.filled .hc-select-ph{color:var(--ink);font-weight:600;}
+  .hc-submit{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;border:none;cursor:pointer;font-family:inherit;font-size:15px;font-weight:800;padding:15px;border-radius:15px;background:linear-gradient(150deg,#b0a2d8,#9b8bc4);color:#fff;transition:transform .12s;margin-top:4px;}
+  .hc-submit svg{width:18px;height:18px;}
   .hc-submit:active{transform:scale(.99);}
-  .hc-note{text-align:center;font-size:11.5px;font-weight:600;color:#a99fbb;margin-top:10px;}
+  .hc-note{display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-size:12px;font-weight:600;color:#a99fbb;margin-top:12px;}
+  .hc-note svg{width:14px;height:14px;flex-shrink:0;}
+  .hc-perks{display:flex;flex-direction:column;gap:10px;margin-top:20px;padding-top:18px;border-top:1px solid #ece6f2;}
+  .hc-perk{display:flex;align-items:center;gap:11px;font-size:13px;font-weight:700;color:#6c6478;}
+  .hc-perk-ic{width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,#9b8bc4 13%,#fff);color:#8574b5;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .hc-perk-ic svg{width:17px;height:17px;}
+  #hcCatSheet .exp-opt{margin-bottom:9px;}
   /* Terms / Privacy document sheets */
   .doc-meta{font-size:12px;font-weight:700;color:#b3aac2;margin:-6px 2px 14px;}
   .doc-body{font-size:13.5px;line-height:1.6;color:#6c6478;font-weight:500;}
@@ -2578,15 +2599,37 @@
       <div class="pf-sheet">
         <div class="grabber-x"><span></span></div>
         <div class="ss-head"><button class="ss-back" onclick="closeHelp()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Help &amp; Support</div></div>
-        <div class="help-intro">We're here to help - reach out any time and we'll get back to you quickly.</div>
-        <div class="set-sec">Contact us</div>
-        <div class="help-contact">
-          <div class="hm-fld" style="margin-bottom:12px"><label class="hm-flbl2">Category</label><select class="hm-in" id="hcCat"><option value="">Choose a topic…</option><option>General question</option><option>Account &amp; login</option><option>Health &amp; data</option><option>Technical issue</option><option>Billing &amp; subscription</option><option>Feedback &amp; ideas</option></select></div>
-          <div class="hm-fld" style="margin-bottom:12px"><label class="hm-flbl2">Message</label><textarea class="hm-in hm-ta" id="hcMsg" rows="4" placeholder="Tell us how we can help…"></textarea></div>
-          <button class="hc-submit" onclick="hcSubmit()">Submit</button>
-          <div class="hc-note">We usually reply within 24 hours.</div>
+        <div class="help-hero">
+          <span class="help-hero-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><path d="M4 13a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-2a2 2 0 0 1 2-2zM20 13a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2 2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2z"/><path d="M19 18a4 4 0 0 1-4 3.5h-3"/></svg></span>
+          <div class="help-hero-t">How can we help?</div>
+          <div class="help-hero-s">Send us a message and our team will get back to you shortly.</div>
+        </div>
+        <div class="hc-field-card">
+          <label class="hc-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10z"/><circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg>Category</label>
+          <button type="button" class="hc-input hc-select" id="hcCatBtn" onclick="openHcCat()"><span class="hc-select-ph" id="hcCatVal">Choose a topic…</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+        <div class="hc-field-card">
+          <label class="hc-lbl" for="hcMsg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>Message</label>
+          <textarea class="hc-input hc-ta" id="hcMsg" rows="5" placeholder="Tell us how we can help…"></textarea>
+        </div>
+        <button class="hc-submit" onclick="hcSubmit()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7.5 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg><span>Submit</span></button>
+        <div class="hc-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg>We usually reply within 24 hours</div>
+        <div class="hc-perks">
+          <div class="hc-perk"><span class="hc-perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>A real person reads every message</div>
+          <div class="hc-perk"><span class="hc-perk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.3 2.9 7.3 7 8.7 4.1-1.4 7-4.4 7-8.7V6z"/><path d="m9 11.5 2.2 2.2 4-4.5"/></svg></span>Your details stay private &amp; secure</div>
         </div>
         <div class="help-ver">Baby Tracker · v1.0.0</div>
+      </div>
+      <!-- category picker (bottom sheet) -->
+      <div class="mca-layer" id="hcCatSheet">
+        <div class="mca-bd" onclick="closeHcCat()"></div>
+        <div class="mca-sheet">
+          <div class="mca-grab"><span></span></div>
+          <div class="exp-sh-title">Choose a topic</div>
+          <div class="exp-sh-sub">Pick what your message is about so we can route it to the right team.</div>
+          <div id="hcCatList"></div>
+          <button class="mca-opt cancel" onclick="closeHcCat()">Cancel</button>
+        </div>
       </div>
     </div>
 
@@ -3820,12 +3863,31 @@
     }
 
     function openHelp(){ closeProfileMenu(); document.getElementById('helpSheet').classList.add('open'); }
-    function closeHelp(){ document.getElementById('helpSheet').classList.remove('open'); }
+    function closeHelp(){ closeHcCat(); document.getElementById('helpSheet').classList.remove('open'); }
+    var HC_CATS=['General question','Account & login','Health & data','Technical issue','Billing & subscription','Feedback & ideas'];
+    var HC_CAT='';
+    function hcRenderCats(){
+      var h='';
+      HC_CATS.forEach(function(c){
+        var on=c===HC_CAT?' on':'';
+        h+='<button class="exp-opt'+on+'" onclick="hcPickCat(this)"><span>'+c+'</span><span class="exp-opt-ck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span></button>';
+      });
+      document.getElementById('hcCatList').innerHTML=h;
+    }
+    function openHcCat(){ hcRenderCats(); document.getElementById('hcCatSheet').classList.add('open'); }
+    function closeHcCat(){ document.getElementById('hcCatSheet').classList.remove('open'); }
+    function hcPickCat(el){
+      HC_CAT=el.querySelector('span').textContent;
+      document.getElementById('hcCatVal').textContent=HC_CAT;
+      document.getElementById('hcCatBtn').classList.add('filled');
+      closeHcCat();
+    }
     function hcSubmit(){
-      var cat=document.getElementById('hcCat'); var msg=document.getElementById('hcMsg');
-      if(!cat.value){ hToast('Please choose a category'); cat.focus(); return; }
+      var msg=document.getElementById('hcMsg');
+      if(!HC_CAT){ hToast('Please choose a category'); openHcCat(); return; }
       if(!(msg.value||'').trim()){ hToast('Please add a message'); msg.focus(); return; }
-      cat.value=''; msg.value='';
+      HC_CAT=''; document.getElementById('hcCatVal').textContent='Choose a topic…';
+      document.getElementById('hcCatBtn').classList.remove('filled'); msg.value='';
       hToast('Thanks! We\u2019ll reply within 24h \u2709\uFE0F');
     }
     function toggleFaq(q){ var f=q.parentNode; f.classList.toggle('open'); var a=q.nextElementSibling; a.style.maxHeight = a.style.maxHeight ? '' : (a.scrollHeight+'px'); }
