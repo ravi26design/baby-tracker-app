@@ -1740,6 +1740,8 @@
       .ch-add{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:16px;padding:15px;border-radius:18px;border:2px dashed #cdc0e4;background:#faf7fd;color:#7a68ad;font-size:14.5px;font-weight:700;cursor:pointer;}
       .ch-add:active{background:#f2ecfa;}
       .ch-add svg{width:19px;height:19px;}
+      .ch-add-shared{margin-top:10px;background:transparent;}
+      .ch-add-shared:active{background:#f2ecfa;}
       .hm-gendrow{display:flex;gap:9px;}
       .hm-genbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:11px;border-radius:13px;border:1.5px solid #ece6f4;background:#faf8fd;color:#8a7fa0;font-size:13.5px;font-weight:700;}
       .hm-genbtn svg{width:17px;height:17px;}
@@ -1918,7 +1920,8 @@
         <div class="grabber-x"><span></span></div>
         <div class="ss-head ch-head"><div class="ss-title">My Children</div></div>
         <div class="ch-list" id="chList"></div>
-        <button class="ch-add" onclick="addChildShow()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add a child</button>
+        <button class="ch-add" onclick="addChildShow('own')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add my child</button>
+        <button class="ch-add ch-add-shared" onclick="addChildShow('shared')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.1"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17.5" cy="9" r="2.3"/><path d="M16 14.4c2.2.2 4 1.8 4 4.1"/></svg>Add shared child</button>
       </div>
       <!-- row action sheet -->
       <div class="mca-layer" id="chRowLayer">
@@ -3587,7 +3590,7 @@
       document.getElementById('acModeHint').textContent = own ? "Create a profile for your own baby - you'll have full access." : "Follow a child someone shared with you - view-only access.";
       var b=document.querySelector('#addChildSheet .hm-addf-save'); if(b) b.textContent = own ? 'Add Child' : 'Join Child';
     }
-    function addChildShow(){ acReset(null); acSyncTitle('Add a Child','Add Child'); acRenderAll(); var jc=document.getElementById('acJoinCode'); if(jc) jc.value=''; document.getElementById('acEditOnly').style.display='none'; document.getElementById('acModeSeg').style.display=''; document.getElementById('acModeHint').style.display=''; acSetMode('own'); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
+    function addChildShow(mode){ acReset(null); acSyncTitle('Add a Child','Add Child'); acRenderAll(); var jc=document.getElementById('acJoinCode'); if(jc) jc.value=''; document.getElementById('acEditOnly').style.display='none'; document.getElementById('acModeSeg').style.display=''; document.getElementById('acModeHint').style.display=''; acSetMode(mode==='shared'?'shared':'own'); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
     function acEditShow(key){ acReset(key); acSyncTitle('Edit Child','Save Changes'); acRenderAll(); AC_MODE='own'; document.getElementById('acEditOnly').style.display=''; document.getElementById('acModeSeg').style.display='none'; document.getElementById('acModeHint').style.display='none'; document.getElementById('acModeOwn').style.display=''; document.getElementById('acModeShared').style.display='none'; var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
     function addChildHide(){ document.getElementById('addChildSheet').classList.remove('open'); AC=null; }
     function acRenderAvRow(){
