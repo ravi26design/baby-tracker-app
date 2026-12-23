@@ -1660,10 +1660,10 @@
             <span class="dtr-n" id="dtStarCount">0</span>
             <span class="dtr-chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
           </div>
-          <div class="dt-row geo-row" onclick="toggleGeo()">
+          <div class="dt-row geo-row" onclick="openCountry()">
             <span class="dtr-ic geo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.1 7 13 7 13s7-7.9 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></span>
-            <div class="dtr-info"><div class="dtr-t">My Geography Only</div><div class="dtr-s" id="geoSub">Show posts from parents in your geography</div></div>
-            <span class="sw" id="geoSw"><span class="sw-dot"></span></span>
+            <div class="dtr-info"><div class="dtr-t">My Geography</div><div class="dtr-s" id="geoSub">United Kingdom</div></div>
+            <span class="dtr-chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
           </div>
           <div class="mem-head"><span class="pn-sec" id="dtMemCount"></span><div class="mem-filter" id="memFilter"><button class="mem-chip sel" data-f="all" onclick="setMemFilter('all')">All</button><button class="mem-chip" data-f="online" onclick="setMemFilter('online')">Online</button></div></div>
           <div id="dtMembers"></div>
@@ -1671,6 +1671,50 @@
           <div style="height:26px"></div>
         </div>
         <div class="dt-joinbar" id="dtJoinBar"><button class="dt-joinbtn" onclick="joinFromPreview()">Join Group</button></div>
+      </div>
+
+      <!-- searchable country dropdown (Coming soon) -->
+      <style>
+        #countryPick{position:absolute;inset:0;z-index:80;visibility:hidden;pointer-events:none;}
+        #countryPick.open{visibility:visible;pointer-events:auto;}
+        #countryPick .cp-bd{position:absolute;inset:0;background:rgba(35,22,12,.46);opacity:0;transition:opacity .3s;}
+        #countryPick.open .cp-bd{opacity:1;}
+        #countryPick .cp-sheet{position:absolute;left:0;right:0;bottom:0;height:80%;background:#fff;border-radius:30px 30px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .42s cubic-bezier(.32,.72,0,1);box-shadow:0 -18px 40px -16px rgba(60,40,20,.28);}
+        #countryPick.open .cp-sheet{transform:none;}
+        #countryPick .cp-grab{padding:9px 0 3px;}
+        #countryPick .cp-grab span{display:block;width:40px;height:5px;border-radius:3px;background:#e9e3ee;margin:0 auto;}
+        #countryPick .cp-head{display:flex;align-items:center;gap:9px;padding:6px 20px 12px;}
+        #countryPick .cp-title{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.3px;}
+        #countryPick .cp-soon{font-size:10.5px;font-weight:800;color:#b07e22;background:linear-gradient(150deg,#fbeccf,#f3d8a3);padding:4px 9px;border-radius:20px;letter-spacing:.2px;text-transform:uppercase;}
+        #countryPick .cp-search{position:relative;margin:0 20px 10px;}
+        #countryPick .cp-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#a89fbb;}
+        #countryPick .cp-search input{width:100%;border:none;outline:none;background:#f3eef0;border-radius:14px;padding:13px 14px 13px 40px;font-family:inherit;font-size:14.5px;color:var(--ink);box-sizing:border-box;}
+        #countryPick .cp-search input::placeholder{color:#b3adae;}
+        #countryPick .cp-note{display:flex;gap:9px;align-items:flex-start;margin:0 20px 6px;padding:11px 13px;border-radius:13px;background:color-mix(in srgb,#e0a44e 11%,#fff);color:#946a1c;font-size:12px;font-weight:600;line-height:1.45;}
+        #countryPick .cp-note span:first-child{font-size:15px;line-height:1.2;}
+        #countryPick .cp-list{flex:1;overflow-y:auto;padding:2px 12px 26px;}
+        #countryPick .cp-list::-webkit-scrollbar{display:none;}
+        #countryPick .cp-item{display:flex;align-items:center;gap:13px;width:100%;border:none;background:none;font-family:inherit;cursor:pointer;text-align:left;padding:12px 10px;border-radius:14px;transition:background .12s;}
+        #countryPick .cp-item:active{background:#f3eff9;}
+        #countryPick .cp-flag{font-size:25px;flex-shrink:0;line-height:1;}
+        #countryPick .cp-nm{flex:1;font-size:15px;font-weight:700;color:var(--ink);}
+        #countryPick .cp-item.sel{background:#f4eefb;}
+        #countryPick .cp-item.sel .cp-nm{color:#7a5fd0;}
+        #countryPick .cp-tag{font-size:10px;font-weight:800;color:#b1a7c4;background:#f1edf6;padding:4px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;}
+        #countryPick .cp-check{width:22px;height:22px;color:#7a5fd0;display:none;flex-shrink:0;}
+        #countryPick .cp-item.sel .cp-check{display:block;}
+        #countryPick .cp-item.sel .cp-tag{display:none;}
+        #countryPick .cp-empty{text-align:center;color:var(--muted);font-size:13.5px;font-weight:600;padding:34px 0;}
+      </style>
+      <div id="countryPick">
+        <div class="cp-bd" onclick="closeCountry()"></div>
+        <div class="cp-sheet">
+          <div class="cp-grab"><span></span></div>
+          <div class="cp-head"><span class="cp-title">Select country</span><span class="cp-soon">Coming soon</span></div>
+          <div class="cp-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input id="countrySearch" placeholder="Search countries" oninput="filterCountries()" autocomplete="off" /></div>
+          <div class="cp-note"><span>🌍</span><span>Geography-based filtering is rolling out country by country - coming soon in your region.</span></div>
+          <div class="cp-list" id="countryList"></div>
+        </div>
       </div>
 
       <!-- starred messages panel -->
@@ -2478,6 +2522,29 @@
       renderChat(gid);
       showToast(v?('Showing posts from your geography · '+USER_REGION+' 📍'):'Showing posts from all geographies');
     }
+    /* ---- Searchable country dropdown (Coming soon) - shared by Community & Vaccinations ---- */
+    var SELECTED_COUNTRY='United Kingdom';
+    var COUNTRIES=[['🇬🇧','United Kingdom'],['🇺🇸','United States'],['🇮🇳','India'],['🇨🇦','Canada'],['🇦🇺','Australia'],['🇮🇪','Ireland'],['🇳🇿','New Zealand'],['🇸🇬','Singapore'],['🇿🇦','South Africa'],['🇦🇪','United Arab Emirates'],['🇩🇪','Germany'],['🇫🇷','France'],['🇪🇸','Spain'],['🇮🇹','Italy'],['🇳🇱','Netherlands'],['🇸🇪','Sweden'],['🇳🇴','Norway'],['🇩🇰','Denmark'],['🇫🇮','Finland'],['🇵🇹','Portugal'],['🇵🇱','Poland'],['🇨🇭','Switzerland'],['🇧🇪','Belgium'],['🇦🇹','Austria'],['🇧🇷','Brazil'],['🇲🇽','Mexico'],['🇦🇷','Argentina'],['🇯🇵','Japan'],['🇰🇷','South Korea'],['🇨🇳','China'],['🇭🇰','Hong Kong'],['🇵🇭','Philippines'],['🇲🇾','Malaysia'],['🇮🇩','Indonesia'],['🇹🇭','Thailand'],['🇻🇳','Vietnam'],['🇵🇰','Pakistan'],['🇧🇩','Bangladesh'],['🇱🇰','Sri Lanka'],['🇳🇵','Nepal'],['🇳🇬','Nigeria'],['🇰🇪','Kenya'],['🇬🇭','Ghana'],['🇪🇬','Egypt'],['🇸🇦','Saudi Arabia'],['🇶🇦','Qatar'],['🇹🇷','Turkey'],['🇬🇷','Greece'],['🇮🇱','Israel']];
+    function openCountry(){ var s=document.getElementById('countrySearch'); s.value=''; renderCountries(''); document.getElementById('countryPick').classList.add('open'); setTimeout(function(){ s.focus(); },300); }
+    function closeCountry(){ document.getElementById('countryPick').classList.remove('open'); }
+    function filterCountries(){ renderCountries(document.getElementById('countrySearch').value); }
+    function renderCountries(q){
+      q=(q||'').trim().toLowerCase();
+      var list=COUNTRIES.filter(function(c){ return c[1].toLowerCase().indexOf(q)>=0; });
+      var box=document.getElementById('countryList');
+      if(!list.length){ box.innerHTML='<div class="cp-empty">No countries found</div>'; return; }
+      box.innerHTML=list.map(function(c){
+        var sel=c[1]===SELECTED_COUNTRY?' sel':'';
+        return '<button class="cp-item'+sel+'" onclick="pickCountry(this.getAttribute(\'data-c\'))" data-c="'+c[1].replace(/"/g,'&quot;')+'"><span class="cp-flag">'+c[0]+'</span><span class="cp-nm">'+c[1]+'</span><span class="cp-tag">Soon</span><svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
+      }).join('');
+    }
+    function pickCountry(name){
+      SELECTED_COUNTRY=name;
+      var gs=document.getElementById('geoSub'); if(gs) gs.textContent=name;
+      renderCountries(document.getElementById('countrySearch').value);
+      showToast(name+' · geography filtering coming soon 🌍');
+      closeCountry();
+    }
     function renderChat(gid){
       var body=document.getElementById('chatBody'), on=geoOn(gid), hidden=0;
       var html='<div class="chat-day">Today</div>';
@@ -2742,7 +2809,7 @@
       document.getElementById('dtSub').textContent=g.members+' members · '+g.online+' online';
       document.getElementById('dtDesc').textContent=g.desc;
       var _gs=document.getElementById('geoSw'); if(_gs) _gs.classList.toggle('on', geoOn(curGid));
-      var _gsub=document.getElementById('geoSub'); if(_gsub) _gsub.textContent='Only show posts from your geography · '+USER_REGION;
+      var _gsub=document.getElementById('geoSub'); if(_gsub) _gsub.textContent=SELECTED_COUNTRY;
       updateStarCount();
       MEM_LIST=MEMBERS.slice();
       var _extra=['Olivia Brown','Ethan Clark','Ava Lewis','Mason Hall','Isla Young','Leo Walker','Mia Turner','Noah Green','Zoe Adams','Kai Nelson','Ruby Carter','Finn Baker'];
