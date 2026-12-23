@@ -233,6 +233,36 @@
   .chart-wrap{width:100%;}
 
   /* vaccine */
+  .vac-country{display:flex;align-items:center;gap:12px;width:100%;text-align:left;cursor:pointer;font-family:inherit;background:#faf7fc;border:1.5px solid rgba(139,116,181,.18);border-radius:16px;padding:11px 13px;margin-bottom:12px;transition:background .12s;}
+  .vac-country:active{background:#f3eef9;}
+  .vac-country .vc-flag{font-size:25px;line-height:1;flex-shrink:0;}
+  .vac-country .vc-tx{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .vac-country .vc-lbl{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.1px;}
+  .vac-country .vc-val{font-size:14.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
+  .vac-country .vc-soon{font-size:9.5px;font-weight:800;color:#b07e22;background:linear-gradient(150deg,#fbeccf,#f3d8a3);padding:4px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;flex-shrink:0;}
+  .vac-country .vc-chev{width:18px;height:18px;color:#b0a6bd;flex-shrink:0;}
+  #countryPick .cp-head{display:flex;align-items:center;gap:9px;padding:0 2px 12px;}
+  #countryPick .cp-title{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.3px;}
+  #countryPick .cp-soon{font-size:10px;font-weight:800;color:#b07e22;background:linear-gradient(150deg,#fbeccf,#f3d8a3);padding:4px 9px;border-radius:20px;letter-spacing:.2px;text-transform:uppercase;}
+  #countryPick .cp-search{position:relative;margin:0 2px 10px;}
+  #countryPick .cp-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#a89fbb;}
+  #countryPick .cp-search input{width:100%;border:none;outline:none;background:#f4eff2;border-radius:14px;padding:13px 14px 13px 40px;font-family:inherit;font-size:14.5px;color:var(--ink);box-sizing:border-box;}
+  #countryPick .cp-search input::placeholder{color:#b3adae;}
+  #countryPick .cp-note{display:flex;gap:9px;align-items:flex-start;margin:0 2px 8px;padding:11px 13px;border-radius:13px;background:color-mix(in srgb,#e0a44e 11%,#fff);color:#946a1c;font-size:12px;font-weight:600;line-height:1.45;}
+  #countryPick .cp-note span:first-child{font-size:15px;line-height:1.2;}
+  #countryPick .cp-list{max-height:42vh;overflow-y:auto;padding:2px 0 4px;}
+  #countryPick .cp-list::-webkit-scrollbar{display:none;}
+  #countryPick .cp-item{display:flex;align-items:center;gap:13px;width:100%;border:none;background:none;font-family:inherit;cursor:pointer;text-align:left;padding:12px 8px;border-radius:14px;transition:background .12s;}
+  #countryPick .cp-item:active{background:#f3eff9;}
+  #countryPick .cp-flag{font-size:25px;flex-shrink:0;line-height:1;}
+  #countryPick .cp-nm{flex:1;font-size:15px;font-weight:700;color:var(--ink);}
+  #countryPick .cp-item.sel{background:#f4eefb;}
+  #countryPick .cp-item.sel .cp-nm{color:#7a5fd0;}
+  #countryPick .cp-tag{font-size:10px;font-weight:800;color:#b1a7c4;background:#f1edf6;padding:4px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;}
+  #countryPick .cp-check{width:22px;height:22px;color:#7a5fd0;display:none;flex-shrink:0;}
+  #countryPick .cp-item.sel .cp-check{display:block;}
+  #countryPick .cp-item.sel .cp-tag{display:none;}
+  #countryPick .cp-empty{text-align:center;color:var(--muted);font-size:13.5px;font-weight:600;padding:30px 0;}
   .vac-tabs{display:flex;gap:7px;margin-bottom:12px;}
   .vac-tab{flex:1;padding:9px 4px;border-radius:20px;font-size:10.5px;font-weight:800;border:none;cursor:pointer;font-family:inherit;transition:all .12s;}
   .vac{padding:13px 14px;border-radius:18px;background:#fff;border:1.5px solid rgba(139,116,181,.2);margin-bottom:11px;}
@@ -523,6 +553,12 @@
               <div class="rc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></div>
             </div>
             <div class="rc-body" id="vacBody">
+              <button class="vac-country" onclick="openCountry()">
+                <span class="vc-flag" id="vcFlag">🇬🇧</span>
+                <span class="vc-tx"><span class="vc-lbl">Schedule country</span><span class="vc-val" id="vcVal">United Kingdom</span></span>
+                <span class="vc-soon">Coming soon</span>
+                <svg class="vc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
               <div class="vac-tabs" id="vacTabs"></div>
               <div id="vacList"></div>
             </div>
@@ -554,6 +590,18 @@
       <div class="vs-layer" id="dtPicker" style="z-index:62">
         <div class="vs-bd" onclick="closeDtPicker()"></div>
         <div class="vs-panel" id="dtPanel"></div>
+      </div>
+
+      <!-- searchable country dropdown (Coming soon) - shared with Community -->
+      <div class="vs-layer" id="countryPick" style="z-index:66">
+        <div class="vs-bd" onclick="closeCountry()"></div>
+        <div class="vs-panel" style="padding:14px 18px 20px">
+          <div class="vs-grab"></div>
+          <div class="cp-head"><span class="cp-title">Select country</span><span class="cp-soon">Coming soon</span></div>
+          <div class="cp-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input id="countrySearch" placeholder="Search countries" oninput="filterCountries()" autocomplete="off" /></div>
+          <div class="cp-note"><span>💉</span><span>National vaccination schedules are rolling out country by country - coming soon for your region.</span></div>
+          <div class="cp-list" id="countryList"></div>
+        </div>
       </div>
       <input type="file" id="docFile" accept="image/*,application/pdf" style="display:none" onchange="onDocFile(this)">
 
@@ -1155,6 +1203,31 @@
   }
   function toggleVacMark(id){var v=VACCINES.find(function(x){return x.id===id;});if(v.done)return;vacMarkId=vacMarkId===id?null:id;vacMarkDate=TODAY;reminderEdit=null;renderVac();}
   function markVacDone(id){var d=document.getElementById('vacMarkInput').value.trim()||TODAY;VACCINES.find(function(x){return x.id===id;}).done=true;VACCINES.find(function(x){return x.id===id;}).doneDate=d;vacMarkId=null;renderVac();toast('Marked done ✓');}
+  /* ---------- Searchable country dropdown (Coming soon) - shared with Community ---------- */
+  var SELECTED_COUNTRY='United Kingdom';
+  var COUNTRIES=[['🇬🇧','United Kingdom'],['🇺🇸','United States'],['🇮🇳','India'],['🇨🇦','Canada'],['🇦🇺','Australia'],['🇮🇪','Ireland'],['🇳🇿','New Zealand'],['🇸🇬','Singapore'],['🇿🇦','South Africa'],['🇦🇪','United Arab Emirates'],['🇩🇪','Germany'],['🇫🇷','France'],['🇪🇸','Spain'],['🇮🇹','Italy'],['🇳🇱','Netherlands'],['🇸🇪','Sweden'],['🇳🇴','Norway'],['🇩🇰','Denmark'],['🇫🇮','Finland'],['🇵🇹','Portugal'],['🇵🇱','Poland'],['🇨🇭','Switzerland'],['🇧🇪','Belgium'],['🇦🇹','Austria'],['🇧🇷','Brazil'],['🇲🇽','Mexico'],['🇦🇷','Argentina'],['🇯🇵','Japan'],['🇰🇷','South Korea'],['🇨🇳','China'],['🇭🇰','Hong Kong'],['🇵🇭','Philippines'],['🇲🇾','Malaysia'],['🇮🇩','Indonesia'],['🇹🇭','Thailand'],['🇻🇳','Vietnam'],['🇵🇰','Pakistan'],['🇧🇩','Bangladesh'],['🇱🇰','Sri Lanka'],['🇳🇵','Nepal'],['🇳🇬','Nigeria'],['🇰🇪','Kenya'],['🇬🇭','Ghana'],['🇪🇬','Egypt'],['🇸🇦','Saudi Arabia'],['🇶🇦','Qatar'],['🇹🇷','Turkey'],['🇬🇷','Greece'],['🇮🇱','Israel']];
+  function flagFor(name){ for(var i=0;i<COUNTRIES.length;i++){ if(COUNTRIES[i][1]===name) return COUNTRIES[i][0]; } return '🌍'; }
+  function openCountry(){ var s=document.getElementById('countrySearch'); s.value=''; renderCountries(''); document.getElementById('countryPick').classList.add('open'); setTimeout(function(){ s.focus(); },300); }
+  function closeCountry(){ document.getElementById('countryPick').classList.remove('open'); }
+  function filterCountries(){ renderCountries(document.getElementById('countrySearch').value); }
+  function renderCountries(q){
+    q=(q||'').trim().toLowerCase();
+    var list=COUNTRIES.filter(function(c){ return c[1].toLowerCase().indexOf(q)>=0; });
+    var box=document.getElementById('countryList');
+    if(!list.length){ box.innerHTML='<div class="cp-empty">No countries found</div>'; return; }
+    box.innerHTML=list.map(function(c){
+      var sel=c[1]===SELECTED_COUNTRY?' sel':'';
+      return '<button class="cp-item'+sel+'" onclick="pickCountry(this.getAttribute(\'data-c\'))" data-c="'+c[1].replace(/"/g,'&quot;')+'"><span class="cp-flag">'+c[0]+'</span><span class="cp-nm">'+c[1]+'</span><span class="cp-tag">Soon</span><svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
+    }).join('');
+  }
+  function pickCountry(name){
+    SELECTED_COUNTRY=name;
+    var v=document.getElementById('vcVal'); if(v) v.textContent=name;
+    var f=document.getElementById('vcFlag'); if(f) f.textContent=flagFor(name);
+    renderCountries(document.getElementById('countrySearch').value);
+    toast(name+' · schedule coming soon 💉');
+    closeCountry();
+  }
   /* ---------- Date / time picker (custom bottom sheet) ---------- */
   var DT_MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   var DT_MOFULL=['January','February','March','April','May','June','July','August','September','October','November','December'];
