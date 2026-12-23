@@ -955,7 +955,7 @@
   .fd-grp{font-size:12px;font-weight:600;color:#8574b5;}
   .fd-time{font-size:11px;color:var(--muted);font-weight:500;margin-top:2px;}
   .fd-text{font-size:13.5px;color:#413b36;line-height:1.55;}
-  .fd-img{height:186px;border-radius:14px;background-size:cover;background-position:center;margin-top:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);}
+  .fd-img{aspect-ratio:1 / 1;width:100%;border-radius:14px;background-size:cover;background-position:center;margin-top:12px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);}
   .fd-actions{display:flex;gap:22px;margin-top:13px;padding-top:12px;border-top:1px solid #f1eded;}
   .fd-act{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#8a8394;cursor:pointer;}
   .fd-act svg{width:17px;height:17px;}
@@ -1048,13 +1048,13 @@
   .pd-grp{font-size:12.5px;font-weight:600;color:#8574b5;}
   .pd-time{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:2px;}
   .pd-text{font-size:15px;color:#413b36;line-height:1.6;}
-  .pd-img{height:210px;border-radius:16px;background-size:cover;background-position:center;margin-top:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);}
+  .pd-img{aspect-ratio:1 / 1;width:100%;border-radius:16px;background-size:cover;background-position:center;margin-top:14px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);}
   .pd-stat{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;color:#8a8394;}
   .pd-stat svg{width:18px;height:18px;}
   .pd-stat.like{color:#e0567a;}
   .pd-chead{font-size:15px;font-weight:800;color:var(--ink);margin:18px 0 2px;}
-  .pd-comments{display:flex;flex-direction:column;gap:20px;margin-top:14px;}
-  .pd-comments .cmt{display:flex;gap:11px;}
+  .pd-comments{display:flex;flex-direction:column;gap:10px;margin-top:12px;}
+  .pd-comments .cmt{display:flex;gap:11px;background:var(--card-bg);border-radius:16px;padding:12px 13px;box-shadow:inset 0 0 0 1px rgba(139,116,181,.08);}
   .pd-c-av{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);}
   .pd-c-top{display:flex;align-items:baseline;gap:8px;}
   .pd-c-name{font-size:13.5px;font-weight:800;color:var(--ink);}
@@ -1412,6 +1412,7 @@
           <div class="pd-top"><span class="pd-av" id="pdAv"></span><div class="pd-idw"><div class="pd-name" id="pdName"></div><div class="pd-time" id="pdTime"></div></div><div class="pd-mini"><span class="pd-stat like" id="pdLike"></span><span class="pd-stat" id="pdCmt"></span></div></div>
           <div class="pd-text" id="pdText"></div>
           <div class="pd-img" id="pdImg" style="display:none"></div>
+          <div class="pd-chead" id="pdChead">Comments</div>
           <div class="pd-comments" id="pdComments"></div>
           <div style="height:20px"></div>
         </div>
@@ -2083,17 +2084,19 @@
       var a=document.getElementById("pdAv"); a.textContent=avEl.textContent; a.style.background=avEl.style.background;
       var nameEl=el.querySelector(".fd-name"), grp=el.querySelector(".fd-grp");
       var name=nameEl.childNodes[0].textContent.trim();
+      var _ai=memberByName(name); a.style.cursor=_ai>-1?'pointer':''; a.onclick=_ai>-1?function(){ openProfile(_ai); }:null;
       document.getElementById("pdName").innerHTML=name+' <span class="pd-grp">'+(grp?grp.textContent:"")+'</span>';
       document.getElementById("pdTime").textContent=el.querySelector(".fd-time").textContent;
       document.getElementById("pdText").textContent=el.querySelector(".fd-text").textContent;
       var imgEl=el.querySelector(".fd-img"), pdImg=document.getElementById("pdImg");
-      if(imgEl){ pdImg.style.display=""; pdImg.style.backgroundImage=imgEl.style.backgroundImage; } else { pdImg.style.display="none"; }
+      if(imgEl){ pdImg.style.display=""; pdImg.style.backgroundImage=imgEl.style.backgroundImage; pdImg.style.aspectRatio=imgEl.style.aspectRatio||'1 / 1'; } else { pdImg.style.display="none"; }
       var acts=el.querySelectorAll(".fd-act");
       var likeN=acts[0]?acts[0].textContent.trim():"0"; var cmtN=acts[1]?acts[1].textContent.trim():"0";
       document.getElementById("pdLike").innerHTML="<svg viewBox='0 0 24 24' fill='currentColor'><path d='M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z'/></svg> "+likeN;
       document.getElementById("pdCmt").innerHTML="<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z'/></svg> "+cmtN;
       var box=document.getElementById("pdComments"); box.innerHTML=PD_COMMENTS.map(cRow).join("");
       var texts=box.querySelectorAll(".pd-c-text"); PD_COMMENTS.forEach(function(c,i){ texts[i].textContent=c[5]; });
+      document.getElementById("pdChead").textContent="Comments · "+PD_COMMENTS.length;
       document.getElementById("pdScroll").scrollTop=0;
       document.getElementById("postDetail").classList.add("open");
     }
@@ -2202,6 +2205,7 @@
       var div=document.createElement("div"); div.className="feed"; div.setAttribute("onclick","openPostDetail(this)"); div.style.cursor="pointer";
       div.innerHTML='<div class="fd-top"><span class="fd-av" style="background:radial-gradient(circle at 45% 35%,#e3daf6,#c9b8ef)">🧑</span><div class="fd-id"><div class="fd-name">You <span class="fd-grp">· Newborn Parents</span></div><div class="fd-time">Just now</div></div></div><div class="fd-text"></div><div class="fd-actions"><span class="fd-act like"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg> 0</span><span class="fd-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg> 0</span></div>';
       div.querySelector(".fd-text").textContent=t;
+      if(POST_PHOTOS.length){ var im=document.createElement("div"); im.className="fd-img"; im.style.backgroundImage="url('"+POST_PHOTOS[0]+"')"; im.style.aspectRatio=POST_PHOTO_AR[0]||"1 / 1"; div.querySelector(".fd-text").insertAdjacentElement("afterend", im); }
       comp.insertAdjacentElement("afterend", div);
       document.getElementById("postText").value="";
       FEEDS_POSTED++;
@@ -2772,6 +2776,17 @@
     function setMemFilter(f){ MEM_FILTER=f; MEM_SHOWN=MEM_PAGE; renderMembers(); }
     function openMemberAt(i){ showProfile(MEM_LIST[i]); }
     function openProfile(i){ showProfile(MEMBERS[i]); }
+    function memberByName(nm){ for(var i=0;i<MEMBERS.length;i++){ var n=MEMBERS[i].n; if(n===nm || n.split(' ')[0]===nm) return i; } return -1; }
+    // tapping a feed author's photo opens their profile
+    document.addEventListener('click', function(e){
+      var av = e.target.closest && e.target.closest('#tabFeeds .feed .fd-av');
+      if(!av) return;
+      e.stopPropagation();
+      var feed=av.closest('.feed'), nmEl=feed.querySelector('.fd-name');
+      if(!nmEl) return;
+      var nm=nmEl.childNodes[0].textContent.trim(), i=memberByName(nm);
+      if(i>-1) openProfile(i);
+    }, true);
     var EXPERT_FEES={'Dr. Aisha Khan':35,'Dr. James Okoye':30,'Nadia Rossi':25,'Anita Rao':25,'Priya Sethi':22,'Dr. Meera Nair':30};
     function isExpertM(m){ return m.tagKind==='expert' || /Expert|Doctor|Pediatrician|Verified Doctor/i.test(m.level||''); }
     function expertFee(m){ if(typeof m.fee==='number') return m.fee; if(EXPERT_FEES[m.n]!=null) return EXPERT_FEES[m.n]; return isExpertM(m)?25:null; }
