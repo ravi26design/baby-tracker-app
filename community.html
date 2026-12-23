@@ -1679,29 +1679,27 @@
         #countryPick.open{visibility:visible;pointer-events:auto;}
         #countryPick .cp-bd{position:absolute;inset:0;background:rgba(35,22,12,.46);opacity:0;transition:opacity .3s;}
         #countryPick.open .cp-bd{opacity:1;}
-        #countryPick .cp-sheet{position:absolute;left:0;right:0;bottom:0;height:80%;background:#fff;border-radius:30px 30px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .42s cubic-bezier(.32,.72,0,1);box-shadow:0 -18px 40px -16px rgba(60,40,20,.28);}
+        #countryPick .cp-sheet{position:absolute;left:0;right:0;bottom:0;height:82%;background:#fff;border-radius:32px 32px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .42s cubic-bezier(.32,.72,0,1);box-shadow:0 -18px 40px -16px rgba(60,40,20,.28);}
         #countryPick.open .cp-sheet{transform:none;}
-        #countryPick .cp-grab{padding:9px 0 3px;}
-        #countryPick .cp-grab span{display:block;width:40px;height:5px;border-radius:3px;background:#e9e3ee;margin:0 auto;}
-        #countryPick .cp-head{display:flex;align-items:center;gap:9px;padding:6px 20px 12px;}
-        #countryPick .cp-title{font-size:18px;font-weight:800;color:var(--ink);letter-spacing:-.3px;}
-        #countryPick .cp-soon{font-size:10.5px;font-weight:800;color:#b07e22;background:linear-gradient(150deg,#fbeccf,#f3d8a3);padding:4px 9px;border-radius:20px;letter-spacing:.2px;text-transform:uppercase;}
-        #countryPick .cp-search{position:relative;margin:0 20px 10px;}
-        #countryPick .cp-search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#a89fbb;}
-        #countryPick .cp-search input{width:100%;border:none;outline:none;background:#f3eef0;border-radius:14px;padding:13px 14px 13px 40px;font-family:inherit;font-size:14.5px;color:var(--ink);box-sizing:border-box;}
+        #countryPick .cp-grab{padding:10px 0 2px;}
+        #countryPick .cp-grab span{display:block;width:38px;height:5px;border-radius:3px;background:#e9e3ee;margin:0 auto;}
+        #countryPick .cp-head{padding:8px 22px 14px;}
+        #countryPick .cp-title{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.5px;}
+        #countryPick .cp-search{position:relative;margin:0 20px 8px;}
+        #countryPick .cp-search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#a89fbb;}
+        #countryPick .cp-search input{width:100%;border:none;outline:none;background:#f4eff6;border-radius:16px;padding:14px 16px 14px 42px;font-family:inherit;font-size:15px;color:var(--ink);box-sizing:border-box;transition:background .15s;}
+        #countryPick .cp-search input:focus{background:#efe8f4;}
         #countryPick .cp-search input::placeholder{color:#b3adae;}
-        #countryPick .cp-note{display:flex;gap:9px;align-items:flex-start;margin:0 20px 6px;padding:11px 13px;border-radius:13px;background:color-mix(in srgb,#e0a44e 11%,#fff);color:#946a1c;font-size:12px;font-weight:600;line-height:1.45;}
-        #countryPick .cp-note span:first-child{font-size:15px;line-height:1.2;}
-        #countryPick .cp-list{flex:1;overflow-y:auto;padding:2px 12px 26px;}
+        #countryPick .cp-list{flex:1;overflow-y:auto;padding:4px 12px 30px;}
         #countryPick .cp-list::-webkit-scrollbar{display:none;}
-        #countryPick .cp-item{display:flex;align-items:center;gap:13px;width:100%;border:none;background:none;font-family:inherit;cursor:pointer;text-align:left;padding:12px 10px;border-radius:14px;transition:background .12s;}
+        #countryPick .cp-item{display:flex;align-items:center;gap:14px;width:100%;border:none;background:none;font-family:inherit;cursor:pointer;text-align:left;padding:13px 12px;border-radius:15px;transition:background .12s;}
         #countryPick .cp-item:active{background:#f3eff9;}
-        #countryPick .cp-flag{font-size:25px;flex-shrink:0;line-height:1;}
-        #countryPick .cp-nm{flex:1;font-size:15px;font-weight:700;color:var(--ink);}
-        #countryPick .cp-item.sel{background:#f4eefb;}
-        #countryPick .cp-item.sel .cp-nm{color:#7a5fd0;}
-        #countryPick .cp-tag{font-size:10px;font-weight:800;color:#b1a7c4;background:#f1edf6;padding:4px 8px;border-radius:20px;text-transform:uppercase;letter-spacing:.3px;}
-        #countryPick .cp-check{width:22px;height:22px;color:#7a5fd0;display:none;flex-shrink:0;}
+        #countryPick .cp-flag{font-size:26px;flex-shrink:0;line-height:1;}
+        #countryPick .cp-nm{flex:1;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.2px;}
+        #countryPick .cp-item.sel{background:linear-gradient(135deg,#f6f0fc,#efe7f8);}
+        #countryPick .cp-item.sel .cp-nm{color:#7a5fd0;font-weight:800;}
+        #countryPick .cp-tag{font-size:10px;font-weight:800;color:#bdb3cf;background:#f3eff7;padding:4px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px;}
+        #countryPick .cp-check{width:23px;height:23px;color:#7a5fd0;display:none;flex-shrink:0;}
         #countryPick .cp-item.sel .cp-check{display:block;}
         #countryPick .cp-item.sel .cp-tag{display:none;}
         #countryPick .cp-empty{text-align:center;color:var(--muted);font-size:13.5px;font-weight:600;padding:34px 0;}
@@ -1710,9 +1708,8 @@
         <div class="cp-bd" onclick="closeCountry()"></div>
         <div class="cp-sheet">
           <div class="cp-grab"><span></span></div>
-          <div class="cp-head"><span class="cp-title">Select country</span><span class="cp-soon">Coming soon</span></div>
+          <div class="cp-head"><span class="cp-title">Select country</span></div>
           <div class="cp-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input id="countrySearch" placeholder="Search countries" oninput="filterCountries()" autocomplete="off" /></div>
-          <div class="cp-note"><span>🌍</span><span>Geography-based filtering is rolling out country by country - coming soon in your region.</span></div>
           <div class="cp-list" id="countryList"></div>
         </div>
       </div>
