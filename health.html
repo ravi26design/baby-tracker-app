@@ -3,23 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baby Tracker — Health</title>
+<title>Baby Tracker - Health</title>
 <style>
   :root{
     --ink:#3a332e;--muted:#a99c92;--muted-2:#b6aca2;--card:#faf9fe;--card-bg:#faf9fe;--line:#efe7f0;--chip:#f5eff8;
     --lav-1:#b0a2d8;--lav-2:#9b8bc4;--lav-3:#8574b5;
     --field:#f7f4fb;
     /* health module accents (from the Records design) */
-    --hp:#c4705a;  --hp-bg:#fef0e8;   /* health profile — terracotta */
-    --gr:#5a78d4;  --gr-bg:#ebf0fe;   /* growth / visits — blue */
-    --hn:#5a9880;  --hn-bg:#e8f5f1;   /* notes / vaccines — green */
-    --dc:#9a5ad4;  --dc-bg:#f0eafe;   /* documents — purple */
+    --hp:#c4705a;  --hp-bg:#fef0e8;   /* health profile - terracotta */
+    --gr:#5a78d4;  --gr-bg:#ebf0fe;   /* growth / visits - blue */
+    --hn:#5a9880;  --hn-bg:#e8f5f1;   /* notes / vaccines - green */
+    --dc:#9a5ad4;  --dc-bg:#f0eafe;   /* documents - purple */
     --shadow-soft:inset 0 0 0 1px rgba(139,116,181,.15);
     --shadow-card:inset 0 0 0 1px rgba(139,116,181,.15);
     --ring:inset 0 0 0 1px rgba(255,255,255,.65);
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  /* flat design — no drop shadows anywhere */
+  /* flat design - no drop shadows anywhere */
   *,*::before,*::after{box-shadow:none!important;}
   html,body{height:100%;}
   body{
@@ -669,7 +669,7 @@
   var vReason='';
   var VISITS=[
     {title:'9-Month Well Visit',date:'12 May 2026',doctor:'Dr. Priya Menon',note:'Wt: 9.1 kg, Ht: 72 cm. All within normal range.'},
-    {title:'Sick Visit — Ear Infection',date:'3 Apr 2026',doctor:'Dr. Priya Menon',note:'Amoxicillin 125mg/5ml prescribed — 10-day course.'}
+    {title:'Sick Visit - Ear Infection',date:'3 Apr 2026',doctor:'Dr. Priya Menon',note:'Amoxicillin 125mg/5ml prescribed - 10-day course.'}
   ];
 
   var DOC_SOURCES=[
@@ -704,7 +704,7 @@
      sideEffects:['Injection site swelling','Low-grade fever','Mild irritability']},
     {id:'v4',category:'mandatory',name:'DTaP, Hib, PCV13, Influenza',dueAge:'6 months',dueDate:'15 Jan 2026',done:true,doneDate:'14 Jan 2026',
      protects:'Diphtheria, tetanus, whooping cough, Hib meningitis, pneumonia, seasonal flu',
-     why:'Completes the primary 3-dose series. Influenza vaccination begins at 6 months — flu can cause hospitalisation in infants under 2 years.',
+     why:'Completes the primary 3-dose series. Influenza vaccination begins at 6 months - flu can cause hospitalisation in infants under 2 years.',
      sideEffects:['Injection site soreness','Fever','Runny nose from flu component','Irritability']},
     {id:'v5',category:'mandatory',name:'MMR, Varicella, HepA, DTaP',dueAge:'12 months',dueDate:'15 Jul 2026',done:false,
      protects:'Measles, mumps, rubella, chickenpox, Hepatitis A',
@@ -715,15 +715,15 @@
      why:'Flu strains mutate annually so the vaccine is reformulated each year. Young children are at high risk of flu complications including febrile seizures and pneumonia.',
      sideEffects:['Soreness at injection site','Low-grade fever for 1 day','Mild fatigue']},
     {id:'v7',category:'good-to-have',name:'HepA (2nd dose)',dueAge:'18 months',dueDate:'Jan 2027',done:false,
-     protects:'Hepatitis A — a liver infection spread via contaminated food or water',
+     protects:'Hepatitis A - a liver infection spread via contaminated food or water',
      why:'Two doses 6 months apart give long-lasting protection. Especially important for families who travel internationally or eat out frequently.',
      sideEffects:['Injection site soreness','Headache','Loss of appetite for 1–2 days']},
     {id:'v8',category:'specific',name:'Typhoid',dueAge:'2 years+',dueDate:'Jul 2027',done:false,
-     protects:'Typhoid fever — a bacterial infection from contaminated water or food',
+     protects:'Typhoid fever - a bacterial infection from contaminated water or food',
      why:'Recommended for children in regions with poor water safety or families that travel to high-risk countries. Not part of the universal national schedule.',
      sideEffects:['Injection site soreness','Mild fever','Nausea (oral form)']},
-    {id:'v9',category:'specific',name:'Meningococcal (MenACWY)',dueAge:'High-risk only',dueDate:'—',done:false,
-     protects:'Bacterial meningococcal disease — a severe, fast-moving meningitis',
+    {id:'v9',category:'specific',name:'Meningococcal (MenACWY)',dueAge:'High-risk only',dueDate:'-',done:false,
+     protects:'Bacterial meningococcal disease - a severe, fast-moving meningitis',
      why:'Recommended for children with certain health conditions, those travelling to sub-Saharan Africa, or living in crowded settings. Discuss with your paediatrician.',
      sideEffects:['Injection site redness','Low-grade fever','Fatigue for 1–2 days']}
   ];
@@ -1344,7 +1344,7 @@
       setHub('focusIc',FOCUS_CHECK);
       document.getElementById('focusK').textContent='All caught up';
       document.getElementById('focusT').textContent='Vaccinations up to date';
-      document.getElementById('focusS').textContent='Nicely done — nothing due right now';
+      document.getElementById('focusS').textContent='Nicely done - nothing due right now';
     }
   }
   function focusTap(){ openSheet('vac'); }

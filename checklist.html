@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baby Tracker — Checklist</title>
+<title>Baby Tracker - Checklist</title>
 <style>
   :root{
     --ink:#3a332e; --muted:#a99c92;
@@ -15,7 +15,7 @@
     --btn-shadow:0 12px 22px -10px rgba(140,116,181,.7);
   }
   *{box-sizing:border-box;margin:0;padding:0;}
-  /* flat design — no drop shadows anywhere */
+  /* flat design - no drop shadows anywhere */
   *,*::before,*::after{box-shadow:none!important;}
   html,body{height:100%;}
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -124,7 +124,7 @@
   .hub-cat .hc-bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#e0d7f2,#cfc3ec);transition:width .4s ease;}
   .hub-cat .hc-pct{font-size:11px;font-weight:800;color:#8574b5;flex-shrink:0;min-width:28px;text-align:right;}
   .hub-cat .hc-prog.full .hc-bar i{background:linear-gradient(90deg,#9ddcb4,#7fc99a);}
-  /* completed category — Option C: side accent + corner ribbon */
+  /* completed category - Option C: side accent + corner ribbon */
   .hub-cat.done{padding-left:19px;box-shadow:var(--shadow-soft),inset 0 0 0 1px rgba(95,175,125,.22);}
   .hub-cat.done::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:3px;background:linear-gradient(#86d3a2,#5bb87f);}
   .hub-cat.done .hc-ic{box-shadow:0 8px 16px -9px rgba(95,175,125,.6);}
@@ -143,13 +143,13 @@
   .cmp-lbl:first-child{margin-top:0;}
   .cmp-wrap{margin-bottom:14px;padding-bottom:14px;border-bottom:1px dashed rgba(139,116,181,.3);}
   .cmp-wrap .hub-cat{margin-bottom:10px;}
-  /* Style 4 — full bar + check at the end */
+  /* Style 4 - full bar + check at the end */
   .hub-cat.d4{box-shadow:var(--shadow-soft),inset 0 0 0 1.5px rgba(95,175,125,.28);}
   .hub-cat.d4 .hc-ic{box-shadow:0 8px 16px -9px rgba(95,175,125,.5);}
   .hc-prog4{display:flex;align-items:center;gap:8px;margin-top:9px;}
   .hc-prog4 .hc-bar{flex:1;height:5px;border-radius:4px;background:#e7f2ea;overflow:hidden;}
   .hc-prog4 .hc-bar i{display:block;height:100%;width:100%;border-radius:4px;background:linear-gradient(90deg,#9ddcb4,#7fc99a);}
-  /* tinted hub card (Travel) — soft coloured background instead of white */
+  /* tinted hub card (Travel) - soft coloured background instead of white */
   .hub-cat.hub-cat--tint{background:linear-gradient(150deg, color-mix(in srgb,var(--tcc,#6f93d6) 9%,#fff), color-mix(in srgb,var(--tcc,#6f93d6) 18%,#fff));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--tcc,#6f93d6) 24%,transparent);}
   .hub-cat.hub-cat--tint .hc-ic{background:#fff;box-shadow:none;}
   .hub-cat.hub-cat--tint .hc-bar{background:rgba(255,255,255,.65);}
@@ -158,17 +158,17 @@
   .hc-deco svg{position:absolute;right:-8px;top:0;height:100%;width:auto;}
   .hc-endck{width:18px;height:18px;border-radius:50%;flex-shrink:0;background:linear-gradient(150deg,#86d3a2,#5bb87f);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 8px -3px rgba(90,170,120,.7);}
   .hc-endck svg{width:11px;height:11px;}
-  /* Style 5 — check badge on the icon */
+  /* Style 5 - check badge on the icon */
   .hub-cat.d5{box-shadow:var(--shadow-soft),inset 0 0 0 1px rgba(95,175,125,.18);}
   .hc-ic-done{position:relative;overflow:visible;}
   .ic-badge{position:absolute;bottom:-4px;right:-4px;width:22px;height:22px;border-radius:50%;background:linear-gradient(150deg,#86d3a2,#5bb87f);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 8px -3px rgba(90,170,120,.7),0 0 0 2.5px #fff;}
   .ic-badge svg{width:12px;height:12px;}
-  /* Style 6 — Done pill next to the title */
+  /* Style 6 - Done pill next to the title */
   .hub-cat.d6{box-shadow:var(--shadow-soft),inset 0 0 0 1px rgba(95,175,125,.18);}
   .hc-nrow{display:flex;align-items:center;gap:8px;}
   .done-pill{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:800;letter-spacing:.2px;color:#fff;background:linear-gradient(150deg,#86d3a2,#5bb87f);padding:3px 9px 3px 6px;border-radius:20px;box-shadow:0 5px 10px -5px rgba(90,170,120,.7);}
   .done-pill svg{width:11px;height:11px;}
-  /* Style 7 — green wash + bar + check (no chevron) */
+  /* Style 7 - green wash + bar + check (no chevron) */
   .hub-cat.d7{background:linear-gradient(152deg,#fff 55%,#eef9f1);box-shadow:inset 0 0 0 1.5px rgba(95,175,125,.32);}
   .hub-cat.d7 .hc-ic{box-shadow:0 8px 16px -9px rgba(95,175,125,.6);}
   .hub-cat .hc-prog.full .hc-pct{color:#2f9c63;}
@@ -890,10 +890,10 @@
   /* category panel */
   var CUR_CAT=null, CUR_STAGE=null;
   var CAT_GUIDE={
-    essentials:'Everything your little one uses day to day — browse by type and tick off what you already have.',
-    toys:'Age-right toys that match your baby’s stage — each one gently supports a skill they’re building now.',
+    essentials:'Everything your little one uses day to day - browse by type and tick off what you already have.',
+    toys:'Age-right toys that match your baby’s stage - each one gently supports a skill they’re building now.',
     books:'First books and sensory finds to spark early language and a love of reading.',
-    hospital:'Pack this ahead of the big day — the essentials for you and baby at the hospital.',
+    hospital:'Pack this ahead of the big day - the essentials for you and baby at the hospital.',
     diaperbag:'Keep these in your diaper bag so you’re ready for nappy changes and little surprises on the go.',
     diy:'Simple, safe play ideas you can set up at home with things you already have.',
     travel:'Plan each trip with a packing list tailored to your baby’s age and the season.',
@@ -990,7 +990,7 @@
     markDone(id,row,label); REMINDERS[id]={label:label,row:row};
     var ms=Math.min(days*86400000, 2147483000); if(REM_TIMERS[id])clearTimeout(REM_TIMERS[id]);
     REM_TIMERS[id]=setTimeout(function(){ fireReminder(id,name,row); }, ms);
-    closeReminder(); toast('⏰ Reminder set — we’ll remind you in '+label);
+    closeReminder(); toast('⏰ Reminder set - we’ll remind you in '+label);
   }
   function markDoneNoReminder(){ if(!PENDING_REM)return; markDone(PENDING_REM.id,PENDING_REM.row,null); closeReminder(); toast('Marked as done ✓'); }
   function fireReminder(id,name,row){ CHECKED[id]=false; delete REMINDERS[id]; delete REM_TIMERS[id];
@@ -1103,7 +1103,7 @@
     if(!WISHLIST.length){
       body='<div class="wl-empty"><div class="we-badge"><svg width="50" height="50" viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13z"/></svg></div>'+
         '<div class="we-h">No wishes yet for '+(CHILDREN[CUR_CHILD].isMother?'mumma':CHILDREN[CUR_CHILD].name)+'</div>'+
-        '<div class="we-p">Tap the ♥ on any product to save it here — so family &amp; friends know exactly what to gift.</div>'+
+        '<div class="we-p">Tap the ♥ on any product to save it here - so family &amp; friends know exactly what to gift.</div>'+
         '<button class="we-btn" onclick="closeWish()">Browse products</button></div>';
       document.getElementById('wishBody').innerHTML='<div style="height:6px"></div>'+tabs+body;
     } else {
@@ -1127,7 +1127,7 @@
   function openWishItem(ix){ var x=WISHLIST[ix]; if(!x) return;
     renderDetail({name:x.name, imgs:x.img?[x.img]:null, fit:x.fit, emoji:x.emoji, bg:x.bg, badge:x.badge, badgecls:x.badgecls, desc:x.desc, meta:x.meta, link:x.link, cat:x.cat, back:openWishlist}); }
 
-  /* in-app only — never redirect to another app; show a shareable card */
+  /* in-app only - never redirect to another app; show a shareable card */
   var WA_NUMBER=''; try{ WA_NUMBER=localStorage.getItem('bt_wa_number')||''; }catch(e){}
   function sendWhatsAppLink(){
     /* first time: ask for the WhatsApp number; after that, send straight to it */
@@ -1251,7 +1251,7 @@
         '<button class="pd-wish'+(wished?' on':'')+'" id="pdWish" onclick="toggleWish()" aria-label="Add to Give Wishlist">'+(wished?HEART_F:HEART_O)+'</button>'+
         '<button class="pd-share" onclick="shareDetail()" aria-label="Share"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button></div>'+
       (o.meta?'<div class="pd-meta2">'+o.meta+'</div>':'')+
-      '<div class="pd-desc">'+(o.desc||'A parent-loved pick — chosen for quality, comfort and everyday value.')+'</div>'+
+      '<div class="pd-desc">'+(o.desc||'A parent-loved pick - chosen for quality, comfort and everyday value.')+'</div>'+
       '<div class="pd-stats"><span class="pd-stat">⭐ <b>'+rating+'</b> rating</span><span class="pd-stat">🛍️ <b>'+bought+'</b> parents bought this</span></div>'+
       (o.extra||'')+
       '<button class="pd-buy" onclick="sendWhatsAppLink()"><span class="wa-ic">'+WA_SVG+'</span>Send me the link</button>';
@@ -1262,13 +1262,13 @@
   }
   function detailBack(){ if(typeof DETAIL_BACK==='function') DETAIL_BACK(); else closeShop(); }
 
-  /* context detail openers (look up by index/key — safe from quote escaping) */
+  /* context detail openers (look up by index/key - safe from quote escaping) */
   function openItemDetail(name,badge,badgecls){ renderDetail({name:name,badge:badge,badgecls:badgecls,emoji:'🛍️',link:'https://www.amazon.in/s?k='+encodeURIComponent(name)}); }
   function openBookDetail(i){ var b=(BOOKS[CUR_STAGE]||[])[i]; if(!b) return; var cv=BOOK_COVER[b[0]]; renderDetail({name:b[0],imgs:cv?[bookCover(cv)]:null,fit:'contain',desc:b[2]+' Written by '+b[1]+'.',badge:'Best read',badgecls:'eco',emoji:'📚',bg:b[3],link:b[4]}); }
   function openFindDetail(kind,i){ var arr=kind==='diy'?FINDS.diy:FINDS.keepsakes; var x=arr[i]; if(!x) return; var img=FINDS_IMG[x[0]]; renderDetail({name:x[0],imgs:img?[img]:null,badge:kind==='diy'?'DIY buy':'Keepsake',emoji:kind==='diy'?'🎨':'🎀',link:x[1]}); }
   function openFoodDetail(i){ var b=FOOD.brands[i]; if(!b) return; renderDetail({name:b[0],desc:b[1]+'.',badge:b[3]+' range',emoji:b[5],bg:b[4],meta:'Suitable age: '+b[2],link:b[6]}); }
   function openDiyMatDetail(i){ var d=DIY[i]; if(!d) return; var lk=''; FINDS.diy.forEach(function(x){if(x[0]===d.mat)lk=x[1];}); var img=FINDS_IMG[d.mat];
-    var acts='<div class="pd-acts"><div class="pd-acts-h">5 ways to play</div>'+d.acts.map(function(a,ai){ var p=a.split(' – '); return '<div class="diy-act"><span class="da-n">'+(ai+1)+'</span><div>'+(p.length>1?'<b>'+p[0]+'</b> — '+p.slice(1).join(' – '):a)+'</div></div>'; }).join('')+'</div>';
+    var acts='<div class="pd-acts"><div class="pd-acts-h">5 ways to play</div>'+d.acts.map(function(a,ai){ var p=a.split(' – '); return '<div class="diy-act"><span class="da-n">'+(ai+1)+'</span><div>'+(p.length>1?'<b>'+p[0]+'</b> - '+p.slice(1).join(' – '):a)+'</div></div>'; }).join('')+'</div>';
     renderDetail({name:d.mat,imgs:img?[img]:null,badge:'DIY material',badgecls:'mid',emoji:d.ic,bg:d.tint,link:lk,extra:acts}); }
   function openBrand(u){ renderDetail({name:'This product',link:u,emoji:'🛍️'}); }
 
@@ -1277,7 +1277,7 @@
     var c=CATS.filter(function(x){return x.key==='food';})[0]; if(!c) return;
     document.getElementById('shTitle').textContent='Avoid under 2 years'; document.getElementById('shShare').style.display='none';
     var ss=document.getElementById('shSub'); ss.textContent='Keep these out of baby’s food & drinks'; ss.style.display='';
-    document.getElementById('shBody').innerHTML='<div style="height:2px"></div>'+c.data.avoid.map(function(a){return '<div class="avoid-item"><span class="av-x">✕</span><div><b>'+a[0]+'</b> — '+a[1]+'</div></div>';}).join('');
+    document.getElementById('shBody').innerHTML='<div style="height:2px"></div>'+c.data.avoid.map(function(a){return '<div class="avoid-item"><span class="av-x">✕</span><div><b>'+a[0]+'</b> - '+a[1]+'</div></div>';}).join('');
     document.querySelector('#shopSheet .sheet').classList.remove('full'); document.getElementById('shBody').scrollTop=0; document.getElementById('shopSheet').classList.add('open');
   }
   function openFoodsSheet(){
@@ -1637,7 +1637,7 @@
   function getBrand(key){ return BRANDS[key] || ['🛍️','#e7d9ff','Baby Tracker Pick','Value Pick']; }
   var PV_KEY=null, PV_ITEM='', PV_FILTER='All', PV_ITEM_ID=null;
   function makeProducts(key){ var b=getBrand(key);
-    /* show the guide's two real picks only — budget + premium */
+    /* show the guide's two real picks only - budget + premium */
     return [{tier:'Budget',name:b[3],desc:hashPick(b[3]+key,BUDGET_DESC),ic:b[0],bg:b[1]},
             {tier:'Premium',name:b[2],desc:hashPick(b[2]+key,PREM_DESC),ic:b[0],bg:b[1]}];
   }
@@ -1669,7 +1669,7 @@
     var photo=PHOTOS[PV_KEY]; if(photo&&imgs.indexOf(photo)<0) imgs.push(photo);
     renderDetail({name:p.name, imgs:imgs.length?imgs:null, fit:'contain', emoji:p.ic, bg:'radial-gradient(circle at 50% 34%,rgba(255,255,255,.6),'+p.bg+')',
       badge:p.tier+' pick', badgecls:(p.tier==='Premium'?'prem':'eco'),
-      desc:p.desc+' A well-loved pick from the '+PV_ITEM.toLowerCase()+' category — chosen by parents for quality, comfort and value for money.',
+      desc:p.desc+' A well-loved pick from the '+PV_ITEM.toLowerCase()+' category - chosen by parents for quality, comfort and value for money.',
       key:PV_KEY, link:'https://www.amazon.in/s?k='+encodeURIComponent(p.name+' '+PV_ITEM), back:renderPV});
   }
   function openNoSugg(name){
@@ -1692,7 +1692,7 @@
     var el=document.getElementById('noSuggLink'); var v=(el&&el.value||'').trim();
     if(!v){ if(el){ el.focus(); } return; }
     if(el){ el.blur(); }
-    document.getElementById('shBody').innerHTML='<div class="pv-empty"><div class="pv-empty-ic sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div class="pv-empty-t">Thank you! 🎉</div><div class="pv-empty-d">We’ve got your suggestion — our team will take a look and add great picks here soon. You’re helping other parents too! 💜</div><button class="pv-done-btn" onclick="closeShop()">Done</button></div>';
+    document.getElementById('shBody').innerHTML='<div class="pv-empty"><div class="pv-empty-ic sent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div class="pv-empty-t">Thank you! 🎉</div><div class="pv-empty-d">We’ve got your suggestion - our team will take a look and add great picks here soon. You’re helping other parents too! 💜</div><button class="pv-done-btn" onclick="closeShop()">Done</button></div>';
     document.getElementById('shBody').scrollTop=0;
   }
   function closeShop(){ document.getElementById('shopSheet').classList.remove('open'); }

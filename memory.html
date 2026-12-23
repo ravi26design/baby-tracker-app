@@ -13,7 +13,7 @@
     --line:#f1e8df;
     --chip:#f5efe8;
 
-    /* soft, warm coral — gentle for a baby/parent app */
+    /* soft, warm coral - gentle for a baby/parent app */
     --orange-1:#b0a2d8;
     --orange-2:#9b8bc4;
     --orange-3:#8574b5;
@@ -34,7 +34,7 @@
   }
 
   *{box-sizing:border-box;margin:0;padding:0;}
-  /* flat design — no drop shadows anywhere */
+  /* flat design - no drop shadows anywhere */
   *,*::before,*::after{box-shadow:none!important;}
   html,body{height:100%;}
   body{
@@ -100,7 +100,7 @@
   /* generic card */
   .card{background:var(--card);border-radius:var(--radius-lg);box-shadow:var(--shadow-card),var(--ring);}
 
-  /* child cards — horizontal scroll */
+  /* child cards - horizontal scroll */
   .child-scroll{display:block;margin:0;padding:2px 0;}
   .child-scroll::-webkit-scrollbar{display:none;}
   .child-card{flex:0 0 100%;scroll-snap-align:start;padding:18px;background:linear-gradient(180deg,#ffffff,#fdfcfc);box-shadow:inset 0 0 0 1px rgba(0,0,0,.05);}
@@ -183,7 +183,7 @@
   .sec-head p{font-size:13px;color:var(--muted);margin-top:4px;font-weight:500;}
   .sec-link{width:36px;height:36px;border-radius:12px;background:var(--card-bg);display:flex;align-items:center;justify-content:center;color:var(--ink);box-shadow:var(--shadow-soft);}
 
-  /* features — list style */
+  /* features - list style */
   .feat-list{margin-top:18px;display:flex;flex-direction:column;gap:12px;}
   .feat-row{display:flex;align-items:center;gap:14px;padding:16px;cursor:pointer;transition:transform .15s;
     border-radius:20px;background:var(--card-bg);box-shadow:var(--shadow-soft),var(--ring);}
@@ -249,7 +249,7 @@
   .tile .t-body{margin-top:auto;}
   .tile h3{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
   .tile p{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.4;font-weight:500;}
-  /* soft pastel tints — mint / sky / lavender */
+  /* soft pastel tints - mint / sky / lavender */
   .t-growth .t-ico{background:rgba(77,197,143,.16);color:#2fa96f;}
   .t-milestone .t-ico{background:rgba(96,165,250,.16);color:#3f8fe0;}
   .t-medication .t-ico{background:rgba(179,136,246,.16);color:#9a63e6;}
@@ -478,7 +478,7 @@
     font-size:14px;font-weight:700;color:var(--orange-3);margin-top:2px;
   }
 
-  /* activity detail overlay — GIF on top, title + description below */
+  /* activity detail overlay - GIF on top, title + description below */
   .vid-overlay{position:absolute;inset:11px;border-radius:46px;overflow:hidden;z-index:50;background:#faf8fc;
     display:flex;flex-direction:column;visibility:hidden;opacity:0;transition:opacity .28s ease;}
   .vid-overlay.open{visibility:visible;opacity:1;}

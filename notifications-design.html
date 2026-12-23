@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>CuCu Parent — Notifications</title>
+<title>CuCu Parent - Notifications</title>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
-  /* flat design — no drop shadows anywhere */
+  /* flat design - no drop shadows anywhere */
   *,*::before,*::after{box-shadow:none!important;}
   :root{
     --ink:#3a332e;
     --muted:#a99c92;
     --card-bg:#faf9fe;
     --lav-1:#b0a2d8;--lav-2:#9b8bc4;--lav-3:#8574b5;
-    /* this event's accent — feeding/coral */
+    /* this event's accent - feeding/coral */
     --ntc:#e78a3f;
   }
   html,body{height:100%;}
@@ -46,7 +46,7 @@
   .hd h1{font-size:27px;font-weight:850;letter-spacing:-.6px;color:var(--ink);}
   .hd p{font-size:14.5px;color:#8a8296;font-weight:500;margin-top:5px;line-height:1.5;}
 
-  /* event chip — the single source event */
+  /* event chip - the single source event */
   .evt{display:flex;align-items:center;gap:11px;margin:16px 0 8px;padding:13px 15px;border-radius:18px;
     background:color-mix(in srgb,var(--ntc) 9%,#fff);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ntc) 24%,transparent);}
   .evt-ic{width:40px;height:40px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
@@ -247,7 +247,7 @@
         <div class="content">
           <div class="hd">
             <h1>Notifications</h1>
-            <p>How one reminder reaches a parent — the same event across every surface.</p>
+            <p>How one reminder reaches a parent - the same event across every surface.</p>
           </div>
 
           <!-- 1 · INBOX -->
@@ -455,7 +455,7 @@
               </div>
             </div>
             <button class="replay" onclick="playDlg('dlgFb')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v4h4"/></svg> Replay</button>
-            <div class="sec-s" style="margin:8px 2px 0;font-size:11.5px;line-height:1.5">Tap the stars — <b>3★ or more</b> invites an App Store rating, <b>under 3★</b> opens a private feedback note.</div>
+            <div class="sec-s" style="margin:8px 2px 0;font-size:11.5px;line-height:1.5">Tap the stars - <b>3★ or more</b> invites an App Store rating, <b>under 3★</b> opens a private feedback note.</div>
           </div>
 
           <!-- 9 · CLOUD BACKUP PERMISSION (first memory) -->
@@ -467,10 +467,10 @@
               <div class="dlgwrap" id="dlgBackup"><div class="dlg" id="backupCard"></div></div>
             </div>
             <button class="replay" onclick="playBackup()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4M3 4v4h4"/></svg> Replay</button>
-            <div class="sec-s" style="margin:8px 2px 0;font-size:11.5px;line-height:1.5">Shown the first time a parent adds a memory — back up to <b>Google Drive</b> or <b>iCloud</b>, or keep it on device if they decline.</div>
+            <div class="sec-s" style="margin:8px 2px 0;font-size:11.5px;line-height:1.5">Shown the first time a parent adds a memory - back up to <b>Google Drive</b> or <b>iCloud</b>, or keep it on device if they decline.</div>
           </div>
 
-          <div class="foot-note">One reminder reaches a parent across every surface — and whenever something feels off, they can tell us in a tap.</div>
+          <div class="foot-note">One reminder reaches a parent across every surface - and whenever something feels off, they can tell us in a tap.</div>
         </div>
       </div>
     </div>
@@ -494,7 +494,7 @@
   function popbAct(btn, type){
     var p=document.getElementById('popb'); if(!p) return;
     var title=p.querySelector('.popb-title'), body=p.querySelector('.popb-body'), acts=p.querySelector('.popb-acts');
-    if(type==='fed'){ title.textContent='Logged ✓'; body.textContent='Nice — Mark’s afternoon meal is marked as fed.'; }
+    if(type==='fed'){ title.textContent='Logged ✓'; body.textContent='Nice - Mark’s afternoon meal is marked as fed.'; }
     else { title.textContent='Snoozed'; body.textContent='We’ll remind you again in 15 minutes.'; }
     if(acts) acts.style.display='none';
     setTimeout(function(){ p.classList.remove('in'); }, 1200);
@@ -510,13 +510,13 @@
   function fbSend(){
     var s=document.getElementById('fbsheet'); if(!s) return;
     var card=document.getElementById('fbCard');
-    if(card) card.innerHTML='<div class="dlg-t">Thanks for your feedback 💜</div><div class="dlg-b">We read every note — thank you for helping us make CuCu better.</div>';
+    if(card) card.innerHTML='<div class="dlg-t">Thanks for your feedback 💜</div><div class="dlg-b">We read every note - thank you for helping us make CuCu better.</div>';
     setTimeout(function(){ s.classList.remove('in'); }, 1500);
   }
   // ---- modal dialogs ----
   function playDlg(id){ var w=document.getElementById(id); if(!w) return; if(id==='dlgFb') dlgFbRender('rate'); w.classList.remove('in'); void w.offsetWidth; setTimeout(function(){ w.classList.add('in'); }, 60); }
   function dlgClose(id){ var w=document.getElementById(id); if(w) w.classList.remove('in'); }
-  function dlgUpdNow(id){ var w=document.getElementById(id); if(!w) return; var c=w.querySelector('.dlg'); if(c) c.innerHTML='<div class="dlg-t">Updating… ⬇️</div><div class="dlg-b">Hang tight — CuCu is getting the latest version.</div>'; setTimeout(function(){ dlgClose(id); }, 1400); }
+  function dlgUpdNow(id){ var w=document.getElementById(id); if(!w) return; var c=w.querySelector('.dlg'); if(c) c.innerHTML='<div class="dlg-t">Updating… ⬇️</div><div class="dlg-b">Hang tight - CuCu is getting the latest version.</div>'; setTimeout(function(){ dlgClose(id); }, 1400); }
 
   // ---- feedback rating flow ----
   var DLG_RATING=0;
@@ -528,7 +528,7 @@
     var card=document.getElementById('dlgFbCard'); if(!card) return;
     if(state==='rate'){ DLG_RATING=0;
       card.innerHTML='<div class="dlg-t">Hey there, do you like our app?</div>'+
-        '<div class="dlg-b">We’d love to hear your thoughts — tap a star to rate your experience so far.</div>'+
+        '<div class="dlg-b">We’d love to hear your thoughts - tap a star to rate your experience so far.</div>'+
         '<div class="dlg-stars" id="dlgStars">'+starsHtml(0)+'</div>'+
         '<div class="dlg-acts"><button class="dlg-btn" onclick="dlgClose(\'dlgFb\')">Later</button><button class="dlg-btn primary" onclick="dlgFbSubmit()">Submit</button></div>';
     } else if(state==='rateus'){
@@ -547,7 +547,7 @@
       card.innerHTML='<div class="dlg-t">Thanks for your feedback 💜</div><div class="dlg-b">We really appreciate you helping us make CuCu better.</div>';
       setTimeout(function(){ dlgClose('dlgFb'); }, 1600);
     } else if(state==='thanksno'){
-      card.innerHTML='<div class="dlg-t">No problem 💜</div><div class="dlg-b">Thanks for the love — maybe another time!</div>';
+      card.innerHTML='<div class="dlg-t">No problem 💜</div><div class="dlg-b">Thanks for the love - maybe another time!</div>';
       setTimeout(function(){ dlgClose('dlgFb'); }, 1400);
     }
   }
@@ -569,7 +569,7 @@
           '<button class="bk-opt" onclick="bkChoose(\'gdrive\')"><span class="bk-logo">'+BK_GDRIVE+'</span><span class="bk-tx"><span class="bk-n">Google Drive</span><span class="bk-ss">Back up to your Google account</span></span><span class="bk-go">'+BK_CHEV+'</span></button>'+
           '<button class="bk-opt" onclick="bkChoose(\'icloud\')"><span class="bk-logo">'+BK_ICLOUD+'</span><span class="bk-tx"><span class="bk-n">iCloud</span><span class="bk-ss">Back up to your Apple iCloud</span></span><span class="bk-go">'+BK_CHEV+'</span></button>'+
         '</div>'+
-        '<button class="bk-skip" onclick="bkChoose(\'device\')">Not now — save on this device</button>'+
+        '<button class="bk-skip" onclick="bkChoose(\'device\')">Not now - save on this device</button>'+
         '<div class="bk-note">'+BK_LOCK+'<span>Your memories stay private. Change this anytime in Settings.</span></div>';
     } else {
       var msg=state==='gdrive'?'Backed up to Google Drive ✓':state==='icloud'?'Backed up to iCloud ✓':'Saved on this device ✓';

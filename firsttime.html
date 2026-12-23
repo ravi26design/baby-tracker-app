@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Baby Tracker — First Time</title>
+<title>Baby Tracker - First Time</title>
 <style>
   :root{--ink:#3a332e;--muted:#8b8296;--card-bg:#faf9fe;--card:#fff;--lav:#9b8bc4;--lav2:#8574b5;
     --radius-lg:24px;--radius-md:20px;--shadow-soft:0 10px 24px -14px rgba(90,60,120,.4);
     --shadow-card:0 18px 40px -22px rgba(120,80,95,.35);--ring:inset 0 0 0 1px rgba(139,116,181,.08);--orange-3:#d98a3d;}
   *{box-sizing:border-box;margin:0;padding:0;}
-  /* flat design — no drop shadows anywhere */
+  /* flat design - no drop shadows anywhere */
   *,*::before,*::after{box-shadow:none!important;}
   html,body{height:100%;}
   body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -249,7 +249,7 @@
   .am-opt .ao-ic{width:42px;height:42px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:21px;background:color-mix(in srgb,var(--ac,#9b8bc4) 14%,#fff);}
   .am-opt .ao-t{font-size:14px;font-weight:800;}
   .am-opt .ao-d{font-size:11.5px;color:var(--muted);font-weight:500;margin-top:2px;}
-  /* add menu — match main flow */
+  /* add menu - match main flow */
   .as-title{font-size:12px;font-weight:800;color:#9a8fb3;text-transform:uppercase;letter-spacing:.5px;text-align:center;padding:2px 0 14px;}
   .as-opt{display:flex;align-items:center;gap:14px;width:100%;border:none;background:#faf8fc;border-radius:20px;padding:15px;margin-bottom:12px;cursor:pointer;font-family:inherit;text-align:left;box-shadow:inset 0 0 0 1px rgba(0,0,0,.045);transition:transform .12s;}
   .as-opt:last-child{margin-bottom:0;}
@@ -742,7 +742,7 @@
   .al-htitle span{display:block;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:1px;}
   .al-body{flex:1;overflow-y:auto;padding:4px 16px 24px;}
   .al-body::-webkit-scrollbar{display:none;}
-  /* milestone starter strip — mirrors home-flow .ms-strip/.ms-card */
+  /* milestone starter strip - mirrors home-flow .ms-strip/.ms-card */
   .al-strip{display:flex;gap:12px;overflow-x:auto;margin:14px -16px 2px;padding:2px 16px 6px;}
   .al-strip::-webkit-scrollbar{display:none;}
   .al-ms{flex:0 0 112px;background:#fff;border-radius:20px;padding:15px 12px;border:1px solid rgba(0,0,0,.05);cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;transition:transform .12s;}
@@ -755,7 +755,7 @@
   .al-ms.ms-nav .al-ms-ic svg{width:24px;height:24px;}
   .al-ms.ms-nav .al-ms-add{color:#8574b5;}
   .al-ms-add svg{width:12px;height:12px;}
-  /* add custom memory button — mirrors home-flow .add-mem-btn */
+  /* add custom memory button - mirrors home-flow .add-mem-btn */
   .al-addmem{width:100%;display:flex;align-items:center;justify-content:center;gap:9px;border:none;cursor:pointer;font-family:inherit;margin:16px 0 4px;background:linear-gradient(155deg,#b0a2d8,#9b8bc4);color:#fff;font-size:14.5px;font-weight:800;padding:15px;border-radius:20px;transition:transform .12s;}
   .al-addmem:active{transform:scale(.99);}
   .al-addmem svg{width:19px;height:19px;}
@@ -772,7 +772,7 @@
   .al-enode svg{width:17px;height:17px;}
   .al-eitem .mem-card{flex:1;min-width:0;margin-left:13px;}
   .al-eitem .mem-img{aspect-ratio:1/1;height:auto;}
-  /* year group row (collapsible) — mirrors home-flow .tgroup-label */
+  /* year group row (collapsible) - mirrors home-flow .tgroup-label */
   .al-yr{display:flex;align-items:center;gap:12px;margin:14px 0;padding:11px 13px;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;background:#fff;border-radius:18px;border:1px solid rgba(139,116,181,.10);transition:transform .12s;}
   .al-yr:active{transform:scale(.99);}
   .al-yr.collapsed{border-color:rgba(139,116,181,.18);}
@@ -1081,7 +1081,7 @@
           <div class="page" id="pg-checklist">
             <div class="ck-head"><div class="pg-h1">Checklist</div><div class="ck-actions"><button class="ck-abtn travel" onclick="toast('Open Travel')" aria-label="Travel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 4.8c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></button><button class="ck-abtn wish" onclick="toast('Wishlist')" aria-label="Wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.3 4.6 13a4.6 4.6 0 0 1 6.5-6.5l.9.9.9-.9A4.6 4.6 0 0 1 19.4 13z"/></svg></button></div></div>
             <div class="ck-intro" style="margin-top:16px">
-              <div class="cki-tx"><div class="ci-t">Mark's checklist is ready</div><div class="ci-d">Tick items off as you go — nothing done yet.</div></div>
+              <div class="cki-tx"><div class="ci-t">Mark's checklist is ready</div><div class="ci-d">Tick items off as you go - nothing done yet.</div></div>
               <img class="cki-illo" src="checklist-hero.webp" alt="">
             </div>
             <div class="hub-cat" style="--hcc:#ef9a4e" onclick="toast('Open Baby Essentials')"><span class="hc-icwrap"><svg class="hc-ring" viewBox="0 0 48 48"><circle class="hc-ring-tr" cx="24" cy="24" r="22"/></svg><span class="hc-ic">🍼</span></span><div class="hc-t"><div class="hc-n">Baby Essentials</div><div class="hc-d">Daily must-haves for baby</div></div><span class="hc-chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></span></div>
@@ -1292,7 +1292,7 @@
               <span class="cb-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
             </button>
           </div>
-          <button type="button" class="cb-skip" onclick="cbChoose('device')">Not now — save on this device</button>
+          <button type="button" class="cb-skip" onclick="cbChoose('device')">Not now - save on this device</button>
           <div class="cb-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Your memories stay private. You can change this anytime in Settings.</span></div>
         </div>
       </div>
@@ -1449,7 +1449,7 @@
         <div class="pf-sheet">
           <div class="grabber-x"><span></span></div>
           <div class="ss-head"><button class="ss-back" onclick="document.getElementById('ftHelp').classList.remove('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Help &amp; Support</div></div>
-          <div class="help-intro">We’re here to help — reach out any time and we’ll get back to you quickly.</div>
+          <div class="help-intro">We’re here to help - reach out any time and we’ll get back to you quickly.</div>
           <div class="help-actions">
             <button class="help-act" onclick="toast('A specialist will chat with you shortly 💬')"><span class="ha-ic" style="background:color-mix(in srgb,#7a5fd0 14%,#fff);color:#7a5fd0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></span><span class="ha-t">Chat with us</span><span class="ha-s">Instant reply</span></button>
             <button class="help-act" onclick="toast('Opening your email app ✉️')"><span class="ha-ic" style="background:color-mix(in srgb,#5a9fc4 15%,#fff);color:#5a9fc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span><span class="ha-t">Email support</span><span class="ha-s">Within 24h</span></button>
@@ -1493,7 +1493,7 @@
             <div class="doc-h">1. Using the app</div>
             <p>CuCu Parent helps you record milestones, memories, feeding, sleep and other moments of your child’s early years. You’re responsible for the accuracy of the information you add and for keeping your login details safe.</p>
             <div class="doc-h">2. Your content</div>
-            <p>Photos, notes and milestones you add stay yours. We only use them to provide the features you see in the app — showing your memories, tracking progress and giving you helpful suggestions. We never sell your content.</p>
+            <p>Photos, notes and milestones you add stay yours. We only use them to provide the features you see in the app - showing your memories, tracking progress and giving you helpful suggestions. We never sell your content.</p>
             <div class="doc-h">3. Guidance, not medical advice</div>
             <p>Milestone ranges and tips are for general guidance only and are not a substitute for professional medical advice. Always speak to your paediatrician about any concerns regarding your child’s health or development.</p>
             <div class="doc-h">4. Account &amp; cancellation</div>
@@ -1516,7 +1516,7 @@
             <div class="doc-h">What we collect</div>
             <p>Your account details (name, email), your children’s profiles (name, date of birth), and the memories, milestones and activities you choose to add.</p>
             <div class="doc-h">Why we collect it</div>
-            <p>To run the features you use — saving memories, tracking milestones, personalising tips and keeping your data in sync across your devices.</p>
+            <p>To run the features you use - saving memories, tracking milestones, personalising tips and keeping your data in sync across your devices.</p>
             <div class="doc-h">How it’s protected</div>
             <p>Your data is encrypted in transit and at rest. Only you can see your children’s profiles and memories unless you choose to share them.</p>
             <div class="doc-h">Your choices</div>
@@ -1731,14 +1731,14 @@
     'https://images.pexels.com/photos/20509003/pexels-photo-20509003.jpeg?auto=compress&cs=tinysrgb&w=640&h=520&fit=crop'
   ];
   /* each item mirrors a home-flow memory card: emoji node, author (avatar+bg), time, photo, likes, comments, title */
-  /* each item: age · date · title · subtitle · photo — clean timeline (home + first-time share this shape) */
+  /* each item: age · date · title · subtitle · photo - clean timeline (home + first-time share this shape) */
   var FT_ALL_MEM=[
     {yr:'First Year', open:true, items:[
       {age:'Birth',    date:'Jul 15, 2025', t:'Welcome, Mark! 🎉',   sub:'3.4 kg · 50 cm',               img:0},
       {age:'2 months', date:'Sep 18, 2025', t:'First social smile 😊', sub:'Smiled at Mama for the first time', img:1},
       {age:'4 months', date:'Nov 20, 2025', t:'Found my hands 🖐️',   sub:'Grabbing everything in reach', img:2},
       {age:'6 months', date:'Jan 15, 2026', t:'First taste of food 🥣', sub:'Yogurt on the nose & everywhere', img:3},
-      {age:'9 months', date:'Apr 12, 2026', t:'Started crawling 🤸',  sub:'On the move — no stopping now', img:5}
+      {age:'9 months', date:'Apr 12, 2026', t:'Started crawling 🤸',  sub:'On the move - no stopping now', img:5}
     ]},
     {yr:'Second Year', open:false, items:[
       {age:'12 months', date:'Jul 15, 2026', t:'First birthday 🎂', sub:'One whole year of you',  img:0},
@@ -1762,7 +1762,7 @@
   var CHEV_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>';
   var CAL_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="16" rx="3"/><path d="M3.5 9h17M8 3v3M16 3v3"/></svg>';
   var YR_CLASS=['g-today','g-week','g-earlier'];
-  /* empty-state "firsts to capture" — no memory uploaded yet */
+  /* empty-state "firsts to capture" - no memory uploaded yet */
   var BOWL_IC='<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5h16c-.3 4.4-3.7 7.8-8 7.8s-7.7-3.4-8-7.8z" fill="#f0a24a" stroke="#273244" stroke-width="2"/><ellipse cx="12" cy="11.5" rx="8" ry="1.7" fill="#f8c98c" stroke="#273244" stroke-width="2"/><path d="M16.3 4.4c-1.2.8-1.2 2 0 2.8s1.2 2 0 2.8" stroke="#273244" stroke-width="1.8" fill="none"/></svg>';
   var DROP_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c3 3.6 5.5 6.6 5.5 9.6a5.5 5.5 0 0 1-11 0c0-3 2.5-6 5.5-9.6z"/></svg>';
   var PENCIL_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
@@ -1890,7 +1890,7 @@
       illo:HD_SHADOW+'<rect x="40" y="30" width="72" height="84" rx="13" fill="#eaf6f0" stroke="#3b3550" stroke-width="2.6"/><rect x="61" y="23" width="30" height="13" rx="4.5" fill="#fff" stroke="#3b3550" stroke-width="2.4"/><path d="M54 56h44M54 70h44M54 84h28" stroke="#39a876" stroke-width="3.2" stroke-linecap="round" opacity=".55"/>'+HD_SPARK+hdBadge('#39a876')},
     visits:{c:'#7a5fd0',title:'Doctor Visits',sub:'Appointments & checkups',et:'No visits logged yet',ed:'Save appointments and checkup notes so you never lose an important detail.',cta:'Add visit',
       illo:HD_SHADOW+'<path d="M58 50v-6a7 7 0 0 1 7-7h16a7 7 0 0 1 7 7v6" fill="none" stroke="#3b3550" stroke-width="2.6"/><rect x="34" y="50" width="78" height="62" rx="13" fill="#efeafe" stroke="#3b3550" stroke-width="2.6"/><path d="M73 66v30M58 81h30" stroke="#7a5fd0" stroke-width="4.4" stroke-linecap="round"/>'+HD_SPARK+hdBadge('#7a5fd0')},
-    docs:{c:'#e0638f',title:'Documents',sub:'Reports & prescriptions',et:'No documents yet',ed:'Keep reports, prescriptions and records safely together — ready whenever you need them.',cta:'Add document',
+    docs:{c:'#e0638f',title:'Documents',sub:'Reports & prescriptions',et:'No documents yet',ed:'Keep reports, prescriptions and records safely together - ready whenever you need them.',cta:'Add document',
       illo:HD_SHADOW+'<path d="M46 26h38l22 22v58a7 7 0 0 1-7 7H46a7 7 0 0 1-7-7V33a7 7 0 0 1 7-7z" fill="#fbeafb" stroke="#3b3550" stroke-width="2.6"/><path d="M84 26v22h22" fill="none" stroke="#3b3550" stroke-width="2.6" stroke-linejoin="round"/><path d="M53 66h40M53 80h40M53 94h26" stroke="#b05fd6" stroke-width="3.2" stroke-linecap="round" opacity=".5"/>'+HD_SPARK+hdBadge('#b05fd6')},
     vac:{c:'#e0955a',title:'Vaccinations',sub:'Schedule & records',et:'No vaccinations recorded',ed:'Track Mark’s vaccination schedule and keep a record of every dose.',cta:'Add record',
       illo:HD_SHADOW+'<path d="M74 28l34 12v22c0 23-17 35-34 42-17-7-34-19-34-42V40z" fill="#e4f5ef" stroke="#3b3550" stroke-width="2.6" stroke-linejoin="round"/><path d="M60 72l10 10 20-23" fill="none" stroke="#2fa987" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>'+HD_SPARK+hdBadge('#2fa987')}
@@ -1914,9 +1914,9 @@
   /* dummy data shown in the first-time flow (each row: t=title, s=subtitle, r=right/date) */
   HD_DATA.notes.unit='notes'; HD_DATA.notes.lastLbl='Last updated 2h ago';
   HD_DATA.notes.items=[
-    {tag:'Symptom',summary:'Slight fever — 37.8°C',date:'2h ago'},
+    {tag:'Symptom',summary:'Slight fever - 37.8°C',date:'2h ago'},
     {tag:'Feed',summary:'Breastfed 20 min, both sides',date:'5h ago'},
-    {tag:'Sleep',summary:'Afternoon nap — 1h 45m',date:'Yesterday'},
+    {tag:'Sleep',summary:'Afternoon nap - 1h 45m',date:'Yesterday'},
     {tag:'Observation',summary:'First proper smile 🥰',date:'Yesterday'},
     {tag:'Measurement',summary:'Weight 4.2 kg · Height 54 cm',date:'2 days ago'},
     {tag:'Reaction',summary:'Mild rash after new lotion',date:'3 days ago'}
@@ -1940,9 +1940,9 @@
   HD_DATA.vac.unit='vaccines'; HD_DATA.vac.lastLbl='3 of 4 given';
   HD_DATA.vac.items=[
     {t:'BCG', s:'Given', r:'At birth', c:'#2fa987'},
-    {t:'Hepatitis B — Dose 1', s:'Given', r:'At birth', c:'#2fa987'},
-    {t:'OPV — 0', s:'Given', r:'At birth', c:'#2fa987'},
-    {t:'DTwP — Dose 1', s:'Due soon', r:'In 2 weeks', c:'#e0955a'}
+    {t:'Hepatitis B - Dose 1', s:'Given', r:'At birth', c:'#2fa987'},
+    {t:'OPV - 0', s:'Given', r:'At birth', c:'#2fa987'},
+    {t:'DTwP - Dose 1', s:'Due soon', r:'In 2 weeks', c:'#e0955a'}
   ].map(function(v){ return {t:v.t, s:v.s, r:v.r, c:v.c, ic:HD_IC.syr}; });
 
   function hdRow(it){
@@ -2125,10 +2125,10 @@
     return {c:'#6aa6e0', svg:mealBowl('#b7d6f2','#eef6ff','#5a96d4')};
   }
   var MARK_MEALS=[
-    {m:'Morning milk', f:'Breast / formula', e:'🍼', about:'A full milk feed to gently start the day — still the main source of nutrition.'},
-    {m:'Breakfast', f:'Oatmeal & mashed banana', e:'🥣', about:'Smooth oats mixed with mashed banana — gentle on the tummy and rich in iron.'},
+    {m:'Morning milk', f:'Breast / formula', e:'🍼', about:'A full milk feed to gently start the day - still the main source of nutrition.'},
+    {m:'Breakfast', f:'Oatmeal & mashed banana', e:'🥣', about:'Smooth oats mixed with mashed banana - gentle on the tummy and rich in iron.'},
     {m:'Lunch', f:'Carrot & sweet-potato purée', e:'🥕', about:'A naturally sweet veggie purée packed with beta-carotene for healthy eyes and skin.'},
-    {m:'Snack', f:'Apple purée', e:'🍎', about:'Lightly stewed apple, cooled and blended silky smooth — an easy first fruit.'},
+    {m:'Snack', f:'Apple purée', e:'🍎', about:'Lightly stewed apple, cooled and blended silky smooth - an easy first fruit.'},
     {m:'Dinner', f:'Rice cereal & soft peas', e:'🍚', about:'Iron-fortified rice cereal with mashed soft peas for a filling, gentle evening meal.'}
   ];
   (function renderMeals(){
