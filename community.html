@@ -1381,8 +1381,8 @@
         <div class="pg-panel">
           <div class="pg-grab"><span></span></div>
           <div class="pg-crown">👑</div>
-          <div class="pg-title">Posting is a Premium feature</div>
-          <div class="pg-sub">Switch on CuCu Premium to share posts with the community and unlock everything.</div>
+          <div class="pg-title">You've used your free post</div>
+          <div class="pg-sub">Switch on CuCu Premium to keep sharing posts with the community and unlock everything.</div>
           <button class="pg-cta" onclick="goPremium()">Unlock Premium</button>
           <button class="pg-later" onclick="closePremGate()">Not now</button>
         </div>
@@ -2190,11 +2190,11 @@
       nextCrop();
     }
     function removePostPhoto(i){ POST_PHOTOS.splice(i,1); POST_PHOTO_AR.splice(i,1); renderPostPhotos(); }
-    var isPremium=false;
+    var isPremium=false, FEEDS_FREE=1, FEEDS_POSTED=0;
     function openPremGate(){ document.getElementById('premGate').classList.add('open'); }
     function closePremGate(){ document.getElementById('premGate').classList.remove('open'); }
     function goPremium(){ location.href='payment.html'; }
-    function openPost(){ if(!isPremium){ openPremGate(); return; } POST_CAT=null; POST_PHOTOS=[]; POST_PHOTO_AR=[]; renderPostPhotos(); document.querySelectorAll('.ps-chip').forEach(function(x){x.classList.remove('sel');}); document.getElementById("postSheet").classList.add("open"); }
+    function openPost(){ if(!isPremium && FEEDS_POSTED>=FEEDS_FREE){ openPremGate(); return; } POST_CAT=null; POST_PHOTOS=[]; POST_PHOTO_AR=[]; renderPostPhotos(); document.querySelectorAll('.ps-chip').forEach(function(x){x.classList.remove('sel');}); document.getElementById("postSheet").classList.add("open"); }
     function closePost(){ document.getElementById("postSheet").classList.remove("open"); }
     function submitPost(){
       var t=(document.getElementById("postText").value||"").trim(); if(!t){ closePost(); return; }
@@ -2204,6 +2204,7 @@
       div.querySelector(".fd-text").textContent=t;
       comp.insertAdjacentElement("afterend", div);
       document.getElementById("postText").value="";
+      FEEDS_POSTED++;
       closePost(); setTimeout(function(){ div.scrollIntoView({behavior:"smooth",block:"center"}); },120);
     }
 
