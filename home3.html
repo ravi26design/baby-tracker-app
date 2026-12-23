@@ -4525,7 +4525,7 @@
           var col=v.done?'#36a578':cat.c;
           var ageShort=(v.age||'').replace(/\s*months?/i,' mo').replace(/\s*years?/i,' yr');
           html+='<div class="hm-vtl-item'+(v.done?' done':'')+'" style="--lc:'+col+'">'+
-            '<div class="hm-vtl-age">'+(v.done?'':ageShort)+'</div>'+
+            '<div class="hm-vtl-age">'+ageShort+'</div>'+
             '<div class="hm-vtl-rail">'+
               '<button class="hm-vchk'+(v.done?' done':'')+'" onclick="hmVaxToggle('+i+')">'+(v.done?VX_CHK:'')+'</button>'+
             '</div>'+
