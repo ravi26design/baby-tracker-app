@@ -840,6 +840,14 @@
   .pn-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 16px 20px;}
   .dt-row{display:flex;align-items:center;gap:13px;margin:2px 20px 8px;padding:13px 15px;background:var(--card-bg);border-radius:17px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(139,116,181,.1);transition:transform .12s;}
   .dt-row:active{transform:scale(.99);}
+  /* group preview (before joining): hide member-only controls, show a Join CTA */
+  .dt-joinbar{display:none;}
+  #details.preview .pn-leave{display:none;}
+  #details.preview .dt-row{display:none;}
+  #details.preview .pn-body{padding-bottom:98px;}
+  #details.preview .dt-joinbar{display:block;position:absolute;left:0;right:0;bottom:0;z-index:4;padding:14px 20px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(246,243,250,0),#f6f3fa 36%);}
+  #details.preview .dt-joinbtn{width:100%;border:none;cursor:pointer;font-family:inherit;background:linear-gradient(155deg,#b0a2d8,#9b8bc4);color:#fff;font-size:16px;font-weight:800;padding:16px;border-radius:18px;box-shadow:0 14px 26px -10px rgba(140,116,181,.7);transition:transform .12s;}
+  #details.preview .dt-joinbtn:active{transform:scale(.99);}
   .dt-row .dtr-ic{width:38px;height:38px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(150deg,#fdeecb,#f8dd9c);}
   .dt-row .dtr-ic svg{width:19px;height:19px;fill:#e0a52b;}
   .dt-row .dtr-info{flex:1;min-width:0;}
@@ -1223,20 +1231,20 @@
           </div>
           <div class="c-section">Discover Groups</div>
           
-          <div class="grp dsc">
+          <div class="grp dsc" onclick="openGroupPreview('g3')">
             <span class="grp-av" style="--grpc:#ef9a4e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5V3.6a1 1 0 0 1 2 0V5"/><rect x="7.3" y="5" width="9.4" height="3" rx="1.4" fill="currentColor" fill-opacity=".2"/><path d="M8.2 8h7.6v10a3 3 0 0 1-3 3h-1.6a3 3 0 0 1-3-3z" fill="currentColor" fill-opacity=".2"/><path d="M8.5 12h7M8.5 15.2h7"/></svg></span>
             <div class="grp-main"><div class="grp-top"><span class="grp-name">Feeding & Nutrition</span></div><div class="grp-msg">2.1k members · 120 online</div></div>
-            <button class="join-btn" onclick="joinGroup(this)">Join</button>
+            <button class="join-btn" onclick="event.stopPropagation();joinGroup(this)">Join</button>
           </div>
-          <div class="grp dsc">
+          <div class="grp dsc" onclick="openGroupPreview('g4')">
             <span class="grp-av" style="--grpc:#45b487"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4.5h11.2a.6.6 0 0 1 .5.9l-1.4 2.6a.6.6 0 0 0 0 .6l1.4 2.6a.6.6 0 0 1-.5.9H6" fill="currentColor" fill-opacity=".2"/></svg></span>
             <div class="grp-main"><div class="grp-top"><span class="grp-name">Milestones 0–1yr</span></div><div class="grp-msg">640 members · 33 online</div></div>
-            <button class="join-btn" onclick="joinGroup(this)">Join</button>
+            <button class="join-btn" onclick="event.stopPropagation();joinGroup(this)">Join</button>
           </div>
-          <div class="grp dsc">
+          <div class="grp dsc" onclick="openGroupPreview('g5')">
             <span class="grp-av" style="--grpc:#e07a9e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.8" cy="7.6" r="2.6" fill="currentColor" fill-opacity=".2"/><circle cx="17.2" cy="7.6" r="2.6" fill="currentColor" fill-opacity=".2"/><circle cx="12" cy="14" r="6" fill="currentColor" fill-opacity=".2"/><path d="M10 13.5h.01M14 13.5h.01"/><path d="M10.5 16.3a2 2 0 0 0 3 0"/></svg></span>
             <div class="grp-main"><div class="grp-top"><span class="grp-name">Toddler Play</span></div><div class="grp-msg">1.5k members · 76 online</div></div>
-            <button class="join-btn" onclick="joinGroup(this)">Join</button>
+            <button class="join-btn" onclick="event.stopPropagation();joinGroup(this)">Join</button>
           </div>
           </div>
           <div id="tabFeeds" style="display:none">
@@ -1633,6 +1641,7 @@
           <div id="memMore"></div>
           <div style="height:26px"></div>
         </div>
+        <div class="dt-joinbar" id="dtJoinBar"><button class="dt-joinbtn" onclick="joinFromPreview()">Join Group</button></div>
       </div>
 
       <!-- starred messages panel -->
@@ -2669,7 +2678,27 @@
       foot.insertAdjacentHTML('beforeend', tk);
     }
 
+    function openGroupPreview(gid){
+      if(!GROUPS[gid]){
+        var D={
+          g3:{name:'Feeding & Nutrition',emoji:'🍼',bg:'linear-gradient(150deg,#fbe4cf,#f3cfa3)',online:120,members:'2.1k',desc:'Breast, bottle and weaning - share what works and ask the questions on your mind.'},
+          g4:{name:'Milestones 0–1yr',emoji:'🎉',bg:'linear-gradient(150deg,#d7f0e2,#b7e0c8)',online:33,members:'640',desc:'Celebrate every first - rolls, giggles, first foods and those big baby wins.'},
+          g5:{name:'Toddler Play',emoji:'🧸',bg:'linear-gradient(150deg,#ffd9e2,#f3b6c8)',online:76,members:'1.5k',desc:'Play ideas, activities and toddler chaos. Swap tips with other parents.'}
+        };
+        if(D[gid]) GROUPS[gid]=D[gid];
+      }
+      curGid=gid; openDetails();
+      document.getElementById('details').classList.add('preview');
+    }
+    function joinFromPreview(){
+      var gid=curGid, g=GROUPS[gid];
+      document.getElementById('details').classList.remove('preview');
+      if(!MSGS[gid]) MSGS[gid]=[[0,'Welcome to '+g.name+'! 👋 Say hello and ask away.','','09:00']];
+      closePanel('details');
+      openGroup(gid);
+    }
     function openDetails(){
+      document.getElementById('details').classList.remove('preview');
       var g=GROUPS[curGid];
       document.getElementById('dtAv').textContent=g.emoji; document.getElementById('dtAv').style.background=g.bg;
       document.getElementById('dtName').textContent=g.name;
