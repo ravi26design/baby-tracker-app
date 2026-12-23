@@ -26,7 +26,20 @@
   .scroll{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;}
   .scroll::-webkit-scrollbar{display:none;}
 
-  .statusbar{position:relative;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-weight:700;color:var(--ink);z-index:6;flex-shrink:0;}
+  .statusbar{position:relative;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 30px;font-weight:700;color:#fff;z-index:6;flex-shrink:0;}
+
+  /* ===== paywall presented as a bottom sheet ===== */
+  .pay-backdrop{position:absolute;inset:0;background:rgba(35,22,12,.44);z-index:1;opacity:0;animation:payFade .4s ease forwards;}
+  .pay-sheet{position:absolute;left:0;right:0;bottom:0;height:92%;background:var(--card-bg);
+    border-radius:30px 30px 46px 46px;overflow:hidden;z-index:2;
+    transform:translateY(100%);animation:paySheetUp .5s cubic-bezier(.32,.72,0,1) .05s both;}
+  .grabber{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:42px;height:5px;border-radius:3px;background:#e2dbe9;z-index:7;}
+  @keyframes payFade{to{opacity:1;}}
+  @keyframes paySheetUp{to{transform:translateY(0);}}
+  @media (prefers-reduced-motion:reduce){
+    .pay-backdrop{opacity:1;animation:none;}
+    .pay-sheet{transform:none;animation:none;}
+  }
   .statusbar .time{font-size:16px;letter-spacing:.3px;}
   .notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:126px;height:34px;background:#000;border-radius:20px;}
   .status-icons{display:flex;align-items:center;gap:7px;}
@@ -39,7 +52,7 @@
   .tb-sp{width:40px;height:40px;}
 
   /* step wrapper */
-  .step{display:none;position:absolute;top:52px;left:0;right:0;bottom:0;}
+  .step{display:none;position:absolute;top:20px;left:0;right:0;bottom:0;}
   .step.on{display:flex;flex-direction:column;}
   .step-scroll{flex:1;overflow-y:auto;overflow-x:hidden;}
   .step-scroll::-webkit-scrollbar{display:none;}
@@ -196,10 +209,14 @@
   <div class="phone">
     <div class="screen">
       <div class="statusbar"><span class="time">9:41</span><div class="notch"></div><div class="status-icons">
-        <svg width="18" height="12" viewBox="0 0 18 12" fill="#3a332e"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-        <svg width="17" height="12" viewBox="0 0 17 12" fill="#3a332e"><path d="M8.5 2C5.4 2 2.6 3.2.5 5.2l1.6 1.6C3.8 5.1 6 4.2 8.5 4.2s4.7.9 6.4 2.6l1.6-1.6C14.4 3.2 11.6 2 8.5 2Zm0 4.2c-1.7 0-3.2.7-4.4 1.8l1.7 1.7c.7-.7 1.7-1.1 2.7-1.1s2 .4 2.7 1.1l1.7-1.7C11.7 6.9 10.2 6.2 8.5 6.2Zm0 4c-.6 0-1.2.3-1.6.7l1.6 1.6 1.6-1.6c-.4-.4-1-.7-1.6-.7Z"/></svg>
-        <svg width="26" height="13" viewBox="0 0 26 13"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" fill="none" stroke="#3a332e" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2.2" fill="#3a332e"/><rect x="23.5" y="4" width="2" height="5" rx="1" fill="#3a332e" fill-opacity=".4"/></svg>
+        <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M8.5 2C5.4 2 2.6 3.2.5 5.2l1.6 1.6C3.8 5.1 6 4.2 8.5 4.2s4.7.9 6.4 2.6l1.6-1.6C14.4 3.2 11.6 2 8.5 2Zm0 4.2c-1.7 0-3.2.7-4.4 1.8l1.7 1.7c.7-.7 1.7-1.1 2.7-1.1s2 .4 2.7 1.1l1.7-1.7C11.7 6.9 10.2 6.2 8.5 6.2Zm0 4c-.6 0-1.2.3-1.6.7l1.6 1.6 1.6-1.6c-.4-.4-1-.7-1.6-.7Z"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13"><rect x="0.5" y="0.5" width="22" height="12" rx="3.5" fill="none" stroke="#fff" stroke-opacity=".4"/><rect x="2" y="2" width="18" height="9" rx="2.2" fill="#fff"/><rect x="23.5" y="4" width="2" height="5" rx="1" fill="#fff" fill-opacity=".4"/></svg>
       </div></div>
+
+      <div class="pay-backdrop"></div>
+      <div class="pay-sheet">
+      <div class="grabber"></div>
 
       <!-- ===== Step 1: Plans ===== -->
       <div class="step on" id="step1">
@@ -340,6 +357,8 @@
           <button class="cta" onclick="location.href='home3.html'">Start exploring</button>
         </div>
       </div>
+
+      </div><!-- /pay-sheet -->
 
       <div class="toast" id="toast"></div>
     </div>
