@@ -71,11 +71,34 @@
   .rv-note .nk{width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,#17935c 13%,#fff);display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
   .rv-note svg{width:15px;height:15px;flex:0 0 auto;color:#17935c;}
 
+  /* account / profile drawer */
+  .pf-layer{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:58;visibility:hidden;pointer-events:none;}
+  .pf-layer.open{visibility:visible;pointer-events:auto;}
+  .pf-bd{position:absolute;inset:0;background:rgba(35,22,12,.3);opacity:0;transition:opacity .22s;}
+  .pf-layer.open .pf-bd{opacity:1;}
+  .pf-pop{position:absolute;top:0;left:0;bottom:0;width:80%;max-width:300px;background:var(--card-bg);border-radius:0 26px 26px 0;padding:54px 14px 24px;display:flex;flex-direction:column;overflow-y:auto;
+    transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+  .pf-pop::-webkit-scrollbar{display:none;}
+  .pf-layer.open .pf-pop{transform:none;}
+  .pf-user{display:flex;align-items:center;gap:12px;padding:0 8px 16px;margin-bottom:6px;border-bottom:1px solid #efe9f3;}
+  .pf-user-av{width:48px;height:48px;border-radius:50%;flex:0 0 auto;display:flex;align-items:center;justify-content:center;font-size:24px;background:radial-gradient(circle at 42% 34%,#e6dbfa,#c3aeea);outline:1px solid rgba(139,116,181,.16);}
+  .pf-user-n{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;display:flex;align-items:center;gap:5px;}
+  .pf-user-n .vf{width:16px;height:16px;border-radius:50%;background:#4faa77;color:#fff;display:inline-flex;align-items:center;justify-content:center;}
+  .pf-user-n .vf svg{width:10px;height:10px;}
+  .pf-user-s{font-size:12px;font-weight:600;color:var(--muted);margin-top:3px;}
+  .pf-head{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#a99fbb;padding:12px 11px 7px;}
+  .pf-item{display:flex;align-items:center;gap:12px;width:100%;border:none;background:none;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);padding:12px 11px;border-radius:13px;cursor:pointer;text-align:left;transition:background .12s;}
+  .pf-item:active{background:#f5f1fa;}
+  .pf-item.danger{color:#e0567a;}
+  .pf-ic{width:34px;height:34px;border-radius:11px;background:#efe9f7;color:#7a68ad;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .pf-ic svg{width:18px;height:18px;}
+  .pf-item.danger .pf-ic{background:#fdecec;color:#e0567a;}
+
   /* toast */
   .toast{position:absolute;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:rgba(28,22,34,.95);color:#fff;font-size:13px;font-weight:600;padding:12px 18px;border-radius:14px;z-index:30;opacity:0;pointer-events:none;transition:.28s;white-space:nowrap;}
   .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
-  @media (max-width:600px){html,body{height:auto}body{padding:0!important;margin:0!important;display:block!important;min-height:0!important;background:#f4f1f9!important}.phone{width:100%!important;height:100vh!important;height:100dvh!important;border-radius:0!important;box-shadow:none!important}.screen{inset:0!important;border-radius:0!important}}
+  @media (max-width:600px){html,body{height:auto}body{padding:0!important;margin:0!important;display:block!important;min-height:0!important;background:linear-gradient(180deg,#f6f3fa,#ece6f4)!important}.phone{width:100%!important;height:100vh!important;height:100dvh!important;border-radius:0!important;box-shadow:none!important}.screen{inset:0!important;border-radius:0!important}}
 </style>
 </head>
 <body>
@@ -88,7 +111,7 @@
       </div></div>
 
       <div class="topbar">
-        <button class="tb-av" onclick="location.href='home3.html'" aria-label="My account">👩🏻</button>
+        <button class="tb-av" onclick="openProfileMenu()" aria-label="My account">👩🏻</button>
         <span class="tb-title"><svg class="lk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Mark's Memories</span>
         <button class="tb-btn tb-bell" onclick="toast('No new notifications')" aria-label="Notifications"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span></button>
       </div>
@@ -116,14 +139,39 @@
         </div>
       </div>
 
+      <!-- ===== account / profile drawer ===== -->
+      <div class="pf-layer" id="pfMenu">
+        <div class="pf-bd" onclick="closeProfileMenu()"></div>
+        <div class="pf-pop">
+          <div class="pf-user">
+            <span class="pf-user-av">👩🏻</span>
+            <div>
+              <div class="pf-user-n">Rose <span class="vf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+              <div class="pf-user-s">Family viewer</div>
+            </div>
+          </div>
+          <div class="pf-head">Account</div>
+          <button class="pf-item" onclick="toast('Opening My Profile…')"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span><span>My Profile</span></button>
+          <button class="pf-item" onclick="location.href='home3.html'"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.1"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17.5" cy="9" r="2.3"/><path d="M16 14.4c2.2.2 4 1.8 4 4.1"/></svg></span><span>My Children</span></button>
+          <button class="pf-item" onclick="toast('Opening Invite…')"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.4-5.2 5.5-5.2 1.3 0 2.5.4 3.4 1"/><path d="M18 8.5v5M20.5 11h-5"/></svg></span><span>Invite</span></button>
+          <button class="pf-item" onclick="toast('Opening Settings…')"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span>Settings</span></button>
+          <button class="pf-item" onclick="toast('Opening Help &amp; Support…')"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/><path d="M9.2 9.5a2.8 2.8 0 0 1 5.4.9c0 1.9-2.8 2.8-2.8 2.8M12 16.5h.01"/></svg></span><span>Help &amp; Support</span></button>
+          <div style="flex:1"></div>
+          <button class="pf-item danger" onclick="toast('Logged out')"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span>Log Out</span></button>
+        </div>
+      </div>
+
       <div class="toast" id="toast"></div>
     </div>
   </div>
 
 <script>
   function goBack(){ if(document.referrer && history.length>1){ history.back(); } else { location.href='index.html'; } }
+  function openProfileMenu(){ document.getElementById('pfMenu').classList.add('open'); }
+  function closeProfileMenu(){ document.getElementById('pfMenu').classList.remove('open'); }
   var T;
   function toast(msg){
+    closeProfileMenu();
     var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
     clearTimeout(T); T=setTimeout(function(){ t.classList.remove('show'); },1900);
   }
