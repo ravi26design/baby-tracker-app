@@ -1807,6 +1807,23 @@
       .chrow-av{width:40px;height:40px;border-radius:12px;overflow:hidden;flex:0 0 auto;background:#ece6f6 center/cover no-repeat;}
       .chrow-nm{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.1;}
       .chrow-sub{font-size:12px;font-weight:600;color:var(--muted);margin-top:2px;}
+      /* child row sheet - polished, matched cards */
+      #chRowLayer .mca-sheet{padding:8px 14px calc(16px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;}
+      #chRowLayer .chrow-head{margin:4px 4px 12px;padding:4px 6px 15px;gap:13px;border-bottom:1px solid #efe9f6;}
+      #chRowLayer .chrow-av{width:46px;height:46px;border-radius:15px;box-shadow:inset 0 0 0 1px rgba(139,116,181,.12);}
+      #chRowLayer .chrow-nm{font-size:16px;}
+      #chRowLayer .chrow-sub{font-size:12.5px;margin-top:3px;}
+      #chRowLayer .mca-opt{padding:14px 13px;border-radius:18px;margin-bottom:10px;gap:14px;}
+      #chRowLayer .mca-opt:not(.danger):not(.cancel){background:#f3eef9;outline:1px solid rgba(139,116,181,.12);}
+      #chRowLayer .mca-opt:not(.danger):not(.cancel):active{background:#ece4f6;}
+      #chRowLayer .mca-opt.danger{background:#fdeef1;outline:1px solid rgba(224,86,122,.14);}
+      #chRowLayer .mca-opt.danger:active{background:#fbe3ea;}
+      #chRowLayer .mca-ic{width:44px;height:44px;border-radius:14px;}
+      #chRowLayer .mca-ic svg{width:21px;height:21px;}
+      #chRowLayer .mca-t{font-size:15.5px;line-height:1.05;}
+      #chRowLayer .mca-s{font-size:12.5px;line-height:1.3;}
+      #chRowLayer .mca-opt.cancel{margin-top:4px;padding:16px;border-radius:18px;background:#f1edf6;color:#6f6880;font-size:15.5px;outline:1px solid rgba(139,116,181,.08);}
+      #chRowLayer .mca-opt.cancel:active{background:#e8e2f1;}
       /* Add a child - reference-aligned */
       .ac-rolelist{display:flex;flex-direction:column;gap:12px;}
       .ac-role{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:none;cursor:pointer;font-family:inherit;background:#fff;border-radius:18px;padding:15px 16px;border:2px solid transparent;transition:border-color .14s,background .14s,transform .12s;}
