@@ -3179,8 +3179,8 @@
     function ivExpiryOpen(){ document.getElementById('ivExpirySheet').classList.add('open'); }
     function ivExpiryClose(){ document.getElementById('ivExpirySheet').classList.remove('open'); }
     function ivSetExpiry(label,btn){ var e=document.getElementById('ivDExpiry'); if(e) e.textContent=label; document.querySelectorAll('#ivExpirySheet .exp-opt').forEach(function(o){ o.classList.remove('on'); }); if(btn) btn.classList.add('on'); ivExpiryClose(); }
-    function openInvite(){ closeProfileMenu(); IV_EDIT_IDX=-1; renderInviteGroups(); ivShowView('list'); document.getElementById('inviteSheet').classList.add('open'); }
-    function closeInvite(){ document.getElementById('inviteSheet').classList.remove('open'); ivRowClose(); ivDelClose(); ivFeatClose(); ivAddMemberClose(); ivCreateClose(); ivShareClose(); }
+    function openInvite(){ closeProfileMenu(); IV_EDIT_IDX=-1; renderInviteGroups(); ivShowView('list'); document.getElementById('inviteSheet').classList.add('open'); btNavSave('invite'); }
+    function closeInvite(){ document.getElementById('inviteSheet').classList.remove('open'); ivRowClose(); ivDelClose(); ivFeatClose(); ivAddMemberClose(); ivCreateClose(); ivShareClose(); btNavSave(''); }
     function ivBack(){ if(IV_VIEW==='list'){ closeInvite(); } else { ivShowView('list'); } }
     function ivShowView(v){ IV_VIEW=v; ['list','detail'].forEach(function(x){ var el=document.getElementById('ivView-'+x); if(el) el.style.display=(x===v)?'':'none'; });
       var t=document.getElementById('ivTitle'); if(t) t.textContent=((v==='detail'&&INVITE_GROUPS[IV_DETAIL_IDX])?INVITE_GROUPS[IV_DETAIL_IDX].name:'Invite Friends');
@@ -3242,7 +3242,7 @@
     }
     function ivFeatSyncChoice(){ IV_FEAT_CHOICE=(INVITE_FEATURES.length===1 && INVITE_FEATURES[0]==='memories')?'memories':'all'; }
     function ivFeatOpen(){ renderInviteFeatures(); document.getElementById('ivFeatSheet').classList.add('open'); }
-    function ivFeatClose(){ var l=document.getElementById('ivFeatSheet'); if(l) l.classList.remove('open'); ivFeatSummaryUpdate(); }
+    function ivFeatClose(){ var l=document.getElementById('ivFeatSheet'); if(l) l.classList.remove('open'); if(typeof ivFeatSummaryUpdate==='function') ivFeatSummaryUpdate(); }
     function openGroupDetail(i){ var g=INVITE_GROUPS[i]; if(!g) return; IV_DETAIL_IDX=i;
       var dav=document.getElementById('ivDAv'); dav.innerHTML=ivAvInner(g); dav.style.cssText=ivAvStyle(g);
       document.getElementById('ivDName').textContent=g.name;
@@ -4021,7 +4021,9 @@
       if(dots){ var ks=Object.keys(CHILDREN); Array.prototype.forEach.call(dots.children,function(d,i){ d.classList.toggle('on', ks[i]===key); }); }
       renderHmHub(); renderHmGrowthStats(); renderHmChart(); renderHmVax(); renderHmVisits(); renderHmNotes(); renderHmDocs(); renderHmBlood(); renderHmAllergies();
     }
-    function openHealthMonitor(){ closeProfileMenu(); hmLoadChildData(CURRENT_KEY); hmTabReset(); renderHmChild(); renderHmHub(); renderHmGrowthStats(); document.getElementById('hmSheet').classList.add('open'); renderHmChart(); setTimeout(renderHmChart,30); renderHmVax(); renderHmVisits(); renderHmNotes(); renderHmDocs(); renderHmBlood(); renderHmAllergies(); }
+    // remember the current in-app screen so a refresh lands back here
+    function btNavSave(v){ try{ if(v) sessionStorage.setItem('bt_home_nav',v); else sessionStorage.removeItem('bt_home_nav'); }catch(e){} }
+    function openHealthMonitor(){ closeProfileMenu(); hmLoadChildData(CURRENT_KEY); hmTabReset(); renderHmChild(); renderHmHub(); renderHmGrowthStats(); document.getElementById('hmSheet').classList.add('open'); renderHmChart(); setTimeout(renderHmChart,30); renderHmVax(); renderHmVisits(); renderHmNotes(); renderHmDocs(); renderHmBlood(); renderHmAllergies(); btNavSave('health'); }
     /* ---- Glanceable hub list ---- */
     var HMI={
       drop:'<svg viewBox="0 0 24 24" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2s6 6.3 6 10.3a6 6 0 0 1-12 0C6 9.5 12 3.2 12 3.2z"/></svg>',
@@ -4056,12 +4058,12 @@
       el.innerHTML='<div class="hm-rings">'+items+'</div>';
     }
     function hmRingSvg(p){ var C=188.5,o=(C*(1-(p||0)/100)).toFixed(1); return '<svg class="hm-ring-svg" viewBox="0 0 64 64"><circle class="hm-ring-track" cx="32" cy="32" r="30"/><circle class="hm-ring-prog" cx="32" cy="32" r="30" style="stroke-dasharray:'+C+';stroke-dashoffset:'+o+'"/></svg>'; }
-    function closeHealthMonitor(){ hmCloseSec(); document.getElementById('hmSheet').classList.remove('open'); }
+    function closeHealthMonitor(){ hmCloseSec(); document.getElementById('hmSheet').classList.remove('open'); btNavSave(''); }
     function hmToggle(el){ el.classList.toggle('on'); }
     var HM_SEC_KEYS=['vac','visits','records','profile','documents'];
     var HM_SEC_TITLE={vac:'Vaccination',visits:'Doctor Visits',records:'Health Notes',profile:'Health Profile',documents:'Documents'};
     function hmTabReset(){ hmCloseForms(); var s=document.getElementById('hmSec'); if(s) s.classList.remove('open'); var b=document.getElementById('hmSecBd'); if(b) b.classList.remove('show'); HM_SEC_KEYS.forEach(function(k){ var p=document.getElementById('hmp-'+k); if(p) p.style.display='none'; }); var body=document.getElementById('hmSheet'); var sb=body?body.querySelector('.hm-body'):null; if(sb) sb.scrollTop=0; }
-    function hmCloseSec(){ hmCloseForms(); var s=document.getElementById('hmSec'); if(s) s.classList.remove('open'); var b=document.getElementById('hmSecBd'); if(b) b.classList.remove('show'); }
+    function hmCloseSec(){ hmCloseForms(); var s=document.getElementById('hmSec'); if(s) s.classList.remove('open'); var b=document.getElementById('hmSecBd'); if(b) b.classList.remove('show'); if(document.getElementById('hmSheet').classList.contains('open')) btNavSave('health'); }
     var HM_SEC_CUR=null;
     var HM_SEC_ADD={records:hmNoteShow,visits:hmVisitShow,documents:hmDocShow};
     function hmSecAdd(){ var fn=HM_SEC_ADD[HM_SEC_CUR]; if(typeof fn==='function') fn(); }
@@ -4069,6 +4071,7 @@
     var HM_SWIPE_DIR=0;
     function hmTab(key){
       HM_SEC_CUR=key;
+      btNavSave('health:'+key);
       HM_SEC_KEYS.forEach(function(k){ var p=document.getElementById('hmp-'+k); if(p) p.style.display=(k===key)?'':'none'; });
       var t=document.getElementById('hmSecTitle'); var tabs=document.getElementById('hmSecTabs');
       var isTab=HM_TAB_KEYS.indexOf(key)>-1;
@@ -4836,6 +4839,7 @@
       renderBelow(key);
       updateWelcome(key);
       try{ renderMemState(); }catch(e){}
+      try{ sessionStorage.setItem('bt_home_child', key); }catch(e){}
     }
 
     /* ---- first-time welcome + collect-info ---- */
@@ -5357,7 +5361,18 @@
     // init: build child cards + tabs, select first, and sync details while scrolling the carousel
     buildChildCards();
     buildChildTabs();
-    selectChild(Object.keys(CHILDREN)[0]);
+    /* after a refresh, start on the child the user last had selected */
+    var _savedChild=null; try{ _savedChild=sessionStorage.getItem('bt_home_child'); }catch(e){}
+    selectChild((_savedChild && CHILDREN[_savedChild]) ? _savedChild : Object.keys(CHILDREN)[0]);
+    /* after a refresh, return to the in-app screen the user was on */
+    try{
+      if(!location.hash){
+        var _bn=sessionStorage.getItem('bt_home_nav');
+        if(_bn==='invite'){ setTimeout(function(){ if(typeof openInvite==='function') openInvite(); },0); }
+        else if(_bn==='health'){ setTimeout(openHealthMonitor,0); }
+        else if(_bn && _bn.indexOf('health:')===0){ var _k=_bn.slice(7); setTimeout(function(){ openHealthMonitor(); if(_k && typeof hmTab==='function') hmTab(_k); },0); }
+      }
+    }catch(e){}
     /* arrive from another tab's Health button (home3.html#health) -> open the Health screen */
     try{ if(location.hash==='#health'){ history.replaceState(null,'',location.pathname+location.search); setTimeout(openHealthMonitor,0); } }catch(e){}
     try{ if(location.hash==='#invite'){ history.replaceState(null,'',location.pathname+location.search); setTimeout(function(){ if(typeof openInvite==='function') openInvite(); },0); } }catch(e){}
