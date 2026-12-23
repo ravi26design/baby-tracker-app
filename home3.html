@@ -1806,6 +1806,11 @@
       .chrow-nm{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.1;}
       .chrow-sub{font-size:12px;font-weight:600;color:var(--muted);margin-top:2px;}
       /* Add a child — reference-aligned */
+      .ac-modeseg{display:flex;gap:6px;background:#eae2f4;border-radius:16px;padding:5px;margin-bottom:11px;}
+      .ac-modeseg button{flex:1;border:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:800;padding:12px 6px;border-radius:12px;background:transparent;color:#8574b5;transition:.15s;display:inline-flex;align-items:center;justify-content:center;gap:7px;}
+      .ac-modeseg button.on{background:#fff;color:var(--ink);outline:1px solid rgba(139,116,181,.14);}
+      .ac-modeseg button svg{width:16px;height:16px;flex-shrink:0;}
+      .ac-modehint{font-size:12px;color:#8a8296;font-weight:500;margin:0 2px 20px;line-height:1.45;}
       .ac2-field{margin-bottom:20px;}
       .ac2-lbl{font-size:13px;font-weight:800;color:#4c4660;margin-bottom:11px;letter-spacing:-.1px;}
       .ac2-opt{font-weight:600;color:#aaa2bb;margin-left:6px;font-size:12px;}
@@ -2344,6 +2349,12 @@
       <div class="pf-sheet">
         <div class="grabber-x"><span></span></div>
         <div class="ss-head"><button class="ss-back" onclick="addChildHide()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Add a Child</div></div>
+        <div class="ac-modeseg" id="acModeSeg">
+          <button type="button" class="on" onclick="acSetMode('own')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/></svg>My child</button>
+          <button type="button" onclick="acSetMode('shared')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.1"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17.5" cy="9" r="2.3"/><path d="M16 14.4c2.2.2 4 1.8 4 4.1"/></svg>Shared child</button>
+        </div>
+        <div class="ac-modehint" id="acModeHint">Create a profile for your own baby - you'll have full access.</div>
+        <div id="acModeOwn">
         <div class="ac2-field">
           <div class="ac2-lbl">Baby's name</div>
           <input class="ac2-in" id="acName" placeholder="e.g. Mark" autocomplete="off">
@@ -2382,6 +2393,17 @@
         <div class="ac2-privacy">
           <span class="ac2-privacy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 7.4-7 8.6-4-1.2-7-4.3-7-8.6v-5z"/><path d="M9 11.8l2 2 4-4"/></svg></span>
           <div class="ac2-privacy-tx">Private &amp; encrypted. Only you and people you invite can see this. <button class="ac2-privacy-link" onclick="openPrivacy()">Privacy Policy</button></div>
+        </div>
+        </div><!-- /acModeOwn -->
+        <div id="acModeShared" style="display:none">
+          <div class="ac2-field">
+            <div class="ac2-lbl">Invite code</div>
+            <input class="ac2-in" id="acJoinCode" placeholder="e.g. MARK-2K9F" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.5px">
+          </div>
+          <div class="ac2-privacy">
+            <span class="ac2-privacy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 7.4-7 8.6-4-1.2-7-4.3-7-8.6v-5z"/><path d="M9 11.8l2 2 4-4"/></svg></span>
+            <div class="ac2-privacy-tx">Ask a parent to share their invite code from Profile → Invite. You'll get view-only access once they approve.</div>
+          </div>
         </div>
         <div class="hm-addf-act" style="margin-top:18px"><button class="hm-addf-cancel" onclick="addChildHide()">Cancel</button><button class="hm-addf-save" onclick="acSave()">Add Child</button></div>
       </div>
@@ -3558,8 +3580,17 @@
     }
     function acSyncTitle(t,btn){ var h=document.querySelector('#addChildSheet .ss-title'); if(h) h.textContent=t; var b=document.querySelector('#addChildSheet .hm-addf-save'); if(b) b.textContent=btn; }
     function acRenderAll(){ acRenderAvRow(); acRenderGender(); acRenderBlood(); acRenderAlg(); }
-    function addChildShow(){ acReset(null); acSyncTitle('Add a Child','Add Child'); acRenderAll(); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
-    function acEditShow(key){ acReset(key); acSyncTitle('Edit Child','Save Changes'); acRenderAll(); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
+    var AC_MODE='own';
+    function acSetMode(m){
+      AC_MODE=m; var own=m==='own';
+      document.querySelectorAll('#acModeSeg button').forEach(function(b,i){ b.classList.toggle('on',(i===0)===own); });
+      document.getElementById('acModeOwn').style.display = own ? '' : 'none';
+      document.getElementById('acModeShared').style.display = own ? 'none' : '';
+      document.getElementById('acModeHint').textContent = own ? "Create a profile for your own baby - you'll have full access." : "Follow a child someone shared with you - view-only access.";
+      var b=document.querySelector('#addChildSheet .hm-addf-save'); if(b) b.textContent = own ? 'Add Child' : 'Join Child';
+    }
+    function addChildShow(){ acReset(null); acSyncTitle('Add a Child','Add Child'); acRenderAll(); var jc=document.getElementById('acJoinCode'); if(jc) jc.value=''; document.getElementById('acModeSeg').style.display=''; document.getElementById('acModeHint').style.display=''; acSetMode('own'); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
+    function acEditShow(key){ acReset(key); acSyncTitle('Edit Child','Save Changes'); acRenderAll(); AC_MODE='own'; document.getElementById('acModeSeg').style.display='none'; document.getElementById('acModeHint').style.display='none'; document.getElementById('acModeOwn').style.display=''; document.getElementById('acModeShared').style.display='none'; var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
     function addChildHide(){ document.getElementById('addChildSheet').classList.remove('open'); AC=null; }
     function acRenderAvRow(){
       var row=document.getElementById('acAvRow'); if(!row||!AC) return;
@@ -3580,6 +3611,12 @@
     function acAlgAdd(){ var el=document.getElementById('acAlgInput'); if(!el||!AC) return; var v=(el.value||'').trim(); if(!v) return; if(AC.allergies.indexOf(v)<0) AC.allergies.push(v); el.value=''; acRenderAlg(); }
     function acSave(){
       if(!AC) return;
+      if(AC_MODE==='shared'){
+        var code=(document.getElementById('acJoinCode').value||'').trim();
+        if(code.length<4){ hToast('Enter an invite code'); return; }
+        addChildHide(); hToast('Request sent - waiting for approval');
+        return;
+      }
       var name=(document.getElementById('acName').value||'').trim(); if(!name){ hToast('Enter a name'); return; }
       var iso=(document.getElementById('acDobVal').value||'').trim();
       var dob=iso?acAgeFromDob(iso):'';
