@@ -1808,6 +1808,9 @@
       .chrow-nm{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.1;}
       .chrow-sub{font-size:12px;font-weight:600;color:var(--muted);margin-top:2px;}
       /* Add a child — reference-aligned */
+      .ac-intro{margin-bottom:22px;}
+      .ac-intro-h{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.3px;line-height:1.2;}
+      .ac-intro-sub{font-size:13.5px;color:#8a8296;font-weight:500;margin-top:7px;line-height:1.45;}
       .ac2-field{margin-bottom:20px;}
       .ac2-lbl{font-size:13px;font-weight:800;color:#4c4660;margin-bottom:11px;letter-spacing:-.1px;}
       .ac2-opt{font-weight:600;color:#aaa2bb;margin-left:6px;font-size:12px;}
@@ -2348,6 +2351,10 @@
         <div class="grabber-x"><span></span></div>
         <div class="ss-head"><button class="ss-back" onclick="addChildHide()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Add a Child</div></div>
         <div id="acModeOwn">
+        <div class="ac-intro" id="acIntro">
+          <div class="ac-intro-h">Set up your baby's profile</div>
+          <div class="ac-intro-sub">A few quick details to personalize your little one's journey.</div>
+        </div>
         <div class="ac2-field">
           <div class="ac2-lbl">Baby's name</div>
           <input class="ac2-in" id="acName" placeholder="e.g. Mark" autocomplete="off">
@@ -3578,8 +3585,8 @@
       document.getElementById('acModeShared').style.display = own ? 'none' : '';
       var b=document.querySelector('#addChildSheet .hm-addf-save'); if(b) b.textContent = own ? 'Add Child' : 'Join Child';
     }
-    function addChildShow(mode){ acReset(null); acSyncTitle('Add a Child','Add Child'); acRenderAll(); var jc=document.getElementById('acJoinCode'); if(jc) jc.value=''; document.getElementById('acEditOnly').style.display='none'; acSetMode(mode==='shared'?'shared':'own'); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
-    function acEditShow(key){ acReset(key); acSyncTitle('Edit Child','Save Changes'); acRenderAll(); AC_MODE='own'; document.getElementById('acEditOnly').style.display=''; document.getElementById('acModeOwn').style.display=''; document.getElementById('acModeShared').style.display='none'; var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
+    function addChildShow(mode){ acReset(null); acSyncTitle('Add a Child','Add Child'); acRenderAll(); var jc=document.getElementById('acJoinCode'); if(jc) jc.value=''; document.getElementById('acEditOnly').style.display='none'; document.getElementById('acIntro').style.display=''; acSetMode(mode==='shared'?'shared':'own'); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
+    function acEditShow(key){ acReset(key); acSyncTitle('Edit Child','Save Changes'); acRenderAll(); AC_MODE='own'; document.getElementById('acIntro').style.display='none'; document.getElementById('acEditOnly').style.display=''; document.getElementById('acModeOwn').style.display=''; document.getElementById('acModeShared').style.display='none'; var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
     function addChildHide(){ document.getElementById('addChildSheet').classList.remove('open'); AC=null; }
     function acRenderAvRow(){
       var row=document.getElementById('acAvRow'); if(!row||!AC) return;
