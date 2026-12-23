@@ -1044,6 +1044,46 @@
   .hm-mtab:active{transform:scale(.97);}
   .hm-pbar{height:8px;border-radius:5px;background:#ece7f2;overflow:hidden;margin-top:13px;}
   .hm-pbar i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#9ddcb4,#5bb87f);}
+  .hm-geo{display:flex;align-items:center;gap:13px;width:100%;text-align:left;cursor:pointer;font-family:inherit;background:#fff;border:1px solid #efe7f0;border-radius:18px;padding:12px 14px;margin:14px 0 2px;transition:background .12s;}
+  .hm-geo:active{background:#faf7fc;}
+  .hm-geo-ic{width:46px;height:46px;border-radius:14px;background:#d7f0e2;color:#2f9e6a;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .hm-geo-ic svg{width:24px;height:24px;}
+  .hm-geo-tx{flex:1;min-width:0;display:flex;flex-direction:column;}
+  .hm-geo-t{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
+  .hm-geo-s{font-size:13px;font-weight:600;color:#a99c92;margin-top:1px;}
+  .hm-geo-chev{width:19px;height:19px;color:#cabfd0;flex-shrink:0;}
+  .cp-layer{position:absolute;inset:11px;border-radius:46px;overflow:hidden;z-index:64;visibility:hidden;pointer-events:none;}
+  .cp-layer.open{visibility:visible;pointer-events:auto;}
+  .cp-layer .cp-bd{position:absolute;inset:0;background:rgba(35,22,12,.44);opacity:0;transition:opacity .3s;}
+  .cp-layer.open .cp-bd{opacity:1;}
+  .cp-layer .cp-sheet{position:absolute;left:0;right:0;bottom:0;height:82%;background:#fff;border-radius:30px 30px 0 0;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .42s cubic-bezier(.32,.72,0,1);}
+  .cp-layer.open .cp-sheet{transform:none;}
+  .cp-layer .cp-grab{padding:10px 0 2px;}
+  .cp-layer .cp-grab span{display:block;width:38px;height:5px;border-radius:3px;background:#e9e3ee;margin:0 auto;}
+  .cp-layer .cp-head{padding:8px 22px 14px;}
+  .cp-layer .cp-title{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.5px;}
+  .cp-layer .cp-search{position:relative;margin:0 20px 8px;}
+  .cp-layer .cp-search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#a89fbb;}
+  .cp-layer .cp-search input{width:100%;border:none;outline:none;background:#f4eff6;border-radius:16px;padding:14px 16px 14px 42px;font-family:inherit;font-size:15px;color:var(--ink);box-sizing:border-box;transition:background .15s;}
+  .cp-layer .cp-search input:focus{background:#efe8f4;}
+  .cp-layer .cp-search input::placeholder{color:#b3adae;}
+  .cp-layer .cp-list{flex:1;overflow-y:auto;padding:4px 12px 30px;}
+  .cp-layer .cp-list::-webkit-scrollbar{display:none;}
+  .cp-layer .cp-item{display:flex;align-items:center;gap:14px;width:100%;border:none;background:none;font-family:inherit;cursor:pointer;text-align:left;padding:13px 12px;border-radius:15px;transition:background .12s;}
+  .cp-layer .cp-item:active{background:#f3eff9;}
+  .cp-layer .cp-flag{font-size:26px;flex-shrink:0;line-height:1;}
+  .cp-layer .cp-nm{flex:1;font-size:15.5px;font-weight:700;color:var(--ink);letter-spacing:-.2px;}
+  .cp-layer .cp-item.sel{background:linear-gradient(135deg,#f6f0fc,#efe7f8);}
+  .cp-layer .cp-item.sel .cp-nm{color:#7a5fd0;font-weight:800;}
+  .cp-layer .cp-tag{font-size:10px;font-weight:800;color:#bdb3cf;background:#f3eff7;padding:4px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.4px;}
+  .cp-layer .cp-check{width:23px;height:23px;color:#7a5fd0;display:none;flex-shrink:0;}
+  .cp-layer .cp-item.sel .cp-check{display:block;}
+  .cp-layer .cp-item.sel .cp-tag{display:none;}
+  .cp-layer .cp-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 26px 24px;}
+  .cp-layer .cp-empty-ic{width:72px;height:72px;border-radius:50%;background:color-mix(in srgb,#9b8bc4 13%,#fff);color:#8574b5;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  .cp-layer .cp-empty-ic svg{width:31px;height:31px;}
+  .cp-layer .cp-empty-t{font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
+  .cp-layer .cp-empty-s{font-size:13px;font-weight:600;color:#a99c92;margin-top:6px;line-height:1.5;max-width:220px;}
   .hm-li{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(139,116,181,.055);}
   .hm-loadmore{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:12px;padding:12px;border:none;border-radius:13px;background:#f4f1fb;color:#8574b5;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.1px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(139,116,181,.14);transition:transform .1s,background .14s;}
   .hm-loadmore:active{transform:scale(.99);}
@@ -2661,6 +2701,11 @@
                 <div class="hm-stat"><div class="hm-stat-v" id="hmvNext" style="font-size:15px;margin-top:4px">15 Jul</div><div class="hm-stat-l">Next dose</div><div class="hm-stat-d" style="color:#3ea06e">On track</div></div>
               </div>
               <div class="hm-pbar"><i id="hmvBar" style="width:78%"></i></div>
+              <button class="hm-geo" onclick="openCountry()">
+                <span class="hm-geo-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.1 7 13 7 13s7-7.9 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></span>
+                <span class="hm-geo-tx"><span class="hm-geo-t">My Geography</span><span class="hm-geo-s" id="hmGeoVal">United Kingdom</span></span>
+                <svg class="hm-geo-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+              </button>
               <div class="hm-docfilter" id="hmVaxFilter" style="margin-top:14px">
                 <button class="hm-dfp on" data-f="must" onclick="hmVaxFilterSet('must',this)">Must-have</button>
                 <button class="hm-dfp" data-f="good" onclick="hmVaxFilterSet('good',this)">Good to have</button>
@@ -2912,6 +2957,16 @@
       </div>
     </div>
 
+    <!-- searchable country dropdown (shared with Community & Vaccinations) -->
+    <div class="cp-layer" id="countryPick">
+      <div class="cp-bd" onclick="closeCountry()"></div>
+      <div class="cp-sheet">
+        <div class="cp-grab"><span></span></div>
+        <div class="cp-head"><span class="cp-title">Select country</span></div>
+        <div class="cp-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input id="countrySearch" placeholder="Search countries" oninput="filterCountries()" autocomplete="off" /></div>
+        <div class="cp-list" id="countryList"></div>
+      </div>
+    </div>
     <div class="h-toast" id="hToast"></div>
 
     <!-- switch-child bottom sheet -->
@@ -4308,7 +4363,7 @@
               '<button class="hm-vchk'+(v.done?' done':'')+'" onclick="hmVaxToggle('+i+')">'+(v.done?VX_CHK:'')+'</button>'+
             '</div>'+
             '<div class="hm-vtl-card" onclick="hmVaxOpen('+i+')">'+
-              '<div class="hm-li-tx"><div class="hm-li-n">'+v.name+'</div><div class="hm-li-s">'+v.date+(v.reminder?' · 🔔 Reminder on':'')+'</div></div>'+
+              '<div class="hm-li-tx"><div class="hm-li-n">'+v.name+'</div><div class="hm-li-s">'+hmVaxSubtitle(v)+'</div></div>'+
               '<button class="hm-vexp" onclick="event.stopPropagation();hmVaxOpen('+i+')" aria-label="Details">'+VX_CHEV+'</button>'+
             '</div>'+
           '</div>';
@@ -4318,7 +4373,36 @@
     }
     function hmVaxFilterSet(f,el){ HM_VAX_FILTER=f; if(el&&el.parentNode){ Array.prototype.forEach.call(el.parentNode.children,function(b){ b.classList.toggle('on', b===el); }); } renderHmVax(); }
     function hmVaxFilterReset(){ HM_VAX_FILTER='must'; var row=document.getElementById('hmVaxFilter'); if(row) Array.prototype.forEach.call(row.children,function(b){ b.classList.toggle('on', b.getAttribute('data-f')==='must'); }); }
-    function hmVaxToggle(i){ HM_VAX[i].done=!HM_VAX[i].done; renderHmVax(); if(HM_VAX_CUR===i) hmVaxFillSheet(); hToast(HM_VAX[i].done?'Marked done ✓':'Marked as due'); }
+    function hmTodayStr(){ var n=new Date(); return hmDateTxt(n.getDate(), n.getMonth(), n.getFullYear()); }
+    function hmVaxSubtitle(v){
+      var rem = v.reminder ? '🔔 Reminder on' : '';
+      if(v.done){ var dt=(v.doneDate||v.date); return [dt, rem].filter(Boolean).join(' · '); }
+      return rem || 'Not recorded yet';
+    }
+    function hmVaxToggle(i){ var v=HM_VAX[i]; v.done=!v.done; if(v.done && !v.doneDate){ v.doneDate=hmTodayStr(); } renderHmVax(); if(HM_VAX_CUR===i) hmVaxFillSheet(); hToast(v.done?'Marked done ✓':'Marked as due'); }
+    /* ---- Searchable country dropdown (shared with Community & Vaccinations) ---- */
+    var SELECTED_COUNTRY='United Kingdom';
+    var COUNTRIES=[['🇬🇧','United Kingdom'],['🇺🇸','United States'],['🇮🇳','India'],['🇨🇦','Canada'],['🇦🇺','Australia'],['🇮🇪','Ireland'],['🇳🇿','New Zealand'],['🇸🇬','Singapore'],['🇿🇦','South Africa'],['🇦🇪','United Arab Emirates'],['🇩🇪','Germany'],['🇫🇷','France'],['🇪🇸','Spain'],['🇮🇹','Italy'],['🇳🇱','Netherlands'],['🇸🇪','Sweden'],['🇳🇴','Norway'],['🇩🇰','Denmark'],['🇫🇮','Finland'],['🇵🇹','Portugal'],['🇵🇱','Poland'],['🇨🇭','Switzerland'],['🇧🇪','Belgium'],['🇦🇹','Austria'],['🇧🇷','Brazil'],['🇲🇽','Mexico'],['🇦🇷','Argentina'],['🇯🇵','Japan'],['🇰🇷','South Korea'],['🇨🇳','China'],['🇭🇰','Hong Kong'],['🇵🇭','Philippines'],['🇲🇾','Malaysia'],['🇮🇩','Indonesia'],['🇹🇭','Thailand'],['🇻🇳','Vietnam'],['🇵🇰','Pakistan'],['🇧🇩','Bangladesh'],['🇱🇰','Sri Lanka'],['🇳🇵','Nepal'],['🇳🇬','Nigeria'],['🇰🇪','Kenya'],['🇬🇭','Ghana'],['🇪🇬','Egypt'],['🇸🇦','Saudi Arabia'],['🇶🇦','Qatar'],['🇹🇷','Turkey'],['🇬🇷','Greece'],['🇮🇱','Israel']];
+    function openCountry(){ var s=document.getElementById('countrySearch'); s.value=''; renderCountries(''); document.getElementById('countryPick').classList.add('open'); setTimeout(function(){ s.focus(); },300); }
+    function closeCountry(){ document.getElementById('countryPick').classList.remove('open'); }
+    function filterCountries(){ renderCountries(document.getElementById('countrySearch').value); }
+    function renderCountries(q){
+      q=(q||'').trim().toLowerCase();
+      var list=COUNTRIES.filter(function(c){ return c[1].toLowerCase().indexOf(q)>=0; });
+      var box=document.getElementById('countryList');
+      if(!list.length){ box.innerHTML='<div class="cp-empty"><span class="cp-empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.4-3.4"/><path d="M8.5 11h5"/></svg></span><div class="cp-empty-t">No countries found</div><div class="cp-empty-s">Try a different spelling or search for another country.</div></div>'; return; }
+      box.innerHTML=list.map(function(c){
+        var sel=c[1]===SELECTED_COUNTRY?' sel':'';
+        return '<button class="cp-item'+sel+'" onclick="pickCountry(this.getAttribute(\'data-c\'))" data-c="'+c[1].replace(/"/g,'&quot;')+'"><span class="cp-flag">'+c[0]+'</span><span class="cp-nm">'+c[1]+'</span><span class="cp-tag">Soon</span><svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
+      }).join('');
+    }
+    function pickCountry(name){
+      SELECTED_COUNTRY=name;
+      var gv=document.getElementById('hmGeoVal'); if(gv) gv.textContent=name;
+      renderCountries(document.getElementById('countrySearch').value);
+      hToast(name+' · schedule coming soon 🌍');
+      closeCountry();
+    }
     function hmRemPad(n){ return ('0'+n).slice(-2); }
     function hmRemDefaultDate(v){
       var t=Date.parse((v.date||'').replace(/^(Due|Done)\s+/,'')); var d=isNaN(t)?new Date():new Date(t);
