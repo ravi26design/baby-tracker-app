@@ -755,6 +755,11 @@
   .chat-closed .cc-re{flex-shrink:0;border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:800;color:#8574b5;background:#efeaf7;padding:9px 16px;border-radius:12px;transition:transform .1s;}
   .chat-closed .cc-re:active{transform:scale(.97);}
   #chat.closed .chat-input{display:none;}
+  #chat.closed .chat-tip{display:none;}
+  .chat-tip{flex-shrink:0;display:flex;align-items:center;gap:9px;margin:4px 14px 0;padding:9px 12px;background:#f3eff9;border-radius:13px;font-size:11.5px;font-weight:600;color:#7a6f92;line-height:1.35;}
+  .chat-tip svg{width:15px;height:15px;color:#8574b5;flex-shrink:0;}
+  .chat-tip b{font-weight:800;color:#6f5aa6;}
+  .chat-tip-x{margin-left:auto;border:none;background:none;color:#a99fbb;font-size:18px;line-height:1;cursor:pointer;padding:0 2px;flex-shrink:0;}
   #chat.closed .chat-closed{display:flex;}
   .typing{display:flex;gap:9px;align-items:flex-end;}
   .typing .bub{display:flex;align-items:center;gap:4px;padding:11px 13px;}
@@ -1499,6 +1504,11 @@
           <div class="rb-line"></div>
           <div class="rb-txt"><span class="rb-to" id="rbTo"></span><span class="rb-msg" id="rbMsg"></span></div>
           <button class="rb-x" onclick="cancelReply()" aria-label="Cancel">&times;</button>
+        </div>
+        <div class="chat-tip" id="chatTip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><path d="M12 18v3M8.5 21h7"/></svg>
+          <span>Tip: tap the <b>mic</b> on your keyboard to speak your message instead of typing.</span>
+          <button class="chat-tip-x" onclick="dismissChatTip()" aria-label="Dismiss">&times;</button>
         </div>
         <div class="chat-input">
           <button class="chat-attach" onclick="openAttach()" aria-label="Attach"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.3 11.3 12.2 20.4a5.4 5.4 0 0 1-7.6-7.6l9.2-9.2a3.6 3.6 0 0 1 5.1 5.1l-9.1 9.1a1.8 1.8 0 0 1-2.5-2.5l8.4-8.4"/></svg></button>
@@ -2616,6 +2626,7 @@
       body.insertBefore(div.firstChild, sb);
       body.scrollTop=body.scrollHeight;
     }
+    function dismissChatTip(){ var t=document.getElementById('chatTip'); if(t) t.style.display='none'; }
     function openAttach(){ document.getElementById('attachSheet').classList.add('open'); }
     function closeAttach(){ document.getElementById('attachSheet').classList.remove('open'); }
     var ATT_PHOTO='https://images.pexels.com/photos/32989520/pexels-photo-32989520.jpeg?auto=compress&cs=tinysrgb&w=400&h=320&fit=crop';
