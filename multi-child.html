@@ -285,6 +285,119 @@
   .md-send{width:40px;height:40px;border-radius:50%;border:none;flex-shrink:0;background:linear-gradient(155deg,#b0a2d8,#9b8bc4);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .12s;}
   .md-send:active{transform:scale(.92);}
   .md-send svg{width:18px;height:18px;}
+
+  /* ===== account / profile (ported from main flow) ===== */
+  .pf-layer{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:58;visibility:hidden;pointer-events:none;}
+  .pf-layer.open{visibility:visible;pointer-events:auto;}
+  .pf-bd{position:absolute;inset:0;background:rgba(35,22,12,.3);opacity:0;transition:opacity .22s;}
+  .pf-layer.open .pf-bd{opacity:1;}
+  .pf-pop{position:absolute;top:0;left:0;bottom:0;width:78%;max-width:296px;background:var(--card-bg);border-radius:0 26px 26px 0;padding:58px 14px 24px;display:flex;flex-direction:column;overflow-y:auto;
+    transform:translateX(-100%);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+  .pf-pop::-webkit-scrollbar{display:none;}
+  .pf-layer.open .pf-pop{transform:none;}
+  .pf-head{font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#a99fbb;padding:12px 11px 7px;}
+  .pf-item{display:flex;align-items:center;gap:12px;width:100%;border:none;background:none;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);padding:12px 11px;border-radius:13px;cursor:pointer;text-align:left;transition:background .12s;}
+  .pf-item:active{background:#f5f1fa;}
+  .pf-item.danger{color:#e0567a;}
+  .pf-ic{width:34px;height:34px;border-radius:11px;background:#efe9f7;color:#7a68ad;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .pf-ic svg{width:18px;height:18px;}
+  .pf-item.danger .pf-ic{background:#fdecec;color:#e0567a;}
+  /* sheets */
+  .pf-sheet-layer{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:59;visibility:hidden;pointer-events:none;}
+  .pf-sheet-layer.ss-layer{z-index:60;}
+  .pf-sheet-layer.open{visibility:visible;pointer-events:auto;}
+  .pf-sheet-bd{position:absolute;inset:0;background:rgba(35,22,12,.44);opacity:0;transition:opacity .28s;}
+  .pf-sheet-layer.open .pf-sheet-bd{opacity:1;}
+  .pf-sheet{position:absolute;left:0;right:0;bottom:0;background:#f6f3fa;border-radius:28px 28px 46px 46px;padding:0 22px 26px;max-height:calc(100% - 14px);overflow-y:auto;-webkit-overflow-scrolling:touch;
+    transform:translateY(110%);transition:transform .34s cubic-bezier(.32,.72,0,1);}
+  .pf-sheet::-webkit-scrollbar{display:none;}
+  .pf-sheet-layer.open .pf-sheet{transform:none;}
+  .grabber-x{padding:11px 0 6px;} .grabber-x span{display:block;width:42px;height:5px;border-radius:3px;background:#e6dfdf;margin:0 auto;}
+  /* My Profile */
+  .pf-hero2{text-align:center;padding:4px 0 2px;position:relative;}
+  .pf-editbtn{position:absolute;top:6px;right:0;width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;background:var(--card-bg);color:#8574b5;display:flex;align-items:center;justify-content:center;border:1px solid rgba(139,116,181,.14);z-index:3;}
+  .pf-editbtn:active{transform:scale(.93);} .pf-editbtn svg{width:19px;height:19px;}
+  .pf-avwrap{position:relative;display:inline-block;}
+  .pf-av{width:86px;height:86px;border-radius:50%;background:linear-gradient(150deg,#b0a2d8,#9b8bc4);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;}
+  .pf-dot{position:absolute;bottom:4px;right:4px;width:20px;height:20px;border-radius:50%;background:#3b9c69;border:3px solid #f6f3fa;}
+  .pf-name2{display:flex;align-items:center;gap:7px;justify-content:center;font-size:22px;font-weight:800;color:var(--ink);margin-top:14px;letter-spacing:-.3px;}
+  .pf-vf{display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:#3f8ff0;color:#fff;flex-shrink:0;} .pf-vf svg{width:12px;height:12px;}
+  .pf-tagpill{display:inline-block;margin-top:13px;font-size:12.5px;font-weight:800;color:#6f5aa6;background:#efe7fb;padding:5px 15px;border-radius:20px;}
+  .pf-level{font-size:13.5px;font-weight:700;color:#9a8fb3;margin-top:11px;}
+  .pf-bio{font-size:13.5px;line-height:1.55;color:#6a645f;font-weight:500;margin-top:12px;max-width:300px;margin-left:auto;margin-right:auto;}
+  .pf-stats{display:flex;gap:10px;margin-top:22px;}
+  .pf-stat{flex:1;background:#fff;border:1px solid rgba(139,116,181,.1);border-radius:16px;padding:14px 6px;text-align:center;}
+  .pf-stat .ps-l{font-size:9.5px;font-weight:800;letter-spacing:.4px;color:#a99fbb;}
+  .pf-stat .ps-v{font-size:20px;font-weight:800;color:var(--ink);margin-top:5px;}
+  .pf-sec{font-size:15px;font-weight:800;color:var(--ink);letter-spacing:-.2px;margin:22px 2px 11px;}
+  .pf-pills{display:flex;flex-wrap:wrap;gap:8px;} .pf-pill{font-size:12.5px;font-weight:800;color:#7a68ad;background:#f1ecf8;padding:7px 14px;border-radius:20px;}
+  .pf-badges{display:flex;gap:12px;overflow-x:auto;margin:0 -22px;padding:2px 22px 4px;} .pf-badges::-webkit-scrollbar{display:none;}
+  .pf-badge{flex:0 0 auto;width:104px;background:#fff;border:1px solid rgba(139,116,181,.1);border-radius:16px;padding:14px 8px;text-align:center;}
+  .pb-ic{width:46px;height:46px;border-radius:14px;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:23px;} .pb-t{display:block;font-size:11.5px;font-weight:800;color:var(--ink);margin-top:9px;}
+  .pf-delacct{display:flex;align-items:center;gap:12px;width:100%;border:none;background:#fff;border:1px solid rgba(224,86,122,.18);border-radius:16px;padding:14px;font-family:inherit;font-size:15px;font-weight:800;color:#e0567a;cursor:pointer;text-align:left;} .pf-delacct:active{background:#fdf0f3;}
+  .pf-delacct .pf-ic{background:#fdecec;color:#e0567a;}
+  /* sub-sheet head */
+  .ss-head{display:flex;align-items:center;gap:10px;margin:-2px 0 16px;}
+  .ss-back{width:36px;height:36px;border:none;background:#f1ecf8;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#7a68ad;cursor:pointer;flex-shrink:0;} .ss-back svg{width:19px;height:19px;}
+  .ss-title{font-size:19px;font-weight:800;letter-spacing:-.3px;color:var(--ink);}
+  /* edit profile */
+  .ep-fld{margin-bottom:14px;} .ep-fld label{display:block;font-size:12px;font-weight:800;color:#8a8296;margin:0 2px 7px;}
+  .ep-fld input{width:100%;border:none;background:#f7f4fb;border-radius:14px;padding:14px 15px;font-family:inherit;font-size:14.5px;color:var(--ink);border:1px solid rgba(139,116,181,.14);box-sizing:border-box;}
+  .ep-fld input:focus{outline:none;border-color:#9b8bc4;}
+  .ep-save,.doc-agree{width:100%;border:none;cursor:pointer;font-family:inherit;margin-top:8px;background:linear-gradient(155deg,#b0a2d8,#9b8bc4);color:#fff;font-size:15px;font-weight:800;padding:15px;border-radius:16px;}
+  .ep-save:active,.doc-agree:active{transform:scale(.99);}
+  /* settings */
+  .set-sec{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#a99fbb;margin:16px 2px 9px;} .set-sec:first-of-type{margin-top:4px;}
+  .set-row{display:flex;align-items:center;gap:13px;background:#f7f4fb;border-radius:14px;padding:13px 15px;margin-bottom:9px;}
+  .set-row.rowtap{cursor:pointer;}
+  .set-ic{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;} .set-ic svg{width:19px;height:19px;}
+  .set-t{flex:1;font-size:14.5px;font-weight:700;color:var(--ink);} .set-val{font-size:13px;font-weight:700;color:#9a8fb3;}
+  .pf-rchev{color:#c3bad4;display:flex;}
+  .tgl{width:46px;height:28px;border-radius:16px;background:#ded6ec;position:relative;cursor:pointer;flex-shrink:0;transition:background .18s;}
+  .tgl i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .18s;}
+  .tgl.on{background:linear-gradient(150deg,#b0a2d8,#9b8bc4);} .tgl.on i{transform:translateX(18px);}
+  /* help */
+  .help-intro{font-size:13.5px;font-weight:600;color:var(--muted);line-height:1.5;margin:2px 2px 18px;}
+  .help-actions{display:flex;gap:11px;margin-bottom:8px;}
+  .help-act{flex:1;border:none;cursor:pointer;font-family:inherit;background:#fff;border-radius:18px;padding:15px 8px 13px;text-align:center;border:1px solid rgba(139,116,181,.1);display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .12s;}
+  .help-act:active{transform:scale(.97);}
+  .help-act .ha-ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;} .help-act .ha-ic svg{width:23px;height:23px;}
+  .help-act .ha-t{font-size:12px;font-weight:800;color:var(--ink);} .help-act .ha-s{font-size:10px;font-weight:600;color:#a99fbb;margin-top:-3px;}
+  .faq{background:#fff;border:1px solid rgba(139,116,181,.1);border-radius:14px;margin-bottom:10px;overflow:hidden;}
+  .faq-q{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer;}
+  .faq-q svg{width:17px;height:17px;color:#b3a6cc;transition:transform .2s;flex-shrink:0;} .faq.open .faq-q svg{transform:rotate(180deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;} .faq-a p{margin:0;padding:0 16px 14px;font-size:13px;line-height:1.55;color:#8a8296;font-weight:500;}
+  .help-ver{text-align:center;font-size:12px;color:#b3aac2;font-weight:700;margin-top:20px;}
+  /* docs */
+  .doc-meta{font-size:12px;font-weight:700;color:#b3aac2;margin:-6px 2px 14px;}
+  .doc-body{font-size:13.5px;line-height:1.6;color:#6c6478;font-weight:500;} .doc-body p{margin:0 0 13px;}
+  .doc-h{font-size:14.5px;font-weight:800;color:var(--ink);margin:18px 0 7px;} .doc-foot{margin-top:18px;font-weight:700;color:#8a8296;}
+  /* invite */
+  .fi-hero{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;background:linear-gradient(160deg,#efe9f8,#e3d8f4);border-radius:22px;padding:24px 20px;margin-bottom:18px;}
+  .fi-hero-ic{width:58px;height:58px;border-radius:18px;background:#fff;color:#8574b5;display:flex;align-items:center;justify-content:center;} .fi-hero-ic svg{width:28px;height:28px;}
+  .fi-hero-t{font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.3px;} .fi-hero-s{font-size:12.5px;font-weight:600;color:#7d6fa6;line-height:1.5;}
+  .fi-lbl{font-size:11px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#a99fbb;margin:4px 2px 9px;}
+  .fi-chip{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid rgba(139,116,181,.12);border-radius:14px;padding:13px 14px;margin-bottom:11px;}
+  .fi-chip-v{flex:1;min-width:0;font-size:14px;font-weight:800;color:var(--ink);letter-spacing:.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .fi-chip-c{width:34px;height:34px;border-radius:10px;border:none;background:#f1ecf8;color:#7a68ad;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;} .fi-chip-c svg{width:17px;height:17px;}
+  .fi-share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:none;cursor:pointer;font-family:inherit;margin-top:6px;background:linear-gradient(155deg,#b0a2d8,#9b8bc4);color:#fff;font-size:15px;font-weight:800;padding:15px;border-radius:16px;} .fi-share svg{width:18px;height:18px;}
+  /* children */
+  .ch-card{display:flex;align-items:center;gap:13px;background:#fff;border:1px solid #efeaf5;border-radius:18px;padding:13px;margin-bottom:12px;}
+  .ch-av{width:52px;height:52px;border-radius:15px;flex:0 0 auto;background:#e7e1f4;display:flex;align-items:center;justify-content:center;font-size:24px;}
+  .ch-name{font-size:15.5px;font-weight:700;color:var(--ink);} .ch-meta{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:2px;}
+  .ch-add{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:4px;padding:15px;border-radius:18px;border:2px dashed #cdc0e4;background:#faf7fd;color:#7a68ad;font-size:14.5px;font-weight:700;cursor:pointer;} .ch-add svg{width:19px;height:19px;}
+  /* full-screen sub-pages */
+  #ftHelp .pf-sheet,#ftSet .pf-sheet,#ftTerms .pf-sheet,#ftPrivacy .pf-sheet{top:0;bottom:0;height:100%;max-height:none;border-radius:46px;padding-top:48px;}
+  #ftHelp .grabber-x,#ftSet .grabber-x,#ftTerms .grabber-x,#ftPrivacy .grabber-x{display:none;}
+  /* logout confirm */
+  .lo-layer{position:absolute;inset:0;border-radius:inherit;overflow:hidden;z-index:61;visibility:hidden;}
+  .lo-layer.open{visibility:visible;}
+  .lo-bd{position:absolute;inset:0;background:rgba(35,22,12,.44);opacity:0;transition:opacity .26s;} .lo-layer.open .lo-bd{opacity:1;}
+  .lo-card{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 46px 46px;padding:24px 20px calc(22px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .32s cubic-bezier(.22,.9,.3,1);} .lo-layer.open .lo-card{transform:none;}
+  .lo-ic{width:52px;height:52px;border-radius:16px;background:#fdecec;color:#e0567a;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;} .lo-ic svg{width:25px;height:25px;}
+  .lo-t{font-size:17px;font-weight:800;color:var(--ink);text-align:center;} .lo-s{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 18px;line-height:1.45;}
+  .lo-act{display:flex;gap:10px;} .lo-act button{flex:1;padding:14px;border-radius:14px;border:none;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;}
+  .lo-keep{background:#f1ecf8;color:#6f5aa6;} .lo-go{background:#e0567a;color:#fff;}
 </style>
 </head>
 <body>
@@ -305,7 +418,7 @@
         <div class="content">
           <div class="header">
             <div class="greet">
-              <div class="avatar" style="background-image:url('https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop');background-size:cover;background-position:center"></div>
+              <div class="avatar" onclick="openProfileMenu()" style="background-image:url('https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop');background-size:cover;background-position:center;cursor:pointer"></div>
               <div>
                 <div class="hi">Hi, Emma</div>
                 <div class="date">Let's see what Lily's up to today</div>
@@ -381,7 +494,7 @@
         <div class="content">
           <div class="header">
             <div class="greet">
-              <div class="avatar" style="background-image:url('https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop');background-size:cover;background-position:center"></div>
+              <div class="avatar" onclick="openProfileMenu()" style="background-image:url('https://images.pexels.com/photos/415829/pexels-photo-415829.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop');background-size:cover;background-position:center;cursor:pointer"></div>
               <div>
                 <div class="hi">Hi, Emma</div>
                 <div class="date">Viewing Mark's shared memories</div>
@@ -611,6 +724,219 @@
 
       <div class="toast" id="toast"></div>
 
+      <!-- ===== account / profile ===== -->
+      <div class="pf-layer" id="pfMenu">
+        <div class="pf-bd" onclick="closeProfileMenu()"></div>
+        <div class="pf-pop">
+          <div class="pf-head">Account</div>
+          <button class="pf-item" onclick="openProfileSheet()"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></svg></span><span>My Profile</span></button>
+          <button class="pf-item" onclick="openChildrenFt()"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.1"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17.5" cy="9" r="2.3"/><path d="M16 14.4c2.2.2 4 1.8 4 4.1"/></svg></span><span>Children</span></button>
+          <button class="pf-item" onclick="openInviteFt()"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.4-5.2 5.5-5.2 1.3 0 2.5.4 3.4 1"/><path d="M18 8.5v5M20.5 11h-5"/></svg></span><span>Invite</span></button>
+          <button class="pf-item" onclick="openHelpFt()"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/><path d="M9.2 9.5a2.8 2.8 0 0 1 5.4.9c0 1.9-2.8 2.8-2.8 2.8M12 16.5h.01"/></svg></span><span>Help &amp; Support</span></button>
+          <button class="pf-item" onclick="openSettingsFt()"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><span>Settings</span></button>
+          <button class="pf-item" onclick="openTermsFt()"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M8.5 13h7M8.5 17h5"/></svg></span><span>Terms &amp; Conditions</span></button>
+          <button class="pf-item" onclick="openPrivacyFt()"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 7.7-7 9-4-1.3-7-4.7-7-9v-5L12 3z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Privacy Policy</span></button>
+          <div style="flex:1"></div>
+          <button class="pf-item danger" onclick="logoutFt()"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></span><span>Log Out</span></button>
+        </div>
+      </div>
+
+      <!-- My Profile -->
+      <div class="pf-sheet-layer" id="pfSheetFt">
+        <div class="pf-sheet-bd" onclick="document.getElementById('pfSheetFt').classList.remove('open')"></div>
+        <div class="pf-sheet">
+          <div class="grabber-x"><span></span></div>
+          <div class="pf-hero2">
+            <button class="pf-editbtn" onclick="openEditFt()" aria-label="Edit profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button>
+            <div class="pf-avwrap"><div class="pf-av">E</div><span class="pf-dot"></span></div>
+            <div class="pf-name2">Emma <span class="pf-vf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></div>
+            <span class="pf-tagpill">Parent</span>
+            <div class="pf-level">Mum to Lily · following Mark</div>
+            <div class="pf-bio">Tracking Lily’s milestones &amp; loving Mark’s shared memories 💜</div>
+            <div class="pf-stats">
+              <div class="pf-stat"><div class="ps-l">CHILDREN</div><div class="ps-v">2</div></div>
+              <div class="pf-stat"><div class="ps-l">MEMORIES</div><div class="ps-v">24</div></div>
+              <div class="pf-stat"><div class="ps-l">LIKES</div><div class="ps-v">58</div></div>
+            </div>
+          </div>
+          <div class="pf-sec">Interests</div>
+          <div class="pf-pills"><span class="pf-pill">Milestones</span><span class="pf-pill">Feeding</span><span class="pf-pill">Sleep</span><span class="pf-pill">Play</span></div>
+          <div class="pf-sec">Badges earned</div>
+          <div class="pf-badges">
+            <div class="pf-badge"><span class="pb-ic" style="background:#fff4d6;color:#c2931f">🏅</span><span class="pb-t">First Memory</span></div>
+            <div class="pf-badge"><span class="pb-ic" style="background:#ffe1ea;color:#d6567a">🔥</span><span class="pb-t">7-Day Streak</span></div>
+            <div class="pf-badge"><span class="pb-ic" style="background:#e2f5e8;color:#2fa96f">✅</span><span class="pb-t">Checklist Champ</span></div>
+            <div class="pf-badge"><span class="pb-ic" style="background:#daf0f7;color:#2b93b0">⭐</span><span class="pb-t">Super Parent</span></div>
+          </div>
+          <div class="pf-sec">Account</div>
+          <button class="pf-delacct" onclick="openDeleteAcctFt()"><span class="pf-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></span><span>Delete Account</span></button>
+        </div>
+      </div>
+
+      <!-- Edit Profile -->
+      <div class="pf-sheet-layer ss-layer" id="ftEdit">
+        <div class="pf-sheet-bd" onclick="document.getElementById('ftEdit').classList.remove('open')"></div>
+        <div class="pf-sheet">
+          <div class="grabber-x"><span></span></div>
+          <div class="ss-head"><button class="ss-back" onclick="document.getElementById('ftEdit').classList.remove('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Edit Profile</div></div>
+          <div class="ep-fld"><label>Full name</label><input value="Emma"></div>
+          <div class="ep-fld"><label>Email</label><input value="emma@example.com"></div>
+          <div class="ep-fld"><label>About you</label><input value="Parent"></div>
+          <button class="ep-save" onclick="document.getElementById('ftEdit').classList.remove('open');toast('Profile saved 💜')">Save changes</button>
+        </div>
+      </div>
+
+      <!-- Children -->
+      <div class="pf-sheet-layer ss-layer" id="ftChildren">
+        <div class="pf-sheet-bd" onclick="document.getElementById('ftChildren').classList.remove('open')"></div>
+        <div class="pf-sheet">
+          <div class="grabber-x"><span></span></div>
+          <div class="ss-head"><button class="ss-back" onclick="document.getElementById('ftChildren').classList.remove('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Children</div></div>
+          <div class="ch-card"><span class="ch-av">👧</span><div style="flex:1"><div class="ch-name">Lily</div><div class="ch-meta">Your child · 14 months</div></div></div>
+          <div class="ch-card"><span class="ch-av">👶</span><div style="flex:1"><div class="ch-name">Mark</div><div class="ch-meta">Shared by Agnes · View only</div></div></div>
+          <button class="ch-add" onclick="openJoinChild()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add child</button>
+        </div>
+      </div>
+
+      <!-- Join a shared child -->
+      <div class="pf-sheet-layer ss-layer" id="ftJoin">
+        <div class="pf-sheet-bd" onclick="document.getElementById('ftJoin').classList.remove('open')"></div>
+        <div class="pf-sheet">
+          <div class="grabber-x"><span></span></div>
+          <div class="ss-head"><button class="ss-back" onclick="document.getElementById('ftJoin').classList.remove('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Add a child</div></div>
+          <div class="fi-hero">
+            <span class="fi-hero-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.4-5.2 5.5-5.2 1.3 0 2.5.4 3.4 1"/><path d="M18 8.5v5M20.5 11h-5"/></svg></span>
+            <div class="fi-hero-t">Add or join a child</div>
+            <div class="fi-hero-s">Enter the invite code a parent shared with you to follow their child.</div>
+          </div>
+          <div class="ep-fld"><label>Invite code</label><input id="joinCode" placeholder="e.g. MARK-2K9F" autocomplete="off"></div>
+          <button class="ep-save" onclick="joinChild()">Join</button>
+        </div>
+      </div>
+
+      <!-- Invite -->
+      <div class="pf-sheet-layer ss-layer" id="ftInvite">
+        <div class="pf-sheet-bd" onclick="document.getElementById('ftInvite').classList.remove('open')"></div>
+        <div class="pf-sheet">
+          <div class="grabber-x"><span></span></div>
+          <div class="ss-head"><button class="ss-back" onclick="document.getElementById('ftInvite').classList.remove('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Invite Family</div></div>
+          <div class="fi-hero">
+            <span class="fi-hero-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.4-5.2 5.5-5.2 1.3 0 2.5.4 3.4 1"/><path d="M18 8.5v5M20.5 11h-5"/></svg></span>
+            <div class="fi-hero-t">Invite family to Lily’s journey</div>
+            <div class="fi-hero-s">Share this code so your partner and family can follow Lily’s memories &amp; milestones.</div>
+          </div>
+          <div class="fi-lbl">Invite code</div>
+          <div class="fi-chip"><span class="fi-chip-v" id="invCode">LILY-7H2K</span><button class="fi-chip-c" onclick="toast('Code copied ✨')" aria-label="Copy code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button></div>
+          <button class="fi-share" onclick="toast('Opening share sheet…')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v14"/></svg>Share invite</button>
+        </div>
+      </div>
+
+      <!-- Help & Support -->
+      <div class="pf-sheet-layer ss-layer" id="ftHelp">
+        <div class="pf-sheet-bd" onclick="document.getElementById('ftHelp').classList.remove('open')"></div>
+        <div class="pf-sheet">
+          <div class="grabber-x"><span></span></div>
+          <div class="ss-head"><button class="ss-back" onclick="document.getElementById('ftHelp').classList.remove('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Help &amp; Support</div></div>
+          <div class="help-intro">We’re here to help - reach out any time and we’ll get back to you quickly.</div>
+          <div class="help-actions">
+            <button class="help-act" onclick="toast('A specialist will chat with you shortly 💬')"><span class="ha-ic" style="background:color-mix(in srgb,#7a5fd0 14%,#fff);color:#7a5fd0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg></span><span class="ha-t">Chat with us</span><span class="ha-s">Instant reply</span></button>
+            <button class="help-act" onclick="toast('Opening your email app ✉️')"><span class="ha-ic" style="background:color-mix(in srgb,#5a9fc4 15%,#fff);color:#5a9fc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span><span class="ha-t">Email support</span><span class="ha-s">Within 24h</span></button>
+            <button class="help-act" onclick="toast('Calling support… 📞')"><span class="ha-ic" style="background:color-mix(in srgb,#39a876 15%,#fff);color:#39a876"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.4-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.8 2.1z"/></svg></span><span class="ha-t">Call us</span><span class="ha-s">9am–6pm</span></button>
+          </div>
+          <div class="set-sec">Popular questions</div>
+          <div class="faq"><div class="faq-q" onclick="toggleFaqFt(this)">How do I switch between my children?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a"><p>Use the name tabs at the top of Home to switch between Lily and any child shared with you, like Mark.</p></div></div>
+          <div class="faq"><div class="faq-q" onclick="toggleFaqFt(this)">Where are my memories stored?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a"><p>When you add a memory we ask to back it up to Google Drive or iCloud. If you decline, it’s saved on this device. You can change this anytime in Settings.</p></div></div>
+          <div class="faq"><div class="faq-q" onclick="toggleFaqFt(this)">How do I invite family?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div><div class="faq-a"><p>Open your profile and tap Invite. Share the code or link so your partner and family can follow Lily’s journey.</p></div></div>
+          <div class="help-ver">CuCu Parent · v1.0.0</div>
+        </div>
+      </div>
+
+      <!-- Settings -->
+      <div class="pf-sheet-layer ss-layer" id="ftSet">
+        <div class="pf-sheet-bd" onclick="document.getElementById('ftSet').classList.remove('open')"></div>
+        <div class="pf-sheet">
+          <div class="grabber-x"><span></span></div>
+          <div class="ss-head"><button class="ss-back" onclick="document.getElementById('ftSet').classList.remove('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Settings</div></div>
+          <div class="set-sec">Notifications</div>
+          <div class="set-row"><span class="set-ic" style="background:color-mix(in srgb,#7a5fd0 13%,#fff);color:#7a5fd0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.4a6 6 0 0 0-12 0c0 7-2.5 8-2.5 8h17S18 15.4 18 8.4"/><path d="M13.7 20.3a2 2 0 0 1-3.4 0"/></svg></span><span class="set-t">Push notifications</span><span class="tgl on" onclick="this.classList.toggle('on')"><i></i></span></div>
+          <div class="set-row"><span class="set-ic" style="background:color-mix(in srgb,#e0955a 15%,#fff);color:#e0955a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9.5V13l2.6 1.6"/><path d="M5 3.2 2.4 5.8M19 3.2l2.6 2.6"/></svg></span><span class="set-t">Milestone reminders</span><span class="tgl on" onclick="this.classList.toggle('on')"><i></i></span></div>
+          <div class="set-row"><span class="set-ic" style="background:color-mix(in srgb,#5a9fc4 15%,#fff);color:#5a9fc4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6 8.5-6"/></svg></span><span class="set-t">Email updates</span><span class="tgl" onclick="this.classList.toggle('on')"><i></i></span></div>
+          <div class="set-sec">Backup</div>
+          <div class="set-row rowtap" onclick="toast('Backup settings')"><span class="set-ic" style="background:color-mix(in srgb,#39a876 14%,#fff);color:#39a876"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.6-1.5A3.75 3.75 0 0 1 18 18z"/><path d="M12 11v6M9.5 13.3 12 10.8l2.5 2.5"/></svg></span><span class="set-t">Memory backup</span><span class="set-val">On device</span><span class="pf-rchev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
+          <div class="set-sec">Preferences</div>
+          <div class="set-row rowtap" onclick="toast('Language')"><span class="set-ic" style="background:color-mix(in srgb,#39a876 14%,#fff);color:#39a876"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.5 2.6 3.6 6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-6-3.6-9s1.1-6.4 3.6-9z"/></svg></span><span class="set-t">Language</span><span class="set-val">English</span><span class="pf-rchev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
+          <div class="set-row rowtap" onclick="toast('Units')"><span class="set-ic" style="background:color-mix(in srgb,#c9792e 15%,#fff);color:#c9792e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.3" y="8" width="19.4" height="8" rx="2"/><path d="M6.5 8v3M10 8v4M13.5 8v3M17 8v4"/></svg></span><span class="set-t">Units</span><span class="set-val">Metric · kg, cm</span><span class="pf-rchev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span></div>
+        </div>
+      </div>
+
+      <!-- Terms -->
+      <div class="pf-sheet-layer ss-layer" id="ftTerms">
+        <div class="pf-sheet-bd" onclick="document.getElementById('ftTerms').classList.remove('open')"></div>
+        <div class="pf-sheet">
+          <div class="grabber-x"><span></span></div>
+          <div class="ss-head"><button class="ss-back" onclick="document.getElementById('ftTerms').classList.remove('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Terms &amp; Conditions</div></div>
+          <div class="doc-meta">Last updated 1 October 2026</div>
+          <div class="doc-body">
+            <p>Welcome to CuCu Parent. By creating an account and using the app, you agree to these Terms &amp; Conditions. Please read them carefully.</p>
+            <div class="doc-h">1. Using the app</div>
+            <p>CuCu Parent helps you record milestones, memories, feeding, sleep and other moments of your child’s early years. You’re responsible for the accuracy of the information you add and for keeping your login details safe.</p>
+            <div class="doc-h">2. Your content</div>
+            <p>Photos, notes and milestones you add stay yours. We only use them to provide the features you see in the app - showing your memories, tracking progress and giving you helpful suggestions. We never sell your content.</p>
+            <div class="doc-h">3. Guidance, not medical advice</div>
+            <p>Milestone ranges and tips are for general guidance only and are not a substitute for professional medical advice. Always speak to your paediatrician about any concerns regarding your child’s health or development.</p>
+            <div class="doc-h">4. Account &amp; cancellation</div>
+            <p>You can stop using CuCu Parent at any time and request deletion of your data from Settings. Some information may be kept where the law requires.</p>
+            <p class="doc-foot">Questions? Reach us any time through Help &amp; Support.</p>
+          </div>
+          <button class="doc-agree" onclick="document.getElementById('ftTerms').classList.remove('open')">I understand</button>
+        </div>
+      </div>
+
+      <!-- Privacy -->
+      <div class="pf-sheet-layer ss-layer" id="ftPrivacy">
+        <div class="pf-sheet-bd" onclick="document.getElementById('ftPrivacy').classList.remove('open')"></div>
+        <div class="pf-sheet">
+          <div class="grabber-x"><span></span></div>
+          <div class="ss-head"><button class="ss-back" onclick="document.getElementById('ftPrivacy').classList.remove('open')"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Privacy Policy</div></div>
+          <div class="doc-meta">Last updated 1 October 2026</div>
+          <div class="doc-body">
+            <p>Your family’s privacy matters to us. This policy explains what we collect, why, and the control you have.</p>
+            <div class="doc-h">What we collect</div>
+            <p>Your account details (name, email), your children’s profiles (name, date of birth), and the memories, milestones and activities you choose to add.</p>
+            <div class="doc-h">Why we collect it</div>
+            <p>To run the features you use - saving memories, tracking milestones, personalising tips and keeping your data in sync across your devices.</p>
+            <div class="doc-h">How it’s protected</div>
+            <p>Your data is encrypted in transit and at rest. Only you can see your children’s profiles and memories unless you choose to share them.</p>
+            <div class="doc-h">Your choices</div>
+            <p>You can view, edit or delete your data at any time from Settings, and control notifications and email updates there too.</p>
+            <p class="doc-foot">Want a copy of your data or have a question? Contact us through Help &amp; Support.</p>
+          </div>
+          <button class="doc-agree" onclick="document.getElementById('ftPrivacy').classList.remove('open')">Got it</button>
+        </div>
+      </div>
+
+      <!-- Log out confirm -->
+      <div class="lo-layer" id="ftLogout">
+        <div class="lo-bd" onclick="document.getElementById('ftLogout').classList.remove('open')"></div>
+        <div class="lo-card">
+          <div class="lo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></div>
+          <div class="lo-t">Log out?</div>
+          <div class="lo-s">You’ll need to sign back in to see your children’s memories and milestones.</div>
+          <div class="lo-act"><button class="lo-keep" onclick="document.getElementById('ftLogout').classList.remove('open')">Stay</button><button class="lo-go" onclick="location.href='index.html'">Log out</button></div>
+        </div>
+      </div>
+
+      <!-- Delete account confirm -->
+      <div class="lo-layer" id="ftDelAcct">
+        <div class="lo-bd" onclick="document.getElementById('ftDelAcct').classList.remove('open')"></div>
+        <div class="lo-card">
+          <div class="lo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg></div>
+          <div class="lo-t">Delete account?</div>
+          <div class="lo-s">This permanently deletes your account, all children and their records. This can’t be undone.</div>
+          <div class="lo-act"><button class="lo-keep" onclick="document.getElementById('ftDelAcct').classList.remove('open')">Keep account</button><button class="lo-go" onclick="location.href='index.html'">Delete</button></div>
+        </div>
+      </div>
+
       <!-- own-child bottom nav -->
       <div class="nav-add" id="ownAdd" onclick="toast('Add for Lily')"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></div>
       <div class="bottom-nav" id="ownNav">
@@ -637,6 +963,24 @@
   </div>
 
 <script>
+  /* ===== account / profile menu (ported from main flow) ===== */
+  function openProfileMenu(){ document.getElementById('pfMenu').classList.add('open'); }
+  function closeProfileMenu(){ document.getElementById('pfMenu').classList.remove('open'); }
+  function ftOpenSheet(id){ closeProfileMenu(); document.getElementById(id).classList.add('open'); }
+  function openProfileSheet(){ ftOpenSheet('pfSheetFt'); }
+  function openEditFt(){ document.getElementById('ftEdit').classList.add('open'); }
+  function openChildrenFt(){ ftOpenSheet('ftChildren'); }
+  function openInviteFt(){ ftOpenSheet('ftInvite'); }
+  function openHelpFt(){ ftOpenSheet('ftHelp'); }
+  function openSettingsFt(){ ftOpenSheet('ftSet'); }
+  function openTermsFt(){ ftOpenSheet('ftTerms'); }
+  function openPrivacyFt(){ ftOpenSheet('ftPrivacy'); }
+  function logoutFt(){ closeProfileMenu(); document.getElementById('ftLogout').classList.add('open'); }
+  function openDeleteAcctFt(){ document.getElementById('ftDelAcct').classList.add('open'); }
+  function toggleFaqFt(q){ var f=q.parentNode; var open=f.classList.toggle('open'); var a=f.querySelector('.faq-a'); if(a) a.style.maxHeight=open?(a.scrollHeight+'px'):'0'; }
+  function openJoinChild(){ document.getElementById('ftJoin').classList.add('open'); }
+  function joinChild(){ var el=document.getElementById('joinCode'); var v=(el.value||'').trim(); if(!v){ toast('Enter a code'); return; } el.value=''; document.getElementById('ftJoin').classList.remove('open'); toast('Request sent \u2014 waiting for the parent to approve.'); }
+
   function openSwitch(){ var l=document.getElementById('swLayer'); if(l) l.classList.add('open'); }
   function closeSwitch(){ var l=document.getElementById('swLayer'); if(l) l.classList.remove('open'); }
   function showPage(id){ document.querySelectorAll('.page').forEach(function(p){ p.classList.toggle('show', p.id===id); }); var sc=document.querySelector('.scroll'); if(sc) sc.scrollTop=0; }
