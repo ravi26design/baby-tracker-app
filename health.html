@@ -260,7 +260,11 @@
   #countryPick .cp-check{width:23px;height:23px;color:#7a5fd0;display:none;flex-shrink:0;}
   #countryPick .cp-item.sel .cp-check{display:block;}
   #countryPick .cp-item.sel .cp-tag{display:none;}
-  #countryPick .cp-empty{text-align:center;color:var(--muted);font-size:13.5px;font-weight:600;padding:30px 0;}
+  #countryPick .cp-empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:36px 26px 20px;}
+  #countryPick .cp-empty-ic{width:72px;height:72px;border-radius:50%;background:color-mix(in srgb,#9b8bc4 13%,#fff);color:#8574b5;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+  #countryPick .cp-empty-ic svg{width:31px;height:31px;}
+  #countryPick .cp-empty-t{font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
+  #countryPick .cp-empty-s{font-size:13px;font-weight:600;color:var(--muted);margin-top:6px;line-height:1.5;max-width:220px;}
   .vac-tabs{display:flex;gap:7px;margin-bottom:12px;}
   .vac-tab{flex:1;padding:9px 4px;border-radius:20px;font-size:10.5px;font-weight:800;border:none;cursor:pointer;font-family:inherit;transition:all .12s;}
   .vac{padding:13px 14px;border-radius:18px;background:#fff;border:1.5px solid rgba(139,116,181,.2);margin-bottom:11px;}
@@ -1211,7 +1215,7 @@
     q=(q||'').trim().toLowerCase();
     var list=COUNTRIES.filter(function(c){ return c[1].toLowerCase().indexOf(q)>=0; });
     var box=document.getElementById('countryList');
-    if(!list.length){ box.innerHTML='<div class="cp-empty">No countries found</div>'; return; }
+    if(!list.length){ box.innerHTML='<div class="cp-empty"><span class="cp-empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.4-3.4"/><path d="M8.5 11h5"/></svg></span><div class="cp-empty-t">No countries found</div><div class="cp-empty-s">Try a different spelling or search for another country.</div></div>'; return; }
     box.innerHTML=list.map(function(c){
       var sel=c[1]===SELECTED_COUNTRY?' sel':'';
       return '<button class="cp-item'+sel+'" onclick="pickCountry(this.getAttribute(\'data-c\'))" data-c="'+c[1].replace(/"/g,'&quot;')+'"><span class="cp-flag">'+c[0]+'</span><span class="cp-nm">'+c[1]+'</span><span class="cp-tag">Soon</span><svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
