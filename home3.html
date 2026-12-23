@@ -3646,11 +3646,12 @@
       var iso=(document.getElementById('acDobVal').value||'').trim();
       var dob=iso?acAgeFromDob(iso):'';
       if(AC.edit){
-        var c=CHILDREN[AC.edit], d=HM_DATA[AC.edit];
+        var editKey=AC.edit;
+        var c=CHILDREN[editKey], d=HM_DATA[editKey];
         if(c){ c.name=name; if(iso){ c.dob=iso; c.age=dob; } c.emoji=AC.emoji; c.photo=AC.photo||''; var stage=((c.breed||'').split('•')[1]||'Toddler').trim(); c.breed=(AC.gender||'')+' • '+stage; }
         if(d){ d.blood=AC.blood; d.allergies=AC.allergies.slice(); }
         addChildHide(); childrenRefresh();
-        if(CURRENT_KEY===AC.edit){ try{ hmLoadChildData(CURRENT_KEY); }catch(e){} }
+        if(CURRENT_KEY===editKey){ try{ hmLoadChildData(CURRENT_KEY); }catch(e){} }
         hToast('Child updated ✓');
       } else {
         var key='child'+Date.now();
