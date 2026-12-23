@@ -3494,6 +3494,7 @@
       var days=[],years=[],i; for(i=1;i<=31;i++) days.push(i); for(i=now.getFullYear()-5;i<=now.getFullYear();i++) years.push(i); HMD_YEARS=years;
       acdpItems('hmdpDay',days); acdpItems('hmdpMon',ACDP_MONTHS); acdpItems('hmdpYear',years);
       var _hs=document.getElementById('hmSheet'), _ds=document.getElementById('hmDateSheet'); if(_hs&&_ds) _hs.appendChild(_ds);
+      var _hh=_ds.querySelector('.acdp-h'); if(_hh) _hh.textContent=(which==='vax')?'Administration date':'Select date';
       _ds.classList.add('open');
       setTimeout(function(){ acdpScrollTo('hmdpDay',HMD.d-1); acdpScrollTo('hmdpMon',HMD.m); acdpScrollTo('hmdpYear',Math.max(0,years.indexOf(HMD.y))); hmdpMark(); hmdpAttach(); },30);
     }
@@ -3501,6 +3502,7 @@
     function hmDateDone(){
       var iso=HMD.y+'-'+('0'+(HMD.m+1)).slice(-2)+'-'+('0'+HMD.d).slice(-2), txt=hmDateTxt(HMD.d,HMD.m,HMD.y);
       if(HMD.which==='vdoc'){ if(HM_VISIT_DOCS[HM_VDATE_I]){ HM_VISIT_DOCS[HM_VDATE_I].docDate=txt; HM_VISIT_DOCS[HM_VDATE_I].docIso=iso; } hmVRenderDocs(); hmDateClose(); return; }
+      if(HMD.which==='vax'){ var vv=HM_VAX[HM_VAX_PENDING]; if(vv){ vv.done=true; vv.doneDate=txt; } renderHmVax(); if(HM_VAX_CUR===HM_VAX_PENDING) hmVaxFillSheet(); HM_VAX_PENDING=-1; hmDateClose(); hToast('Marked done ✓'); return; }
       HMD_DATES[HMD.which]={iso:iso,txt:txt};
       var f=document.getElementById(HMD_FIELD[HMD.which]); if(f){ var s=f.querySelector('.hm-date-tx'); if(s) s.textContent=txt; }
       hmDateClose();
@@ -4408,7 +4410,7 @@
           var col=v.done?'#36a578':cat.c;
           var ageShort=(v.age||'').replace(/\s*months?/i,' mo').replace(/\s*years?/i,' yr');
           html+='<div class="hm-vtl-item'+(v.done?' done':'')+'" style="--lc:'+col+'">'+
-            '<div class="hm-vtl-age">'+ageShort+'</div>'+
+            '<div class="hm-vtl-age">'+(v.done?'':ageShort)+'</div>'+
             '<div class="hm-vtl-rail">'+
               '<button class="hm-vchk'+(v.done?' done':'')+'" onclick="hmVaxToggle('+i+')">'+(v.done?VX_CHK:'')+'</button>'+
             '</div>'+
@@ -4429,7 +4431,16 @@
       if(v.done){ var dt=(v.doneDate||v.date); return [dt, rem].filter(Boolean).join(' · '); }
       return rem || 'Not recorded yet';
     }
-    function hmVaxToggle(i){ var v=HM_VAX[i]; v.done=!v.done; if(v.done && !v.doneDate){ v.doneDate=hmTodayStr(); } renderHmVax(); if(HM_VAX_CUR===i) hmVaxFillSheet(); hToast(v.done?'Marked done ✓':'Marked as due'); }
+    var HM_VAX_PENDING=-1;
+    function hmVaxToggle(i){
+      var v=HM_VAX[i];
+      if(v.done){ v.done=false; renderHmVax(); if(HM_VAX_CUR===i) hmVaxFillSheet(); hToast('Marked as due'); return; }
+      // marking done - pick the administration date (defaults to Today)
+      HM_VAX_PENDING=i;
+      if(v.doneDate){ var pd=Date.parse(v.doneDate); if(!isNaN(pd)){ var d=new Date(pd); HMD_DATES['vax']={iso:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),txt:v.doneDate}; } else { delete HMD_DATES['vax']; } }
+      else { delete HMD_DATES['vax']; }
+      hmDateOpen('vax');
+    }
     /* ---- Searchable country dropdown (shared with Community & Vaccinations) ---- */
     var SELECTED_COUNTRY='India';
     var COUNTRIES=[['🇬🇧','United Kingdom'],['🇺🇸','United States'],['🇮🇳','India'],['🇨🇦','Canada'],['🇦🇺','Australia'],['🇮🇪','Ireland'],['🇳🇿','New Zealand'],['🇸🇬','Singapore'],['🇿🇦','South Africa'],['🇦🇪','United Arab Emirates'],['🇩🇪','Germany'],['🇫🇷','France'],['🇪🇸','Spain'],['🇮🇹','Italy'],['🇳🇱','Netherlands'],['🇸🇪','Sweden'],['🇳🇴','Norway'],['🇩🇰','Denmark'],['🇫🇮','Finland'],['🇵🇹','Portugal'],['🇵🇱','Poland'],['🇨🇭','Switzerland'],['🇧🇪','Belgium'],['🇦🇹','Austria'],['🇧🇷','Brazil'],['🇲🇽','Mexico'],['🇦🇷','Argentina'],['🇯🇵','Japan'],['🇰🇷','South Korea'],['🇨🇳','China'],['🇭🇰','Hong Kong'],['🇵🇭','Philippines'],['🇲🇾','Malaysia'],['🇮🇩','Indonesia'],['🇹🇭','Thailand'],['🇻🇳','Vietnam'],['🇵🇰','Pakistan'],['🇧🇩','Bangladesh'],['🇱🇰','Sri Lanka'],['🇳🇵','Nepal'],['🇳🇬','Nigeria'],['🇰🇪','Kenya'],['🇬🇭','Ghana'],['🇪🇬','Egypt'],['🇸🇦','Saudi Arabia'],['🇶🇦','Qatar'],['🇹🇷','Turkey'],['🇬🇷','Greece'],['🇮🇱','Israel']];
