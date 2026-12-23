@@ -104,8 +104,8 @@
   .al-meta{width:66px;flex:0 0 66px;text-align:right;padding:2px 10px 0 0;}
   .al-age{font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;line-height:1.25;}
   .al-date{font-size:11px;font-weight:600;color:var(--muted);margin-top:3px;line-height:1.2;}
-  .titem .tnode{width:26px;height:26px;flex:0 0 26px;background:#6f9e86;color:#263029;font-size:0;margin-top:2px;}
-  .titem .tnode svg{width:13px;height:13px;fill:currentColor;}
+  .titem .tnode{width:34px;height:34px;flex:0 0 34px;background:color-mix(in srgb,var(--nc,#8574b5) 15%,#fff);color:var(--nc,#8574b5);font-size:0;margin-top:1px;border:2px solid color-mix(in srgb,var(--nc,#8574b5) 34%,#fff);box-shadow:none;}
+  .titem .tnode svg{width:16px;height:16px;stroke-linecap:round;stroke-linejoin:round;}
   .titem::before{left:79px;top:4px;bottom:-18px;background:#cbb0a6;}
   .titem:last-child::before{display:block;bottom:auto;height:30px;}
   .titem .tcontent{margin-left:14px;}
@@ -1072,27 +1072,46 @@
   }
   /* ---- Shared timeline: green heart node + time meta + photo-top card (match main flow) ---- */
   (function(){
-    var HEART='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg>';
+    var HEART='<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 21s-7-4.3-9.5-8.5C.9 9.6 2.2 6 5.5 6 7.4 6 8.9 7 12 9.8 15.1 7 16.6 6 18.5 6c3.3 0 4.6 3.6 3 6.5C19 16.7 12 21 12 21z"/></svg>';
+    var SMILE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 14c.9 1.2 2.1 1.9 3.5 1.9s2.6-.7 3.5-1.9"/><path d="M9 9.5h.01M15 9.5h.01"/></svg>';
+    // each memory gets a distinct pastel-accent milestone icon, like the main flow listing
+    var MEM={
+      'first giggle':['#e0955a',SMILE],
+      'sitting up':['#39a876','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V6.5"/><path d="m6.5 12 5.5-5.5 5.5 5.5"/></svg>'],
+      'bath time':['#5a9fc4','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s5.5 6 5.5 9.8A5.5 5.5 0 0 1 6.5 12.8C6.5 9 12 3 12 3z"/></svg>'],
+      'first tastes':['#e0a51f','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11h15a7.5 7.5 0 0 1-15 0z"/><path d="M12 11V3.5"/></svg>'],
+      'rolled over':['#8574b5','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 1 2.8 6.3"/><path d="M3.5 19.5v-5h5"/></svg>'],
+      'first smile':['#e0638f',SMILE],
+      'coming home':['#6070d8','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.2 12 4l8 7.2"/><path d="M6.2 10.3V20h11.6v-9.7"/></svg>']
+    };
     var AGE_DATE={'first giggle':['3 months','Oct 18, 2025'],'sitting up':['7 months','Feb 15, 2026'],'bath time':['5 months','Dec 20, 2025'],'first tastes':['6 months','Jan 15, 2026'],'rolled over':['4 months','Nov 20, 2025'],'first smile':['2 months','Sep 18, 2025'],'coming home':['Birth','Jul 15, 2025']};
-    document.querySelectorAll('.titem').forEach(function(it){
-      var node=it.querySelector('.tnode'); if(node){ node.innerHTML=HEART; node.style.background='#6f9e86'; }
+    var items=[];
+    document.querySelectorAll('#pg-shared .titem').forEach(function(it){
       var card=it.querySelector('.mcard'); if(!card) return;
       var title=card.querySelector('.mc-title'); var tt=title?title.textContent.toLowerCase():'';
-      var ad=null; for(var k in AGE_DATE){ if(tt.indexOf(k)>-1){ ad=AGE_DATE[k]; break; } }
-      var when=card.querySelector('.mc-when'); var whenTxt=when?when.textContent.trim():'';
-      if(when) when.parentNode.removeChild(when);
+      var ad=null, key=null; for(var k in AGE_DATE){ if(tt.indexOf(k)>-1){ ad=AGE_DATE[k]; key=k; break; } }
+      it._sortd = ad ? new Date(ad[1]).getTime() : 0;
+      var node=it.querySelector('.tnode');
+      if(node){ var m=(key&&MEM[key])?MEM[key]:['#8574b5',HEART]; node.innerHTML=m[1]; node.style.background=''; node.style.setProperty('--nc', m[0]); }
+      var when=card.querySelector('.mc-when'); if(when) when.parentNode.removeChild(when);
       if(!it.querySelector(':scope > .al-meta')){
         var meta=document.createElement('div'); meta.className='al-meta';
-        var age=ad?ad[0]:whenTxt, date=ad?ad[1]:'';
-        meta.innerHTML='<div class="al-age">'+age+'</div>';
+        meta.innerHTML='<div class="al-age">'+(ad?ad[0]:'')+'</div>';
         it.insertBefore(meta, it.firstChild);
       }
-      var title=card.querySelector('.mc-title'), menu=card.querySelector('.mc-menu');
-      if(title && menu && !(title.parentNode && title.parentNode.classList.contains('mc-titlerow'))){
+      var titleEl=card.querySelector('.mc-title'), menu=card.querySelector('.mc-menu');
+      if(titleEl && menu && !(titleEl.parentNode && titleEl.parentNode.classList.contains('mc-titlerow'))){
         var row=document.createElement('div'); row.className='mc-titlerow';
-        title.parentNode.insertBefore(row, title); row.appendChild(title); row.appendChild(menu);
+        titleEl.parentNode.insertBefore(row, titleEl); row.appendChild(titleEl); row.appendChild(menu);
       }
+      items.push(it);
     });
+    // one clean timeline, newest-first, so the ages run in order (match main flow listing)
+    items.sort(function(a,b){ return (b._sortd||0)-(a._sortd||0); });
+    var firstGroup=document.querySelector('#pg-shared .tgroup');
+    if(firstGroup){ items.forEach(function(it){ firstGroup.appendChild(it); }); firstGroup.style.display=''; }
+    document.querySelectorAll('#pg-shared .tgroup-label').forEach(function(l){ l.style.display='none'; });
+    document.querySelectorAll('#pg-shared .tgroup').forEach(function(g){ if(g!==firstGroup) g.style.display='none'; });
   })();
 </script>
 </body>
