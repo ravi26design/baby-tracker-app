@@ -1808,6 +1808,16 @@
       .chrow-nm{font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.1;}
       .chrow-sub{font-size:12px;font-weight:600;color:var(--muted);margin-top:2px;}
       /* Add a child — reference-aligned */
+      .ac-upav{display:inline-flex;align-items:center;gap:14px;border:none;background:none;cursor:pointer;font-family:inherit;padding:0;}
+      .ac-upav-img{width:60px;height:60px;border-radius:50%;background:#f3eff9;display:flex;align-items:center;justify-content:center;color:#9b8bc4;background-size:cover;background-position:center;overflow:hidden;border:2px dashed #cdc0e4;flex-shrink:0;}
+      .ac-upav-img svg{width:24px;height:24px;}
+      .ac-upav-img.has{border-style:solid;border-color:#e3daf6;}
+      .ac-upav-img.has svg{display:none;}
+      .ac-upav-tx{font-size:13.5px;font-weight:800;color:#7a68ad;}
+      .ac-relrow{display:flex;flex-wrap:wrap;gap:8px;}
+      .ac-relchip{border:1px solid rgba(139,116,181,.2);background:#fff;color:#7a68ad;border-radius:13px;padding:10px 15px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;transition:transform .12s,background .14s,color .14s,border-color .14s;}
+      .ac-relchip.on{background:linear-gradient(155deg,#b0a2d8,#9b8bc4);color:#fff;border-color:transparent;}
+      .ac-relchip:active{transform:scale(.96);}
       .ac-intro{margin-bottom:22px;}
       .ac-intro-h{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.3px;line-height:1.2;}
       .ac-intro-sub{font-size:13.5px;color:#8a8296;font-weight:500;margin-top:7px;line-height:1.45;}
@@ -2397,6 +2407,18 @@
           <div class="ac2-field">
             <div class="ac2-lbl">Invite code</div>
             <input class="ac2-in" id="acJoinCode" placeholder="e.g. MARK-2K9F" autocomplete="off" autocapitalize="characters" spellcheck="false" style="text-transform:uppercase;letter-spacing:.5px">
+          </div>
+          <div class="ac2-field">
+            <div class="ac2-lbl">Your photo <span class="ac2-opt">Optional</span></div>
+            <button type="button" class="ac-upav" onclick="document.getElementById('acShPhotoFile').click()">
+              <span class="ac-upav-img" id="acShPhotoImg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/></svg></span>
+              <span class="ac-upav-tx" id="acShPhotoTx">Add a photo</span>
+            </button>
+            <input type="file" id="acShPhotoFile" accept="image/*" style="display:none" onchange="acShPhoto(this)">
+          </div>
+          <div class="ac2-field">
+            <div class="ac2-lbl">Relation with child</div>
+            <div class="ac-relrow" id="acRelRow"></div>
           </div>
           <div class="ac2-privacy">
             <span class="ac2-privacy-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 2.5v5c0 4.3-3 7.4-7 8.6-4-1.2-7-4.3-7-8.6v-5z"/><path d="M9 11.8l2 2 4-4"/></svg></span>
@@ -3585,7 +3607,14 @@
       document.getElementById('acModeShared').style.display = own ? 'none' : '';
       var b=document.querySelector('#addChildSheet .hm-addf-save'); if(b) b.textContent = own ? 'Add Child' : 'Join Child';
     }
-    function addChildShow(mode){ acReset(null); acSyncTitle('Add a Child','Add Child'); acRenderAll(); var jc=document.getElementById('acJoinCode'); if(jc) jc.value=''; document.getElementById('acEditOnly').style.display='none'; document.getElementById('acIntro').style.display=''; acSetMode(mode==='shared'?'shared':'own'); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
+    /* Shared child — photo + relation */
+    var AC_RELATIONS=['Grandparent','Aunt / Uncle','Sibling','Family friend','Caregiver','Other'];
+    var AC_REL='', AC_SH_PHOTO='';
+    function acRenderRel(){ var el=document.getElementById('acRelRow'); if(!el) return; el.innerHTML=AC_RELATIONS.map(function(r){ return '<button type="button" class="ac-relchip'+(r===AC_REL?' on':'')+'" onclick="acPickRel(\''+r.replace(/'/g,'')+'\')">'+r+'</button>'; }).join(''); }
+    function acPickRel(r){ AC_REL=(AC_REL===r?'':r); acRenderRel(); }
+    function acShPhoto(inp){ var f=inp.files&&inp.files[0]; if(!f) return; var rd=new FileReader(); rd.onload=function(e){ AC_SH_PHOTO=e.target.result; var im=document.getElementById('acShPhotoImg'); im.classList.add('has'); im.style.backgroundImage='url('+e.target.result+')'; document.getElementById('acShPhotoTx').textContent='Change photo'; }; rd.readAsDataURL(f); inp.value=''; }
+    function acResetShared(){ AC_REL=''; AC_SH_PHOTO=''; acRenderRel(); var im=document.getElementById('acShPhotoImg'); if(im){ im.classList.remove('has'); im.style.backgroundImage=''; } var tx=document.getElementById('acShPhotoTx'); if(tx) tx.textContent='Add a photo'; }
+    function addChildShow(mode){ acReset(null); acSyncTitle('Add a Child','Add Child'); acRenderAll(); var jc=document.getElementById('acJoinCode'); if(jc) jc.value=''; acResetShared(); document.getElementById('acEditOnly').style.display='none'; document.getElementById('acIntro').style.display=''; acSetMode(mode==='shared'?'shared':'own'); var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
     function acEditShow(key){ acReset(key); acSyncTitle('Edit Child','Save Changes'); acRenderAll(); AC_MODE='own'; document.getElementById('acIntro').style.display='none'; document.getElementById('acEditOnly').style.display=''; document.getElementById('acModeOwn').style.display=''; document.getElementById('acModeShared').style.display='none'; var s=document.getElementById('addChildSheet'); s.classList.add('open'); var p=s.querySelector('.pf-sheet'); if(p) p.scrollTop=0; }
     function addChildHide(){ document.getElementById('addChildSheet').classList.remove('open'); AC=null; }
     function acRenderAvRow(){
