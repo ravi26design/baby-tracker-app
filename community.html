@@ -297,7 +297,7 @@
   .child-tabs{display:flex;gap:9px;margin:14px 0 16px;}
   .child-tabs:empty{display:none;}
   .child-tab{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:17px;border:none;cursor:pointer;
-    font-family:inherit;background:var(--card-bg);box-shadow:var(--shadow-soft),var(--ring);transition:transform .15s,box-shadow .2s;}
+    font-family:inherit;background:#fff;box-shadow:var(--shadow-soft),var(--ring);transition:transform .15s,box-shadow .2s;}
   .child-tab:active{transform:scale(.98);}
   .child-tab .ct-face{width:28px;height:28px;border-radius:50%;flex-shrink:0;overflow:hidden;font-size:16px;
     background:radial-gradient(circle at 45% 35%,#ffe0c0,#f3b481) center/cover no-repeat;display:flex;align-items:center;justify-content:center;}
@@ -1662,7 +1662,7 @@
           </div>
           <div class="dt-row geo-row" onclick="openCountry()">
             <span class="dtr-ic geo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.1 7 13 7 13s7-7.9 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></span>
-            <div class="dtr-info"><div class="dtr-t">My Geography</div><div class="dtr-s" id="geoSub">United Kingdom</div></div>
+            <div class="dtr-info"><div class="dtr-t">My Geography</div><div class="dtr-s" id="geoSub">India</div></div>
             <span class="dtr-chev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
           </div>
           <div class="mem-head"><span class="pn-sec" id="dtMemCount"></span><div class="mem-filter" id="memFilter"><button class="mem-chip sel" data-f="all" onclick="setMemFilter('all')">All</button><button class="mem-chip" data-f="online" onclick="setMemFilter('online')">Online</button></div></div>
@@ -2524,7 +2524,7 @@
       showToast(v?('Showing posts from your geography · '+USER_REGION+' 📍'):'Showing posts from all geographies');
     }
     /* ---- Searchable country dropdown (Coming soon) - shared by Community & Vaccinations ---- */
-    var SELECTED_COUNTRY='United Kingdom';
+    var SELECTED_COUNTRY='India';
     var COUNTRIES=[['🇬🇧','United Kingdom'],['🇺🇸','United States'],['🇮🇳','India'],['🇨🇦','Canada'],['🇦🇺','Australia'],['🇮🇪','Ireland'],['🇳🇿','New Zealand'],['🇸🇬','Singapore'],['🇿🇦','South Africa'],['🇦🇪','United Arab Emirates'],['🇩🇪','Germany'],['🇫🇷','France'],['🇪🇸','Spain'],['🇮🇹','Italy'],['🇳🇱','Netherlands'],['🇸🇪','Sweden'],['🇳🇴','Norway'],['🇩🇰','Denmark'],['🇫🇮','Finland'],['🇵🇹','Portugal'],['🇵🇱','Poland'],['🇨🇭','Switzerland'],['🇧🇪','Belgium'],['🇦🇹','Austria'],['🇧🇷','Brazil'],['🇲🇽','Mexico'],['🇦🇷','Argentina'],['🇯🇵','Japan'],['🇰🇷','South Korea'],['🇨🇳','China'],['🇭🇰','Hong Kong'],['🇵🇭','Philippines'],['🇲🇾','Malaysia'],['🇮🇩','Indonesia'],['🇹🇭','Thailand'],['🇻🇳','Vietnam'],['🇵🇰','Pakistan'],['🇧🇩','Bangladesh'],['🇱🇰','Sri Lanka'],['🇳🇵','Nepal'],['🇳🇬','Nigeria'],['🇰🇪','Kenya'],['🇬🇭','Ghana'],['🇪🇬','Egypt'],['🇸🇦','Saudi Arabia'],['🇶🇦','Qatar'],['🇹🇷','Turkey'],['🇬🇷','Greece'],['🇮🇱','Israel']];
     function openCountry(){ var s=document.getElementById('countrySearch'); s.value=''; renderCountries(''); document.getElementById('countryPick').classList.add('open'); setTimeout(function(){ s.focus(); },300); }
     function closeCountry(){ document.getElementById('countryPick').classList.remove('open'); }
@@ -2536,7 +2536,7 @@
       if(!list.length){ box.innerHTML='<div class="cp-empty"><span class="cp-empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.4-3.4"/><path d="M8.5 11h5"/></svg></span><div class="cp-empty-t">No countries found</div><div class="cp-empty-s">Try a different spelling or search for another country.</div></div>'; return; }
       box.innerHTML=list.map(function(c){
         var sel=c[1]===SELECTED_COUNTRY?' sel':'';
-        return '<button class="cp-item'+sel+'" onclick="pickCountry(this.getAttribute(\'data-c\'))" data-c="'+c[1].replace(/"/g,'&quot;')+'"><span class="cp-flag">'+c[0]+'</span><span class="cp-nm">'+c[1]+'</span><span class="cp-tag">Soon</span><svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
+        return '<button class="cp-item'+sel+'" onclick="pickCountry(this.getAttribute(\'data-c\'))" data-c="'+c[1].replace(/"/g,'&quot;')+'"><span class="cp-flag">'+c[0]+'</span><span class="cp-nm">'+c[1]+'</span><svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
       }).join('');
     }
     function pickCountry(name){

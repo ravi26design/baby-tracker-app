@@ -365,7 +365,7 @@
   .child-tabs{display:flex;gap:9px;margin:14px 0 16px;}
   .child-tabs:empty{display:none;}
   .child-tab{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:17px;border:none;cursor:pointer;
-    font-family:inherit;background:var(--card-bg);box-shadow:var(--shadow-soft),var(--ring);transition:transform .15s,box-shadow .2s;}
+    font-family:inherit;background:#fff;box-shadow:var(--shadow-soft),var(--ring);transition:transform .15s,box-shadow .2s;}
   .child-tab:active{transform:scale(.98);}
   .child-tab .ct-name{font-size:14px;font-weight:700;color:#8a8788;letter-spacing:-.2px;}
   .child-tab.active{background:linear-gradient(155deg,#b0a2d8,#9b8bc4);box-shadow:none;}
@@ -796,6 +796,15 @@
   .pf-rchev{color:#c3bad4;display:flex;}
   .pf-logout{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;border:none;cursor:pointer;font-family:inherit;background:#fdecec;color:#e0567a;font-size:15px;font-weight:800;padding:15px;border-radius:16px;margin-top:6px;box-shadow:inset 0 0 0 1px rgba(224,86,122,.2);transition:transform .12s;}
   .pf-logout:active{transform:scale(.99);}
+  /* logout confirm */
+  .lo-layer{position:absolute;inset:11px;border-radius:46px;overflow:hidden;z-index:80;visibility:hidden;pointer-events:none;}
+  .lo-layer.open{visibility:visible;pointer-events:auto;}
+  .lo-bd{position:absolute;inset:0;background:rgba(35,22,12,.44);opacity:0;transition:opacity .26s;} .lo-layer.open .lo-bd{opacity:1;}
+  .lo-card{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:26px 26px 0 0;padding:24px 20px calc(26px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .32s cubic-bezier(.22,.9,.3,1);} .lo-layer.open .lo-card{transform:none;}
+  .lo-ic{width:52px;height:52px;border-radius:16px;background:#fdecec;color:#e0567a;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;} .lo-ic svg{width:25px;height:25px;}
+  .lo-t{font-size:17px;font-weight:800;color:var(--ink);text-align:center;} .lo-s{font-size:13px;color:var(--muted);text-align:center;margin:6px 0 18px;line-height:1.45;}
+  .lo-act{display:flex;gap:10px;} .lo-act button{flex:1;padding:14px;border-radius:14px;border:none;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;}
+  .lo-keep{background:#f1ecf8;color:#6f5aa6;} .lo-go{background:#e0567a;color:#fff;}
   /* profile sub-sheets (edit / settings / help) */
   .ss-layer{z-index:60;}
   .ss-head{display:flex;align-items:center;gap:10px;margin:-2px 0 16px;}
@@ -2703,7 +2712,7 @@
               <div class="hm-pbar"><i id="hmvBar" style="width:78%"></i></div>
               <button class="hm-geo" onclick="openCountry()">
                 <span class="hm-geo-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.1 7 13 7 13s7-7.9 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></span>
-                <span class="hm-geo-tx"><span class="hm-geo-t">My Geography</span><span class="hm-geo-s" id="hmGeoVal">United Kingdom</span></span>
+                <span class="hm-geo-tx"><span class="hm-geo-t">My Geography</span><span class="hm-geo-s" id="hmGeoVal">India</span></span>
                 <svg class="hm-geo-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
               </button>
               <div class="hm-docfilter" id="hmVaxFilter" style="margin-top:14px">
@@ -2957,6 +2966,17 @@
       </div>
     </div>
 
+    <!-- logout confirm -->
+    <div class="lo-layer" id="hmLogout">
+      <div class="lo-bd" onclick="closeLogout()"></div>
+      <div class="lo-card">
+        <div class="lo-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></div>
+        <div class="lo-t">Log out?</div>
+        <div class="lo-s">You'll need to sign back in to see your children's health, memories and milestones.</div>
+        <div class="lo-act"><button class="lo-keep" onclick="closeLogout()">Stay</button><button class="lo-go" onclick="doLogout()">Log out</button></div>
+      </div>
+    </div>
+
     <!-- searchable country dropdown (shared with Community & Vaccinations) -->
     <div class="cp-layer" id="countryPick">
       <div class="cp-bd" onclick="closeCountry()"></div>
@@ -3071,7 +3091,9 @@
     function closeProfileMenu(){ document.getElementById('pfMenu').classList.remove('open'); }
     function openProfileSheet(){ closeProfileMenu(); document.getElementById('pfSheet').classList.add('open'); }
     function closeProfileSheet(){ document.getElementById('pfSheet').classList.remove('open'); }
-    function logout(){ window.location.href='onboarding.html'; }
+    function logout(){ if(typeof closeProfileMenu==='function') closeProfileMenu(); document.getElementById('hmLogout').classList.add('open'); }
+    function closeLogout(){ document.getElementById('hmLogout').classList.remove('open'); }
+    function doLogout(){ window.location.href='onboarding.html'; }
     function openDeleteAccount(){ var L=document.getElementById('delAcctLayer'); if(!L) return; L.style.display='block'; requestAnimationFrame(function(){ L.classList.add('open'); }); }
     function delAcctClose(){ var L=document.getElementById('delAcctLayer'); if(!L) return; L.classList.remove('open'); setTimeout(function(){ L.style.display='none'; },280); }
     function delAcctConfirm(){ delAcctClose(); hToast('Account deleted'); setTimeout(function(){ window.location.href='onboarding.html'; },700); }
@@ -4381,7 +4403,7 @@
     }
     function hmVaxToggle(i){ var v=HM_VAX[i]; v.done=!v.done; if(v.done && !v.doneDate){ v.doneDate=hmTodayStr(); } renderHmVax(); if(HM_VAX_CUR===i) hmVaxFillSheet(); hToast(v.done?'Marked done ✓':'Marked as due'); }
     /* ---- Searchable country dropdown (shared with Community & Vaccinations) ---- */
-    var SELECTED_COUNTRY='United Kingdom';
+    var SELECTED_COUNTRY='India';
     var COUNTRIES=[['🇬🇧','United Kingdom'],['🇺🇸','United States'],['🇮🇳','India'],['🇨🇦','Canada'],['🇦🇺','Australia'],['🇮🇪','Ireland'],['🇳🇿','New Zealand'],['🇸🇬','Singapore'],['🇿🇦','South Africa'],['🇦🇪','United Arab Emirates'],['🇩🇪','Germany'],['🇫🇷','France'],['🇪🇸','Spain'],['🇮🇹','Italy'],['🇳🇱','Netherlands'],['🇸🇪','Sweden'],['🇳🇴','Norway'],['🇩🇰','Denmark'],['🇫🇮','Finland'],['🇵🇹','Portugal'],['🇵🇱','Poland'],['🇨🇭','Switzerland'],['🇧🇪','Belgium'],['🇦🇹','Austria'],['🇧🇷','Brazil'],['🇲🇽','Mexico'],['🇦🇷','Argentina'],['🇯🇵','Japan'],['🇰🇷','South Korea'],['🇨🇳','China'],['🇭🇰','Hong Kong'],['🇵🇭','Philippines'],['🇲🇾','Malaysia'],['🇮🇩','Indonesia'],['🇹🇭','Thailand'],['🇻🇳','Vietnam'],['🇵🇰','Pakistan'],['🇧🇩','Bangladesh'],['🇱🇰','Sri Lanka'],['🇳🇵','Nepal'],['🇳🇬','Nigeria'],['🇰🇪','Kenya'],['🇬🇭','Ghana'],['🇪🇬','Egypt'],['🇸🇦','Saudi Arabia'],['🇶🇦','Qatar'],['🇹🇷','Turkey'],['🇬🇷','Greece'],['🇮🇱','Israel']];
     function openCountry(){ var s=document.getElementById('countrySearch'); s.value=''; renderCountries(''); document.getElementById('countryPick').classList.add('open'); setTimeout(function(){ s.focus(); },300); }
     function closeCountry(){ document.getElementById('countryPick').classList.remove('open'); }
@@ -4393,7 +4415,7 @@
       if(!list.length){ box.innerHTML='<div class="cp-empty"><span class="cp-empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.4-3.4"/><path d="M8.5 11h5"/></svg></span><div class="cp-empty-t">No countries found</div><div class="cp-empty-s">Try a different spelling or search for another country.</div></div>'; return; }
       box.innerHTML=list.map(function(c){
         var sel=c[1]===SELECTED_COUNTRY?' sel':'';
-        return '<button class="cp-item'+sel+'" onclick="pickCountry(this.getAttribute(\'data-c\'))" data-c="'+c[1].replace(/"/g,'&quot;')+'"><span class="cp-flag">'+c[0]+'</span><span class="cp-nm">'+c[1]+'</span><span class="cp-tag">Soon</span><svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
+        return '<button class="cp-item'+sel+'" onclick="pickCountry(this.getAttribute(\'data-c\'))" data-c="'+c[1].replace(/"/g,'&quot;')+'"><span class="cp-flag">'+c[0]+'</span><span class="cp-nm">'+c[1]+'</span><svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
       }).join('');
     }
     function pickCountry(name){

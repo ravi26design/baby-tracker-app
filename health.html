@@ -41,7 +41,7 @@
   .content{position:relative;z-index:2;padding:2px 20px 30px;}
   .h-title{font-size:24px;font-weight:800;letter-spacing:-.5px;margin:4px 2px 13px;}
   .child-tabs{display:flex;gap:9px;margin:0 2px 16px;}
-  .child-tab{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;padding:11px 10px;border-radius:16px;border:none;cursor:pointer;background:var(--card-bg);box-shadow:var(--shadow-soft),inset 0 0 0 1px rgba(139,116,181,.06);transition:transform .12s;font-family:inherit;}
+  .child-tab{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;padding:11px 10px;border-radius:16px;border:none;cursor:pointer;background:#fff;box-shadow:var(--shadow-soft),inset 0 0 0 1px rgba(139,116,181,.06);transition:transform .12s;font-family:inherit;}
   .child-tab:active{transform:scale(.98);}
   .child-tab .ct-name{font-size:14px;font-weight:800;color:#8a8788;letter-spacing:-.2px;white-space:nowrap;}
   .child-tab.active{background:linear-gradient(155deg,#b0a2d8,#9b8bc4);box-shadow:none;}
@@ -556,8 +556,8 @@
             </div>
             <div class="rc-body" id="vacBody">
               <button class="vac-country" onclick="openCountry()">
-                <span class="vc-flag" id="vcFlag">🇬🇧</span>
-                <span class="vc-tx"><span class="vc-lbl">Schedule country</span><span class="vc-val" id="vcVal">United Kingdom</span></span>
+                <span class="vc-flag" id="vcFlag">🇮🇳</span>
+                <span class="vc-tx"><span class="vc-lbl">Schedule country</span><span class="vc-val" id="vcVal">India</span></span>
                 <span class="vc-soon">Coming soon</span>
                 <svg class="vc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
               </button>
@@ -1205,7 +1205,7 @@
   function toggleVacMark(id){var v=VACCINES.find(function(x){return x.id===id;});if(v.done)return;vacMarkId=vacMarkId===id?null:id;vacMarkDate=TODAY;reminderEdit=null;renderVac();}
   function markVacDone(id){var d=document.getElementById('vacMarkInput').value.trim()||TODAY;VACCINES.find(function(x){return x.id===id;}).done=true;VACCINES.find(function(x){return x.id===id;}).doneDate=d;vacMarkId=null;renderVac();toast('Marked done ✓');}
   /* ---------- Searchable country dropdown (Coming soon) - shared with Community ---------- */
-  var SELECTED_COUNTRY='United Kingdom';
+  var SELECTED_COUNTRY='India';
   var COUNTRIES=[['🇬🇧','United Kingdom'],['🇺🇸','United States'],['🇮🇳','India'],['🇨🇦','Canada'],['🇦🇺','Australia'],['🇮🇪','Ireland'],['🇳🇿','New Zealand'],['🇸🇬','Singapore'],['🇿🇦','South Africa'],['🇦🇪','United Arab Emirates'],['🇩🇪','Germany'],['🇫🇷','France'],['🇪🇸','Spain'],['🇮🇹','Italy'],['🇳🇱','Netherlands'],['🇸🇪','Sweden'],['🇳🇴','Norway'],['🇩🇰','Denmark'],['🇫🇮','Finland'],['🇵🇹','Portugal'],['🇵🇱','Poland'],['🇨🇭','Switzerland'],['🇧🇪','Belgium'],['🇦🇹','Austria'],['🇧🇷','Brazil'],['🇲🇽','Mexico'],['🇦🇷','Argentina'],['🇯🇵','Japan'],['🇰🇷','South Korea'],['🇨🇳','China'],['🇭🇰','Hong Kong'],['🇵🇭','Philippines'],['🇲🇾','Malaysia'],['🇮🇩','Indonesia'],['🇹🇭','Thailand'],['🇻🇳','Vietnam'],['🇵🇰','Pakistan'],['🇧🇩','Bangladesh'],['🇱🇰','Sri Lanka'],['🇳🇵','Nepal'],['🇳🇬','Nigeria'],['🇰🇪','Kenya'],['🇬🇭','Ghana'],['🇪🇬','Egypt'],['🇸🇦','Saudi Arabia'],['🇶🇦','Qatar'],['🇹🇷','Turkey'],['🇬🇷','Greece'],['🇮🇱','Israel']];
   function flagFor(name){ for(var i=0;i<COUNTRIES.length;i++){ if(COUNTRIES[i][1]===name) return COUNTRIES[i][0]; } return '🌍'; }
   function openCountry(){ var s=document.getElementById('countrySearch'); s.value=''; renderCountries(''); document.getElementById('countryPick').classList.add('open'); setTimeout(function(){ s.focus(); },300); }
@@ -1218,7 +1218,7 @@
     if(!list.length){ box.innerHTML='<div class="cp-empty"><span class="cp-empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.4-3.4"/><path d="M8.5 11h5"/></svg></span><div class="cp-empty-t">No countries found</div><div class="cp-empty-s">Try a different spelling or search for another country.</div></div>'; return; }
     box.innerHTML=list.map(function(c){
       var sel=c[1]===SELECTED_COUNTRY?' sel':'';
-      return '<button class="cp-item'+sel+'" onclick="pickCountry(this.getAttribute(\'data-c\'))" data-c="'+c[1].replace(/"/g,'&quot;')+'"><span class="cp-flag">'+c[0]+'</span><span class="cp-nm">'+c[1]+'</span><span class="cp-tag">Soon</span><svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
+      return '<button class="cp-item'+sel+'" onclick="pickCountry(this.getAttribute(\'data-c\'))" data-c="'+c[1].replace(/"/g,'&quot;')+'"><span class="cp-flag">'+c[0]+'</span><span class="cp-nm">'+c[1]+'</span><svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
     }).join('');
   }
   function pickCountry(name){
