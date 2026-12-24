@@ -245,9 +245,12 @@
   #countryPick .cp-title{font-size:21px;font-weight:800;color:var(--ink);letter-spacing:-.5px;}
   #countryPick .cp-search{position:relative;margin:0 2px 8px;}
   #countryPick .cp-search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#a89fbb;}
-  #countryPick .cp-search input{width:100%;border:none;outline:none;background:#f4eff2;border-radius:16px;padding:14px 16px 14px 42px;font-family:inherit;font-size:15px;color:var(--ink);box-sizing:border-box;transition:background .15s;}
+  #countryPick .cp-search input{width:100%;border:none;outline:none;background:#f4eff2;border-radius:16px;padding:14px 42px 14px 42px;font-family:inherit;font-size:15px;color:var(--ink);box-sizing:border-box;transition:background .15s;}
   #countryPick .cp-search input:focus{background:#efe8f0;}
   #countryPick .cp-search input::placeholder{color:#b3adae;}
+  #countryPick .cp-clear{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:26px;height:26px;border:none;border-radius:50%;background:#dfeee6;color:#5f7a6d;display:none;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  #countryPick .cp-clear svg{position:static;width:13px;height:13px;transform:none;color:inherit;}
+  #countryPick .cp-search.has-text .cp-clear{display:flex;}
   #countryPick .cp-list{max-height:46vh;overflow-y:auto;padding:4px 0 4px;}
   #countryPick .cp-list::-webkit-scrollbar{display:none;}
   #countryPick .cp-item{display:flex;align-items:center;gap:14px;width:100%;border:none;background:none;font-family:inherit;cursor:pointer;text-align:left;padding:13px 10px;border-radius:15px;transition:background .12s;}
@@ -603,7 +606,7 @@
         <div class="vs-panel" style="padding:14px 18px 20px">
           <div class="vs-grab"></div>
           <div class="cp-head"><span class="cp-title">Select country</span></div>
-          <div class="cp-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input id="countrySearch" placeholder="Search countries" oninput="filterCountries()" autocomplete="off" /></div>
+          <div class="cp-search" id="cpSearchWrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input id="countrySearch" placeholder="Search countries" oninput="filterCountries();cpClearToggle()" autocomplete="off" /><button type="button" class="cp-clear" onclick="clearCountrySearch()" aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
           <div class="cp-list" id="countryList"></div>
         </div>
       </div>
@@ -1211,7 +1214,9 @@
   var SELECTED_COUNTRY='India';
   var COUNTRIES=[['🇬🇧','United Kingdom'],['🇺🇸','United States'],['🇮🇳','India'],['🇨🇦','Canada'],['🇦🇺','Australia'],['🇮🇪','Ireland'],['🇳🇿','New Zealand'],['🇸🇬','Singapore'],['🇿🇦','South Africa'],['🇦🇪','United Arab Emirates'],['🇩🇪','Germany'],['🇫🇷','France'],['🇪🇸','Spain'],['🇮🇹','Italy'],['🇳🇱','Netherlands'],['🇸🇪','Sweden'],['🇳🇴','Norway'],['🇩🇰','Denmark'],['🇫🇮','Finland'],['🇵🇹','Portugal'],['🇵🇱','Poland'],['🇨🇭','Switzerland'],['🇧🇪','Belgium'],['🇦🇹','Austria'],['🇧🇷','Brazil'],['🇲🇽','Mexico'],['🇦🇷','Argentina'],['🇯🇵','Japan'],['🇰🇷','South Korea'],['🇨🇳','China'],['🇭🇰','Hong Kong'],['🇵🇭','Philippines'],['🇲🇾','Malaysia'],['🇮🇩','Indonesia'],['🇹🇭','Thailand'],['🇻🇳','Vietnam'],['🇵🇰','Pakistan'],['🇧🇩','Bangladesh'],['🇱🇰','Sri Lanka'],['🇳🇵','Nepal'],['🇳🇬','Nigeria'],['🇰🇪','Kenya'],['🇬🇭','Ghana'],['🇪🇬','Egypt'],['🇸🇦','Saudi Arabia'],['🇶🇦','Qatar'],['🇹🇷','Turkey'],['🇬🇷','Greece'],['🇮🇱','Israel']];
   function flagFor(name){ for(var i=0;i<COUNTRIES.length;i++){ if(COUNTRIES[i][1]===name) return COUNTRIES[i][0]; } return '🌍'; }
-  function openCountry(){ var s=document.getElementById('countrySearch'); s.value=''; renderCountries(''); document.getElementById('countryPick').classList.add('open'); setTimeout(function(){ s.focus(); },300); }
+  function cpClearToggle(){ var w=document.getElementById('cpSearchWrap'), s=document.getElementById('countrySearch'); if(w) w.classList.toggle('has-text', !!(s&&s.value)); }
+  function clearCountrySearch(){ var s=document.getElementById('countrySearch'); s.value=''; cpClearToggle(); renderCountries(''); s.focus(); }
+  function openCountry(){ var s=document.getElementById('countrySearch'); s.value=''; cpClearToggle(); renderCountries(''); document.getElementById('countryPick').classList.add('open'); setTimeout(function(){ s.focus(); },300); }
   function closeCountry(){ document.getElementById('countryPick').classList.remove('open'); }
   function filterCountries(){ renderCountries(document.getElementById('countrySearch').value); }
   function requestGeo(){
