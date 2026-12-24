@@ -1120,6 +1120,9 @@
   .hm-geo-tx{flex:1;min-width:0;display:flex;flex-direction:column;}
   .hm-geo-t{font-size:15.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
   .hm-geo-s{font-size:13px;font-weight:600;color:#a99c92;margin-top:1px;}
+  .hm-geo-badge{display:inline-flex;align-items:center;gap:5px;flex-shrink:0;font-size:12.5px;font-weight:800;color:#2f9e6a;background:#e7f6ee;border-radius:20px;padding:5px 11px 5px 9px;letter-spacing:-.1px;}
+  .hm-geo-badge svg{width:14px;height:14px;}
+  .hm-geo-badge b{font-weight:800;}
   .hm-geo-chev{width:19px;height:19px;color:#cabfd0;flex-shrink:0;}
   .cp-layer{position:absolute;inset:11px;border-radius:46px;overflow:hidden;z-index:64;visibility:hidden;pointer-events:none;}
   .cp-layer.open{visibility:visible;pointer-events:auto;}
@@ -1152,7 +1155,10 @@
   .cp-layer .cp-empty-ic{width:72px;height:72px;border-radius:50%;background:color-mix(in srgb,#9b8bc4 13%,#fff);color:#8574b5;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
   .cp-layer .cp-empty-ic svg{width:31px;height:31px;}
   .cp-layer .cp-empty-t{font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.2px;}
-  .cp-layer .cp-empty-s{font-size:13px;font-weight:600;color:#a99c92;margin-top:6px;line-height:1.5;max-width:220px;}
+  .cp-layer .cp-empty-s{font-size:13px;font-weight:600;color:#a99c92;margin-top:6px;line-height:1.5;max-width:230px;}
+  .cp-layer .cp-request{display:inline-flex;align-items:center;gap:8px;margin-top:20px;border:none;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:800;color:#fff;background:linear-gradient(150deg,#b0a2d8,#9b8bc4);padding:13px 20px;border-radius:14px;max-width:100%;transition:transform .12s;}
+  .cp-layer .cp-request:active{transform:scale(.98);}
+  .cp-layer .cp-request svg{width:16px;height:16px;flex-shrink:0;}
   .hm-li{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid rgba(139,116,181,.055);}
   .hm-loadmore{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:12px;padding:12px;border:none;border-radius:13px;background:#f4f1fb;color:#8574b5;font-family:inherit;font-size:12.5px;font-weight:800;letter-spacing:-.1px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(139,116,181,.14);transition:transform .1s,background .14s;}
   .hm-loadmore:active{transform:scale(.99);}
@@ -2826,6 +2832,7 @@
               <button class="hm-geo" onclick="openCountry()">
                 <span class="hm-geo-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.1 7 13 7 13s7-7.9 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></span>
                 <span class="hm-geo-tx"><span class="hm-geo-t">My Geography</span><span class="hm-geo-s" id="hmGeoVal">India</span></span>
+                <span class="hm-geo-badge" id="hmGeoCount"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5.2 5.5-5.2s5.5 2.2 5.5 5.2"/><path d="M16 5.2a3 3 0 0 1 0 5.6M17.5 13.8c2.2.5 3.5 2.2 3.5 4.2"/></svg><b>128k</b></span>
                 <svg class="hm-geo-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
               </button>
               <div class="hm-pbar"><i id="hmvBar" style="width:78%"></i></div>
@@ -4605,24 +4612,36 @@
     function openCountry(){ var s=document.getElementById('countrySearch'); s.value=''; renderCountries(''); document.getElementById('countryPick').classList.add('open'); setTimeout(function(){ s.focus(); },300); }
     function closeCountry(){ document.getElementById('countryPick').classList.remove('open'); }
     function filterCountries(){ renderCountries(document.getElementById('countrySearch').value); }
+    function requestGeo(){
+      var q=(document.getElementById('countrySearch').value||'').trim(); if(!q) return;
+      var box=document.getElementById('countryList');
+      box.innerHTML='<div class="cp-empty"><span class="cp-empty-ic" style="background:#e7f6ee;color:#2f9e6a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div class="cp-empty-t">Request sent</div><div class="cp-empty-s">Thanks! We\u2019ll review \u201c'+q.replace(/</g,'&lt;')+'\u201d and add it to the list soon.</div></div>';
+      hToast('Thanks - we\u2019ll add \u201c'+q+'\u201d soon \uD83C\uDF0D');
+    }
     function renderCountries(q){
       q=(q||'').trim().toLowerCase();
       var list=COUNTRIES.filter(function(c){ return c[1].toLowerCase().indexOf(q)>=0; });
       var box=document.getElementById('countryList');
-      if(!list.length){ box.innerHTML='<div class="cp-empty"><span class="cp-empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.4-3.4"/><path d="M8.5 11h5"/></svg></span><div class="cp-empty-t">No countries found</div><div class="cp-empty-s">Try a different spelling or search for another country.</div></div>'; return; }
+      if(!list.length){ var qt=(document.getElementById('countrySearch').value||'').trim(); var qd=qt.replace(/</g,'&lt;'); box.innerHTML='<div class="cp-empty"><span class="cp-empty-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-3.4-3.4"/><path d="M8.5 11h5"/></svg></span><div class="cp-empty-t">No countries found</div><div class="cp-empty-s">We couldn\u2019t find '+(qt?'\u201c'+qd+'\u201d':'that one')+'. Request it and we\u2019ll add your geography soon.</div>'+(qt?'<button type="button" class="cp-request" onclick="requestGeo()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Request to add \u201c'+qd+'\u201d</button>':'')+'</div>'; return; }
       box.innerHTML=list.map(function(c){
         var sel=c[1]===SELECTED_COUNTRY?' sel':'';
         return '<button class="cp-item'+sel+'" onclick="pickCountry(this.getAttribute(\'data-c\'))" data-c="'+c[1].replace(/"/g,'&quot;')+'"><span class="cp-flag">'+c[0]+'</span><span class="cp-nm">'+c[1]+'</span><svg class="cp-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></button>';
       }).join('');
     }
+    /* approx. parents in each geography on Baby Tracker (demo figures) */
+    var GEO_COUNTS={'India':128400,'United Kingdom':46200,'United States':312000,'Canada':24800,'Australia':21300,'Ireland':7400,'New Zealand':5100,'Singapore':9600,'South Africa':12700,'United Arab Emirates':14900,'Germany':38500,'France':29700,'Spain':18200,'Italy':16400,'Netherlands':13900,'Sweden':8700,'Norway':6200,'Denmark':5800,'Finland':4900,'Portugal':7100,'Poland':15600,'Switzerland':7900,'Belgium':8300,'Austria':6600,'Brazil':54300,'Mexico':41800,'Argentina':17500,'Japan':33200,'South Korea':22900,'China':96700,'Hong Kong':8800,'Philippines':38600,'Malaysia':19400,'Indonesia':47300,'Thailand':16800,'Vietnam':24100,'Pakistan':52900,'Bangladesh':44600,'Sri Lanka':9200,'Nepal':8100,'Nigeria':31500,'Kenya':12300,'Ghana':6700,'Egypt':21700,'Saudi Arabia':18600,'Qatar':5400,'Turkey':27800,'Greece':6100,'Israel':9800};
+    function geoCountFmt(n){ if(!n) return '2k+'; if(n>=1000000) return (n/1e6).toFixed(1).replace(/\.0$/,'')+'m'; if(n>=100000) return Math.round(n/1000)+'k'; if(n>=1000) return (n/1000).toFixed(1).replace(/\.0$/,'')+'k'; return ''+n; }
+    function updateGeoCount(name){ var b=document.querySelector('#hmGeoCount b'); if(b) b.textContent=geoCountFmt(GEO_COUNTS[name]); }
     function pickCountry(name){
       SELECTED_COUNTRY=name;
       var gv=document.getElementById('hmGeoVal'); if(gv) gv.textContent=name;
       var sg=document.getElementById('setGeoVal'); if(sg) sg.textContent=name;
+      updateGeoCount(name);
       renderCountries(document.getElementById('countrySearch').value);
       hToast(name+' · schedule coming soon 🌍');
       closeCountry();
     }
+    updateGeoCount(SELECTED_COUNTRY);
     function hmRemPad(n){ return ('0'+n).slice(-2); }
     function hmRemDefaultDate(v){
       var t=Date.parse((v.date||'').replace(/^(Due|Done)\s+/,'')); var d=isNaN(t)?new Date():new Date(t);
