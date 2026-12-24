@@ -739,8 +739,10 @@
   .mt-ck{width:22px;height:22px;border-radius:50%;flex:0 0 auto;border:2px solid #d8d0e6;display:flex;align-items:center;justify-content:center;color:#fff;}
   .mt-opt.on .mt-ck{background:#8574b5;border-color:#8574b5;}
   .mt-ck svg{width:12px;height:12px;display:none;} .mt-opt.on .mt-ck svg{display:block;}
-  .pp-card{position:relative;width:132px;aspect-ratio:1 / 1;flex-shrink:0;border-radius:20px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);}
-  .pp-x{position:absolute;top:8px;right:8px;width:25px;height:25px;border-radius:50%;background:rgba(20,14,10,.6);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;}
+  .pp-card{position:relative;width:132px;aspect-ratio:1 / 1;flex-shrink:0;border-radius:20px;background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);cursor:pointer;}
+  .pp-x{position:absolute;top:8px;right:8px;width:25px;height:25px;border-radius:50%;background:rgba(20,14,10,.6);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;z-index:2;}
+  .pp-edit{position:absolute;left:8px;bottom:8px;display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border-radius:20px;background:rgba(20,14,10,.6);color:#fff;font-size:11px;font-weight:800;pointer-events:none;}
+  .pp-edit svg{width:13px;height:13px;}
   .pp-add-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;width:132px;aspect-ratio:1 / 1;flex-shrink:0;border-radius:20px;background:#faf8fc;border:1.6px dashed #d3c9ea;color:#8574b5;font-size:12px;font-weight:800;cursor:pointer;transition:transform .12s;}
   .pp-add-card:active{transform:scale(.97);}
   .pp-add-card svg{width:25px;height:25px;}
@@ -1208,18 +1210,28 @@
     var CUR_CHILD='mark';
     var MEM_PHOTOS=[];
     var MEM_PHOTO_AR=[];
+    var MEM_PHOTO_SRC=[]; // original (uncropped) source per photo, for re-crop
+    var CROP_EDIT_IDX=-1, cropCurSrc='';
+    var CROP_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>';
     var PP_CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     function renderMemPhotos(){
       var row=document.getElementById('mPhotos');
       if(!MEM_PHOTOS.length){ row.innerHTML='<label class="pp-big" for="mFile"><span class="pp-camtile">'+PP_CAM+'</span><span class="pp-ttl">Add photos</span><small>Tap to upload from your gallery</small><small class="pp-ratio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2v4H2M18 22v-4h4"/><path d="M6 6h11a1 1 0 0 1 1 1v11"/></svg>size: 3:3 or 3:4. Other sizes may be cropped.</small></label>'; return; }
-      var html=MEM_PHOTOS.map(function(src,i){ return '<div class="pp-card" style="aspect-ratio:'+(MEM_PHOTO_AR[i]||'1 / 1')+';background-image:url(\''+src+'\')"><button class="pp-x" onclick="removeMemPhoto('+i+')" aria-label="Remove">&times;</button></div>'; }).join('');
+      var html=MEM_PHOTOS.map(function(src,i){ return '<div class="pp-card" style="aspect-ratio:'+(MEM_PHOTO_AR[i]||'1 / 1')+';background-image:url(\''+src+'\')" onclick="recropMemPhoto('+i+')"><button class="pp-x" onclick="event.stopPropagation();removeMemPhoto('+i+')" aria-label="Remove">&times;</button><span class="pp-edit">'+CROP_ICON+'Recrop</span></div>'; }).join('');
       html+='<label class="pp-add-card" for="mFile">'+PP_CAM+'<span>Add</span></label>';
       row.innerHTML=html;
     }
     var CROP_QUEUE=[], cropBaseW=0, cropBaseH=0, cropZ=1, cropOX=0, cropOY=0, cropSW=0, cropSH=0, cropNW=0, cropNH=0, cropRatio='sq';
     var CROP_AR={sq:{css:'1 / 1',w:1,h:1,out:720},por:{css:'3 / 4',w:3,h:4,out:720}};
     function addMemPhotos(input){ CROP_QUEUE = Array.prototype.filter.call(input.files, function(f){ return /^image\//.test(f.type); }); input.value=''; nextCrop(); }
-    function nextCrop(){ if(!CROP_QUEUE.length) return; var f=CROP_QUEUE.shift(), r=new FileReader(); r.onload=function(e){ openCropper(e.target.result); }; r.readAsDataURL(f); }
+    function nextCrop(){ if(!CROP_QUEUE.length) return; var f=CROP_QUEUE.shift(), r=new FileReader(); r.onload=function(e){ cropCurSrc=e.target.result; CROP_EDIT_IDX=-1; openCropper(e.target.result); }; r.readAsDataURL(f); }
+    function recropMemPhoto(i){
+      var src=MEM_PHOTO_SRC[i]||MEM_PHOTOS[i]; if(!src) return;
+      CROP_EDIT_IDX=i; cropCurSrc=MEM_PHOTO_SRC[i]||MEM_PHOTOS[i];
+      var cur=(MEM_PHOTO_AR[i]||'1 / 1').replace(/\s/g,'');
+      cropRatio = cur==='3/4' ? 'por' : 'sq';
+      openCropper(src);
+    }
     function cropStageSet(){ var ar=CROP_AR[cropRatio]; document.getElementById('cropStage').style.aspectRatio=ar.css;
       Array.prototype.forEach.call(document.querySelectorAll('.crop-ar'),function(b){ b.classList.toggle('on', b.getAttribute('data-ar')===cropRatio); }); }
     function cropFit(){
@@ -1255,7 +1267,7 @@
       stage.addEventListener('pointerup', function(){ dragging=false; });
       stage.addEventListener('pointercancel', function(){ dragging=false; });
     })();
-    function cancelCrop(){ document.getElementById('cropSheet').classList.remove('open'); nextCrop(); }
+    function cancelCrop(){ document.getElementById('cropSheet').classList.remove('open'); var wasEdit=CROP_EDIT_IDX>=0; CROP_EDIT_IDX=-1; if(!wasEdit) nextCrop(); }
     function applyCrop(){
       var img=document.getElementById('cropImg'), ar=CROP_AR[cropRatio];
       var per=cropNW/(cropBaseW*cropZ);
@@ -1263,10 +1275,15 @@
       var OUTW=ar.out, OUTH=Math.round(ar.out*ar.h/ar.w);
       var cv=document.createElement('canvas'); cv.width=OUTW; cv.height=OUTH;
       cv.getContext('2d').drawImage(img, srcX, srcY, srcW, srcH, 0, 0, OUTW, OUTH);
-      MEM_PHOTOS.push(cv.toDataURL('image/jpeg',0.9)); MEM_PHOTO_AR.push(ar.css); renderMemPhotos();
+      var out=cv.toDataURL('image/jpeg',0.9);
+      if(CROP_EDIT_IDX>=0){
+        MEM_PHOTOS[CROP_EDIT_IDX]=out; MEM_PHOTO_AR[CROP_EDIT_IDX]=ar.css; if(cropCurSrc) MEM_PHOTO_SRC[CROP_EDIT_IDX]=cropCurSrc;
+        CROP_EDIT_IDX=-1; renderMemPhotos(); document.getElementById('cropSheet').classList.remove('open'); return;
+      }
+      MEM_PHOTOS.push(out); MEM_PHOTO_AR.push(ar.css); MEM_PHOTO_SRC.push(cropCurSrc); renderMemPhotos();
       document.getElementById('cropSheet').classList.remove('open'); nextCrop();
     }
-    function removeMemPhoto(i){ MEM_PHOTOS.splice(i,1); MEM_PHOTO_AR.splice(i,1); renderMemPhotos(); }
+    function removeMemPhoto(i){ MEM_PHOTOS.splice(i,1); MEM_PHOTO_AR.splice(i,1); MEM_PHOTO_SRC.splice(i,1); renderMemPhotos(); }
     var MS_DESC={'First Walk':'The first wobbly steps - so proud! 👣','First Smile':'That first gummy smile melted our hearts. 😊','First Steps':'Off and running - a huge milestone! 🎉','First Word':'The first little word we’ll never forget. 🗣️','First Food':'Messy, happy and a brand-new taste adventure! 🥣','First Bath':'Splashes, giggles and bubbles everywhere. 🛁'};
     var MEM_GROUPS=[{nm:"Mark's Village",av:'🏡',sub:'You + 4 members',col:'#39a876',code:'j4t73cq'},{nm:'Close Family',av:'❤️',sub:'You + 2 members',col:'#e0638f',code:'f2k9mp1'},{nm:'Playdate Parents',av:'🧸',sub:'You + 3 members',col:'#e0a44e',code:'p7x4rd2'}];
     var MEM_GROUP_SEL=[];
