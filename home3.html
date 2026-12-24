@@ -873,19 +873,16 @@
   .help-hero-ic svg{width:28px;height:28px;color:#fff;}
   .help-hero-t{font-size:19px;font-weight:800;letter-spacing:-.3px;}
   .help-hero-s{font-size:13px;font-weight:600;line-height:1.5;margin-top:5px;color:rgba(255,255,255,.92);}
-  .hc-field-card{background:#fff;border:1px solid #efe7f0;border-radius:22px;padding:2px 16px;margin-bottom:16px;box-shadow:0 14px 30px -20px rgba(120,96,170,.4);}
-  .hc-field{padding:16px 0;}
-  .hc-sep{height:1px;background:#f2ecf6;margin:0 -16px;}
-  .hc-lbl{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:10px;}
-  .hc-lbl svg{width:15px;height:15px;color:#9b8bc4;}
-  .hc-lbl-opt{font-size:10.5px;font-weight:700;color:#b6aec0;background:#f4eff9;padding:2px 8px;border-radius:20px;letter-spacing:.2px;}
-  .hc-attach-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1.5px dashed #d7cbe9;background:#faf8fd;border-radius:13px;padding:13px;font-family:inherit;font-size:13.5px;font-weight:700;color:#8574b5;cursor:pointer;transition:background .15s,border-color .15s;}
+  .hc-form{margin-bottom:20px;}
+  .hc-lbl{display:block;font-size:12px;font-weight:800;color:#8a8394;margin-bottom:9px;letter-spacing:.2px;}
+  .hc-lbl-opt{font-size:11px;font-weight:700;color:#b6aec0;letter-spacing:.1px;margin-left:3px;}
+  .hc-attach-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1.5px dashed #cdbfe6;background:transparent;border-radius:15px;padding:14px;font-family:inherit;font-size:13.5px;font-weight:800;color:#8574b5;cursor:pointer;transition:background .15s,border-color .15s;}
   .hc-attach-btn svg{width:17px;height:17px;}
-  .hc-attach-btn:active{background:#f3eef9;border-color:#b7a6df;}
-  .hc-attach-hint{font-size:11px;font-weight:600;color:#b0a7c2;margin:9px 2px 0;}
+  .hc-attach-btn:active{background:rgba(155,139,196,.08);border-color:#b7a6df;}
+  .hc-attach-hint{font-size:11.5px;font-weight:600;color:#a79ec0;margin:10px 2px 0;}
   .hc-attach-list{display:flex;flex-direction:column;gap:9px;margin-bottom:11px;}
   .hc-attach-list:empty{display:none;}
-  .hc-chip{display:flex;align-items:center;gap:11px;background:#faf8fd;border:1.5px solid #ece6f4;border-radius:13px;padding:8px 9px;}
+  .hc-chip{display:flex;align-items:center;gap:11px;background:#fff;border-radius:15px;padding:8px 9px;outline:1px solid rgba(139,116,181,.12);}
   .hc-chip-ic{width:40px;height:40px;border-radius:11px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,#9b8bc4 13%,#fff);color:#8574b5;background-size:cover;background-position:center;}
   .hc-chip-ic svg{width:19px;height:19px;}
   .hc-chip-tx{flex:1;min-width:0;}
@@ -894,9 +891,9 @@
   .hc-chip-x{width:27px;height:27px;border-radius:50%;flex-shrink:0;border:none;background:#efe9f4;color:#8a7fa0;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .14s;}
   .hc-chip-x:active{background:#e3daee;}
   .hc-chip-x svg{width:13px;height:13px;}
-  .hc-input{width:100%;border:1.5px solid #ece6f4;background:#faf8fd;border-radius:13px;padding:13px;font-family:inherit;font-size:14px;color:var(--ink);outline:none;transition:border-color .15s,background .15s;}
-  .hc-input:focus{border-color:#9b8bc4;background:#fff;}
-  .hc-input::placeholder{color:#b6aec0;}
+  .hc-input{width:100%;box-sizing:border-box;border:none;background:#fff;border-radius:15px;padding:15px 16px;font-family:inherit;font-size:15px;font-weight:600;color:var(--ink);outline:1px solid rgba(139,116,181,.12);transition:outline-color .15s,outline-width .05s;}
+  .hc-input:focus{outline:1.5px solid #9b8bc4;}
+  .hc-input::placeholder{color:#b3adae;font-weight:500;}
   .hc-ta{resize:none;min-height:118px;line-height:1.5;display:block;}
   .hc-select{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;}
   .hc-select svg{width:18px;height:18px;color:#9b8bc4;flex-shrink:0;}
@@ -2638,24 +2635,18 @@
         <div class="grabber-x"><span></span></div>
         <div class="ss-head"><button class="ss-back" onclick="closeHelp()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="ss-title">Help &amp; Support</div></div>
         <div class="help-intro">We're here to help - send us a message and we'll get back to you shortly.</div>
-        <div class="hc-field-card">
-          <div class="hc-field">
-            <label class="hc-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10z"/><circle cx="7.5" cy="7.5" r="1.3" fill="currentColor" stroke="none"/></svg>Category</label>
-            <button type="button" class="hc-input hc-select" id="hcCatBtn" onclick="openHcCat()"><span class="hc-select-ph" id="hcCatVal">Choose a topic…</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
-          </div>
-          <div class="hc-sep"></div>
-          <div class="hc-field">
-            <label class="hc-lbl" for="hcMsg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5A8.4 8.4 0 0 1 4 11.5 8.4 8.4 0 0 1 12.5 3 8.4 8.4 0 0 1 21 11.5z"/></svg>Message</label>
-            <textarea class="hc-input hc-ta" id="hcMsg" rows="5" placeholder="Tell us how we can help…"></textarea>
-          </div>
-          <div class="hc-sep"></div>
-          <div class="hc-field">
-            <label class="hc-lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1 12.3 20a5 5 0 0 1-7-7l9-9a3.3 3.3 0 0 1 4.7 4.7l-9 9a1.7 1.7 0 0 1-2.4-2.4l8.3-8.2"/></svg>Attachments <span class="hc-lbl-opt">optional</span></label>
-            <div class="hc-attach-list" id="hcAttachList"></div>
-            <button type="button" class="hc-attach-btn" onclick="hcPickFile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add a photo or file</button>
-            <input type="file" id="hcFile" accept="image/*,.pdf,.heic" multiple hidden onchange="hcAddFiles(this)">
-            <div class="hc-attach-hint">Screenshots help us understand the issue faster.</div>
-          </div>
+        <div class="hc-form">
+          <label class="hc-lbl">Category</label>
+          <button type="button" class="hc-input hc-select" id="hcCatBtn" onclick="openHcCat()"><span class="hc-select-ph" id="hcCatVal">Choose a topic…</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+
+          <label class="hc-lbl" for="hcMsg" style="margin-top:22px">Message</label>
+          <textarea class="hc-input hc-ta" id="hcMsg" rows="5" placeholder="Tell us how we can help…"></textarea>
+
+          <label class="hc-lbl" style="margin-top:22px">Attachments <span class="hc-lbl-opt">Optional</span></label>
+          <div class="hc-attach-list" id="hcAttachList"></div>
+          <button type="button" class="hc-attach-btn" onclick="hcPickFile()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>Add a photo or file</button>
+          <input type="file" id="hcFile" accept="image/*,.pdf,.heic" multiple hidden onchange="hcAddFiles(this)">
+          <div class="hc-attach-hint">Screenshots help us understand the issue faster.</div>
         </div>
         <button class="hc-submit" onclick="hcSubmit()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7.5 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg><span>Submit</span></button>
         <div class="hc-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 1.5"/></svg>We usually reply within 24 hours</div>
